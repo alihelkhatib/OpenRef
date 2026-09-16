@@ -11,6 +11,7 @@ protected 1-cell battery. Architecture inputs are:
 - `docs/power/prototype1-power-tree.md`;
 - `docs/adr/ADR-0006-prototype-audio-processor-platform.md`;
 - `hardware/prototype1-wearable/pre-schematic-architecture.md`;
+- `hardware/prototype1-wearable/ship-path-coupon/README.md`;
 - `firmware/prototype0/fg23/20260814-openref-80-byte-network-result.md`.
 
 Do not begin custom wearable schematic capture until the readiness checklist is
@@ -47,7 +48,9 @@ fails its engineering acceptance criterion.
 - audio codec part number and analog component values;
 - regulator, protection, and supervisor part numbers;
 - connector family;
-- enclosure-driven board outline.
+- enclosure-driven board outline;
+- Rev-A ship-path promotion until the released OR-HW-020 coupon passes PW-05
+  on all three assemblies at 3.0 V, 3.7 V, and 4.2 V.
 
 The analog-headset direction, removable protected 1S pack, external charging,
 separate audio processor, processor-link contract, power-domain structure, and
