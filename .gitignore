@@ -52,3 +52,7 @@ hardware/**/*.drl
 hardware/**/*.pos
 hardware/**/*.step
 hardware/**/*.wrl
+
+# OR-HW-020 is a reviewed, intentionally versioned fabrication release.
+!hardware/prototype1-wearable/ship-path-coupon/fab/OR-HW-020-REV01-fabrication.zip
+!hardware/prototype1-wearable/ship-path-coupon/fab/*.drl

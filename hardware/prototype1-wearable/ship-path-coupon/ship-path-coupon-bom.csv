@@ -1,0 +1,30 @@
+refs,description,manufacturer,manufacturer_part_number,per_coupon,three_coupons,order_qty,notes
+U1,Pushbutton on/off controller active-high EN,Analog Devices,LTC2955ITS8-1#TRMPBF,1,3,5,TSOT-23-8
+U2,Ultra-low-leakage load switch,Texas Instruments,TPS22919DCKR,1,3,5,SC70-6
+U3,5.5 V latch-off eFuse active current limit,Texas Instruments,TPS259470LRPWR,1,3,5,RPW0010A VQFN-HR-10
+Q1,P-channel reverse-polarity MOSFET,Diodes Incorporated,DMP2035U-7,1,3,5,SOT-23
+Q2,N-channel open-drain KILL MOSFET,Diodes Incorporated,2N7002K-7,1,3,5,SOT-23
+SW1 SW2,Sealed momentary tactile switch,C&K,KSC222JLFS,2,6,10,Wake/long-press and KILL simulation
+J1 J4,2-position 5.08 mm terminal block,Wurth Elektronik,691137710002,2,6,8,Pack and external load
+J2 J5 J6 J7,2-position 2.54 mm header,Harwin,M20-9990245,4,12,16,Current link and configurable loads
+J3,3-position 2.54 mm header,Harwin,M20-9990345,1,3,5,MCU state simulation
+J2S J3S J5S J6S J7S,2.54 mm shunt,Harwin,M7566-05,5,15,20,One shunt supplied per header
+TP1-TP18,2.0 mm plated probe pad,OpenRef PCB feature,N/A,18,54,0,No fitted component
+R1 R3 R4 R5 R13 R14,100 kohm 1% 0603,Yageo,RC0603FR-07100KL,6,18,25,
+R2 R7,1 kohm 1% 0603,Yageo,RC0603FR-071KL,2,6,10,
+R6,1 Mohm 1% 0603,Yageo,RC0603FR-071ML,1,3,5,
+R8,160 kohm 1% 0603,Yageo,RC0603FR-07160KL,1,3,5,UVLO upper
+R9,120 kohm 1% 0603,Yageo,RC0603FR-07120KL,1,3,5,UVLO lower
+R10,332 kohm 1% 0603,Yageo,RC0603FR-07332KL,1,3,5,OVLO upper
+R11,110 kohm 1% 0603,Yageo,RC0603FR-07110KL,1,3,5,OVLO lower
+R12,4.42 kohm 1% 0603,Yageo,RC0603FR-074K42L,1,3,5,0.754 A nominal ILM
+R18,10 kohm 1% 1206,Yageo,RC1206FR-0710KL,1,3,5,Optional light load
+R19,100 ohm 1% 0.75 W 1206,Vishay Dale,CRCW1206100RFKEAHP,1,3,5,Optional 30-42 mA load
+C1 C8,10 nF 10% X7R 0603,Murata,GRM188R71H103KA01D,2,6,10,PB filter and ITIMER
+C2,0.68 uF 10% X7R 0603,Murata,GRM188R71A684KA61D,1,3,5,LTC2955 timer
+C3,0.1 uF 10% X7R 0603,Murata,GRM188R71C104KA01D,1,3,5,U1 bypass
+C4 C5 C6,1 uF 10% X7R 0603,Murata,GRM188R71A105KA61D,3,9,12,Input/output bypass
+C7,3.3 nF 10% X7R 0603,Murata,GRM188R71H332KA01D,1,3,5,dVdt
+C9,10 uF 10% X5R 0805,Murata,GRM21BR61A106KE19L,1,3,5,U3 output
+C12,100 uF 10 V low-ESR SMD electrolytic,Panasonic,EEE-FK1A101P,1,3,5,Optional startup capacitance
+PCB,Rev-A ship-path coupon bare PCB,OpenRef,OR-HW-020-PCB-REV01,1,3,5,Use released Gerbers only

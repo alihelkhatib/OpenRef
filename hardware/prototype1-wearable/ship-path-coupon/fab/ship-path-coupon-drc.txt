@@ -1,0 +1,147 @@
+** Drc report for ship-path-coupon.kicad_pcb **
+** Created on 2026-09-16T06:47:10 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 37 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(1.0000 mm, 139.0000 mm): Segment on Edge.Cuts
+    @(15.0000 mm, 20.0000 mm): PCB text 'J2: FIT SHUNT NORMALLY; REMOVE ONLY TO INSERT uA METER' on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(1.0000 mm, 139.0000 mm): Segment on Edge.Cuts
+    @(5.0000 mm, 6.5000 mm): PCB text 'SERIAL: [ ] A   [ ] B   [ ] C' on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(1.0000 mm, 139.0000 mm): Segment on Edge.Cuts
+    @(5.0000 mm, 4.0000 mm): PCB text 'OPENREF OR-HW-020 REV0.1 SHIP PATH COUPON' on F.Silkscreen
+[lib_footprint_issues]: The current configuration does not include the footprint library 'OpenRef'
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Footprint U3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 35.0000 mm): PCB text 'GND' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 39.0000 mm): PCB text 'AUXOFF_N' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 43.0000 mm): PCB text 'DVDT' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 47.0000 mm): PCB text 'FLT_N' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 51.0000 mm): PCB text 'ILM' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 55.0000 mm): PCB text 'INT_N' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 59.0000 mm): PCB text 'ITIMER' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 63.0000 mm): PCB text 'KILL' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 87.0000 mm): PCB text 'OVLO' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 91.0000 mm): PCB text 'PB_FILT' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 107.0000 mm): PCB text 'TMR' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 111.0000 mm): PCB text 'UVLO' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 115.0000 mm): PCB text 'VBAT' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 119.0000 mm): PCB text 'VBAT_SRC' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 123.0000 mm): PCB text 'VSYS' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 127.0000 mm): PCB text 'V_SHIP_IN' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 131.0000 mm): PCB text 'V_SHIP_ON_CTRL' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(300.3000 mm, 135.0000 mm): PCB text 'V_SHIP_OUT' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(8.3400 mm, 6.6800 mm): Segment of J1 on F.Silkscreen
+    @(5.0000 mm, 6.5000 mm): PCB text 'SERIAL: [ ] A   [ ] B   [ ] C' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(18.7400 mm, 6.6800 mm): Segment of J1 on F.Silkscreen
+    @(19.1200 mm, 12.0000 mm): Reference field of J2
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(5.0000 mm, 6.5000 mm): PCB text 'SERIAL: [ ] A   [ ] B   [ ] C' on F.Silkscreen
+    @(13.5400 mm, 5.6800 mm): Reference field of J1
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(116.5400 mm, 6.6800 mm): Segment of J4 on F.Silkscreen
+    @(116.9200 mm, 12.0000 mm): Reference field of J5
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(5.0000 mm, 4.0000 mm): PCB text 'OPENREF OR-HW-020 REV0.1 SHIP PATH COUPON' on F.Silkscreen
+    @(3.5000 mm, 3.5000 mm): NPTH pad of H1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Reference field of U3
+    @(54.4250 mm, 12.7500 mm): Pad 4 [FLT_N] of U3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Reference field of U3
+    @(55.0500 mm, 12.8750 mm): Pad 5 [V_SHIP_OUT] of U3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Reference field of U3
+    @(54.4250 mm, 12.2500 mm): Pad 3 [AUXOFF_N] of U3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Reference field of U3
+    @(54.4250 mm, 11.2500 mm): Pad 1 [UVLO] of U3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Reference field of U3
+    @(54.4250 mm, 11.7500 mm): Pad 2 [OVLO] of U3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Reference field of U3
+    @(56.1750 mm, 11.2500 mm): Pad 10 [ITIMER] of U3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Reference field of U3
+    @(56.1750 mm, 11.7500 mm): Pad 9 [ILM] of U3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Reference field of U3
+    @(56.1750 mm, 12.2500 mm): Pad 8 [GND] of U3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Reference field of U3
+    @(56.1750 mm, 12.7500 mm): Pad 7 [DVDT] of U3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.3000 mm, 12.0000 mm): Reference field of U3
+    @(55.5500 mm, 12.8750 mm): Pad 6 [VSYS] of U3 on F.Cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <style>
+    .box { fill:#f8fafc; stroke:#172033; stroke-width:2; rx:10 }
+    .ctrl { fill:#eef6ff; stroke:#175ea8; stroke-width:2; rx:10 }
+    .wire { fill:none; stroke:#172033; stroke-width:3 }
+    .sig { fill:none; stroke:#175ea8; stroke-width:2.5 }
+    .dash { fill:none; stroke:#a14f00; stroke-width:2.5; stroke-dasharray:8 6 }
+    .title { font:700 28px sans-serif; fill:#111827 }
+    .h { font:700 18px sans-serif; fill:#111827 }
+    .t { font:15px sans-serif; fill:#243044 }
+    .n { font:700 14px monospace; fill:#175ea8 }
+    .note { font:14px sans-serif; fill:#6b3a00 }
+  </style>
+  <text x="40" y="45" class="title">OpenRef Rev-A Ship-Path Qualification Coupon — OR-HW-020-SCH Rev 0.1</text>
+
+  <rect x="40" y="120" width="150" height="105" class="box"/>
+  <text x="115" y="150" text-anchor="middle" class="h">J1 PACK</text>
+  <text x="115" y="178" text-anchor="middle" class="t">3.0 / 3.7 / 4.2 V</text>
+  <text x="115" y="202" text-anchor="middle" class="t">current limited</text>
+
+  <rect x="245" y="120" width="170" height="105" class="box"/>
+  <text x="330" y="150" text-anchor="middle" class="h">J2 CURRENT LINK</text>
+  <text x="330" y="178" text-anchor="middle" class="t">removable shunt</text>
+  <text x="330" y="202" text-anchor="middle" class="t">insert SMU HI → LO</text>
+
+  <rect x="470" y="120" width="170" height="105" class="box"/>
+  <text x="555" y="150" text-anchor="middle" class="h">Q1 DMP2035U-7</text>
+  <text x="555" y="178" text-anchor="middle" class="t">D=pack, S=load</text>
+  <text x="555" y="202" text-anchor="middle" class="t">G → 100 kΩ → GND</text>
+
+  <rect x="695" y="120" width="175" height="105" class="box"/>
+  <text x="782" y="150" text-anchor="middle" class="h">U2 TPS22919</text>
+  <text x="782" y="178" text-anchor="middle" class="t">ship load switch</text>
+  <text x="782" y="202" text-anchor="middle" class="t">QOD → 1 kΩ → OUT</text>
+
+  <rect x="925" y="120" width="195" height="105" class="box"/>
+  <text x="1022" y="150" text-anchor="middle" class="h">U3 TPS259470L</text>
+  <text x="1022" y="178" text-anchor="middle" class="t">UVLO 2.80 V nominal</text>
+  <text x="1022" y="202" text-anchor="middle" class="t">ILIM 0.754 A; SR 0.61 V/ms</text>
+
+  <rect x="1175" y="120" width="180" height="105" class="box"/>
+  <text x="1265" y="150" text-anchor="middle" class="h">J4 / J5–J7</text>
+  <text x="1265" y="178" text-anchor="middle" class="t">external load</text>
+  <text x="1265" y="202" text-anchor="middle" class="t">10 kΩ / 100 Ω / 100 µF</text>
+
+  <path d="M190 172 H245 M415 172 H470 M640 172 H695 M870 172 H925 M1120 172 H1175" class="wire"/>
+  <text x="215" y="158" class="n">VBAT_SRC</text>
+  <text x="430" y="158" class="n">VBAT</text>
+  <text x="650" y="158" class="n">V_SHIP_IN</text>
+  <text x="875" y="158" class="n">V_SHIP_OUT</text>
+  <text x="1125" y="158" class="n">VSYS</text>
+
+  <rect x="500" y="350" width="310" height="245" class="ctrl"/>
+  <text x="655" y="382" text-anchor="middle" class="h">U1 LTC2955-1</text>
+  <text x="525" y="420" class="t">VIN ← V_SHIP_IN</text>
+  <text x="525" y="450" class="t">ON → GND</text>
+  <text x="525" y="480" class="t">PB ← 1 kΩ / 10 nF ← SW1 to GND</text>
+  <text x="525" y="510" class="t">TMR → 0.68 µF → GND (~3.58 s)</text>
+  <text x="525" y="540" class="t">EN → V_SHIP_ON_CTRL → U2 ON</text>
+  <text x="525" y="570" class="t">INT open drain → 100 kΩ → V_SHIP_OUT</text>
+
+  <rect x="925" y="350" width="300" height="245" class="ctrl"/>
+  <text x="1075" y="382" text-anchor="middle" class="h">Hardware hold / KILL</text>
+  <text x="950" y="425" class="t">V_SHIP_OUT → 100 kΩ → KILL</text>
+  <text x="950" y="458" class="t">KILL → Q2 2N7002 drain</text>
+  <text x="950" y="491" class="t">Q2 source → GND</text>
+  <text x="950" y="524" class="t">Q2 gate ← J3 MCU-state / SW2</text>
+  <text x="950" y="557" class="t">1 MΩ gate pulldown</text>
+
+  <path d="M655 350 V280 H782 V225" class="sig"/>
+  <text x="670" y="272" class="n">V_SHIP_ON_CTRL</text>
+  <path d="M810 525 H925" class="sig"/>
+  <text x="832" y="514" class="n">KILL</text>
+  <path d="M1022 350 V280 H840 V225" class="dash"/>
+  <text x="1035" y="276" class="note">automatic hold from switched rail</text>
+
+  <path d="M60 690 H1340" class="wire"/>
+  <text x="45" y="695" class="n">GND</text>
+  <path d="M115 225 V690 M555 225 V690 M655 595 V690 M782 225 V690 M1022 225 V690 M1265 225 V690 M1075 595 V690" class="wire"/>
+
+  <text x="40" y="760" class="note">Controlled pin/net values and every supporting component are defined in ship-path-coupon-schematic.md.</text>
+  <text x="40" y="790" class="note">Ship architecture is provisional until all three coupons pass PW-05 at 3.0 V, 3.7 V, and 4.2 V.</text>
+</svg>
+

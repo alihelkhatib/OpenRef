@@ -1,0 +1,107 @@
+[
+  {
+    "command": [
+      "H:\\KiCad\\bin\\kicad-cli.exe",
+      "pcb",
+      "drc",
+      "--refill-zones",
+      "--save-board",
+      "--severity-all",
+      "-o",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-drc.txt",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\ship-path-coupon.kicad_pcb"
+    ],
+    "returncode": 0,
+    "stdout": "Found 37 violations\nFound 0 unconnected items\nSaved DRC Report to H:/Documents/GitHub/openref/hardware/prototype1-wearable/ship-path-coupon/fab/ship-path-coupon-drc.txt\nSaved board\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "H:\\KiCad\\bin\\kicad-cli.exe",
+      "pcb",
+      "drc",
+      "--severity-error",
+      "--exit-code-violations",
+      "-o",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-drc-errors.txt",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\ship-path-coupon.kicad_pcb"
+    ],
+    "returncode": 0,
+    "stdout": "Found 0 violations\nFound 0 unconnected items\nSaved DRC Report to H:/Documents/GitHub/openref/hardware/prototype1-wearable/ship-path-coupon/fab/ship-path-coupon-drc-errors.txt\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "H:\\KiCad\\bin\\kicad-cli.exe",
+      "pcb",
+      "export",
+      "gerbers",
+      "-o",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab",
+      "-l",
+      "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\ship-path-coupon.kicad_pcb"
+    ],
+    "returncode": 0,
+    "stdout": "Plotted to 'H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-F_Cu.gtl'.\nPlotted to 'H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-B_Cu.gbl'.\nPlotted to 'H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-F_Silkscreen.gto'.\nPlotted to 'H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-B_Silkscreen.gbo'.\nPlotted to 'H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-F_Mask.gts'.\nPlotted to 'H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-B_Mask.gbs'.\nPlotted to 'H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-Edge_Cuts.gm1'.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "H:\\KiCad\\bin\\kicad-cli.exe",
+      "pcb",
+      "export",
+      "drill",
+      "-o",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab",
+      "--format",
+      "excellon",
+      "--generate-map",
+      "--map-format",
+      "pdf",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\ship-path-coupon.kicad_pcb"
+    ],
+    "returncode": 0,
+    "stdout": "Created file 'H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon.drl'\nCreated file 'H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-drl_map.pdf'.\nDone.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "H:\\KiCad\\bin\\kicad-cli.exe",
+      "pcb",
+      "export",
+      "pos",
+      "-o",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-pos.csv",
+      "--format",
+      "csv",
+      "--units",
+      "mm",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\ship-path-coupon.kicad_pcb"
+    ],
+    "returncode": 0,
+    "stdout": "Wrote position data to 'H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-pos.csv'.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "H:\\KiCad\\bin\\kicad-cli.exe",
+      "pcb",
+      "render",
+      "-o",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\fab\\ship-path-coupon-top.png",
+      "--side",
+      "top",
+      "--quality",
+      "high",
+      "--width",
+      "1800",
+      "--height",
+      "1200",
+      "H:\\Documents\\GitHub\\openref\\hardware\\prototype1-wearable\\ship-path-coupon\\ship-path-coupon.kicad_pcb"
+    ],
+    "returncode": 0,
+    "stdout": "Loading\u2026\nBuild board outline\n\nCreate layers\nCreate tracks and vias\nCreate zones\nBuild Tech layers\nBuild Tech layer 11\nBuild Tech layer 9\nBuild Tech layer 15\nBuild Tech layer 13\nBuild Tech layer 7\nBuild Tech layer 5\nBuild Tech layer 3\nBuild Tech layer 1\nBuild Tech layer 17\nBuild Tech layer 19\nBuild Tech layer 21\nBuild Tech layer 23\nBuild Tech layer 39\nBuild Tech layer 41\nBuild Tech layer 43\nBuild Tech layer 45\nBuild Tech layer 47\nBuild Tech layer 49\nBuild Tech layer 51\nBuild Tech layer 53\nBuild Tech layer 55\nBuild Tech layer 57\nBuild Tech layer 59\nBuild Tech layer 61\nBuild Tech layer 63\nBuild Tech layer 65\nBuild Tech layer 67\nBuild Tech layer 69\nBuild Tech layer 71\nBuild Tech layer 73\nBuild Tech layer 75\nBuild Tech layer 77\nBuild Tech layer 79\nBuild Tech layer 81\nBuild Tech layer 83\nBuild Tech layer 85\nBuild Tech layer 87\nBuild Tech layer 89\nBuild Tech layer 91\nBuild Tech layer 93\nBuild Tech layer 95\nBuild Tech layer 97\nBuild Tech layer 99\nBuild Tech layer 101\nBuild Tech layer 103\nBuild Tech layer 105\nBuild Tech layer 107\nBuild Tech layer 109\nBuild Tech layer 111\nBuild Tech layer 113\nBuild Tech layer 115\nBuild Tech layer 117\nBuild Tech layer 119\nBuild Tech layer 121\nBuild Tech layer 123\nBuild Tech layer 125\nBuild Tech layer 127\nSimplifying copper layer polygons\nCalculating plated copper\nSimplify holes contours\nBuild BVH for holes and vias\nLoad Raytracing: board\nLoad Raytracing: layers\nLoading 3D models...\nReload time 0.124 s\nRendering: 10 \nRendering: 21 \nRendering: 26 \nRendering: 30 \nRendering: 36 \nRendering: 44 \nRendering: 55 \nRendering: 67 \nRendering: 76 \nRendering: 81 \nRendering: 87 \nRendering: 99 \nRendering: 100 \nRendering: Post processing shader\nRendering time 5.129 s\nSuccessfully created 3D render image\n",
+    "stderr": ""
+  }
+]
