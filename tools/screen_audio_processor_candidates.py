@@ -36,6 +36,11 @@ PROFILES = {
     # The portable C screen avoids assuming that LC3 has an MVE port. A vendor
     # run may add MVE/DSP flags and must record them in its result.
     "apollo510-portable": ["-mcpu=cortex-m55", "-mthumb", "-mfloat-abi=soft"],
+    # The E3 high-performance core is the narrowly scoped Alif candidate.  Keep
+    # Helium enabled so this screen catches toolchain/ABI issues in the same MVE
+    # configuration that the timed board port will use.  This remains a
+    # compile-and-footprint screen; it is not timing evidence.
+    "alif-e3-m55-mve": ["-mcpu=cortex-m55", "-mthumb", "-mfloat-abi=hard"],
 }
 
 
@@ -85,8 +90,11 @@ def main() -> int:
                 objects.append(obj)
         sizes = {"text": 0, "data": 0, "bss": 0}
         if not errors:
-            sibling_size = Path(compiler).with_name("arm-none-eabi-size.exe" if Path(compiler).suffix else "arm-none-eabi-size")
-            size_tool = str(sibling_size) if sibling_size.is_file() else (shutil.which("arm-none-eabi-size") or "arm-none-eabi-size")
+            compiler_path = Path(compiler)
+            compiler_stem = compiler_path.stem
+            size_stem = f"{compiler_stem[:-3]}size" if compiler_stem.endswith("gcc") else "arm-none-eabi-size"
+            sibling_size = compiler_path.with_name(f"{size_stem}{compiler_path.suffix}")
+            size_tool = str(sibling_size) if sibling_size.is_file() else (shutil.which(size_stem) or size_stem)
             size_result = run([size_tool, "-A", *map(str, objects)])
             for line in size_result.stdout.splitlines():
                 fields = line.split()

@@ -1,0 +1,15 @@
+/*
+ * The E7 AppKit's J-Link CDC can be routed with J15 to a user UART. Route
+ * Zephyr's console to UART4, the board's documented user-UART option.
+ * Program while J15 is at SEUART, then move J15 to UART4 before capture.
+ */
+/ {
+	chosen {
+		zephyr,console = &uart4;
+		zephyr,shell-uart = &uart4;
+	};
+};
+
+&uart4 {
+	status = "okay";
+};

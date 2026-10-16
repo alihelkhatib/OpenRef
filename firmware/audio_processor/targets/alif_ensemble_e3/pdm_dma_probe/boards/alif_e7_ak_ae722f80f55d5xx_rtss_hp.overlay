@@ -1,0 +1,17 @@
+#include <zephyr/dt-bindings/dma/alif_dma_event_router.h>
+
+&dma0 {
+	status = "okay";
+};
+
+&evtrtr0 {
+	status = "okay";
+};
+
+&pdm {
+	/* AE722F80F55D5 HP DMA map: PDM -> DMA0 request 31, group 2.
+	 * The generic binding's request-19 example does not apply to this core. */
+	dmas = <&evtrtr0 ALIF_DMA_ENCODE(0, 2, 1) 31>;
+	dma-names = "rxdma";
+	status = "okay";
+};

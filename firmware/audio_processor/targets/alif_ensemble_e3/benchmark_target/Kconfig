@@ -1,0 +1,12 @@
+mainmenu "OpenRef Alif benchmark configuration"
+
+source "Kconfig.zephyr"
+
+menu "OpenRef Alif benchmark"
+
+config OPENREF_E7_APPKIT_RTT
+	bool
+	default y if BOARD_ALIF_E7_AK_AE722F80F55D5XX_RTSS_HP
+	select HAS_SEGGER_RTT
+
+endmenu

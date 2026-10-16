@@ -1,0 +1,8 @@
+mainmenu "OpenRef Alif E7 I2S DMA probe configuration"
+
+source "Kconfig.zephyr"
+
+config OPENREF_E7_I2S_DMA_PROBE_RTT
+	bool
+	default y if BOARD_ALIF_E7_AK_AE722F80F55D5XX_RTSS_HP
+	select HAS_SEGGER_RTT
