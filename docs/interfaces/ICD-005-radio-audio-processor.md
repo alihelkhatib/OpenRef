@@ -1,7 +1,7 @@
 # Radio-to-Audio Processor Interface
 
 **Document ID:** OR-ICD-005  
-**Revision:** 0.2  
+**Revision:** 0.3
 **Status:** Prototype baseline
 
 ## Purpose
@@ -13,11 +13,12 @@ PCM never crosses this boundary in normal operation.
 ## Electrical Baseline
 
 - full-duplex SPI, FG23 as controller;
-- 8 MHz minimum clock, mode selected during schematic capture;
+- 8 MHz clock, SPI mode 0, MSB first;
 - one active-low request line from the audio processor;
 - one active-low reset line controlled by the FG23;
-- shared logic supply and ground, with series-resistor footprints on clock and
-  data lines;
+- common ground, with series-resistor footprints on clock and data lines;
+- independently USB-powered development boards must not have their 3.3 V rails
+  tied together;
 - no connector in the production wearable; test pads remain available.
 
 At 8 MHz, one 98-byte transaction takes 98 us. Five remote transfers and one
@@ -80,3 +81,16 @@ avoid PA1/SWCLK and PA2/SWDIO so firmware remains debuggable. Board peripherals
 sharing the selected pads must be disabled. Both development boards remain
 independently USB-powered with ground and logic connected; their supply rails
 must not be tied together.
+
+The NUCLEO-H563ZI/H723ZG Arduino-header wiring using D10 for CSn is not an
+equivalent hardware-NSS allocation: D10 is PD14 on both boards and PD14 has no
+SPI1_NSS alternate function. A deterministic 1,000-transaction H563 wire test
+passed with software select, but the concurrent LC3/SAI request-driven test
+stalled 23 of 800 attempted transactions and finished 13 short. Use a valid
+SPI1 hardware-NSS pin (the qualified H563 bench uses PG10/D24) before promoting
+that wiring.
+
+BRD2600A PB3 is connected to the on-board LC-sensor circuit and was measured
+low at the Nucleo D2 input. It is not an acceptable `AUDIO_RESETn` output on
+this development board. The qualified bench uses FG23 PA5 open-drain to the
+Nucleo NRST input. A Nucleo GPIO such as D2 is not a hardware reset input.

@@ -20,6 +20,8 @@ typedef struct {
     bool sequence_valid[6];
     uint16_t last_sequence[6];
     uint16_t idle_sequence;
+    uint8_t prepared_kind;
+    uint32_t prepared_local_timestamp_us;
     uint32_t transactions;
     uint32_t idle_transactions;
     uint32_t malformed_frames;
@@ -28,6 +30,9 @@ typedef struct {
 } openref_audio_transport_t;
 
 void openref_audio_transport_init(openref_audio_transport_t *transport);
+
+/* Drop queued/session state after a peer reset while preserving diagnostics. */
+void openref_audio_transport_reset_session(openref_audio_transport_t *transport);
 
 bool openref_audio_transport_queue(
     openref_audio_transport_t *transport,
@@ -44,6 +49,11 @@ bool openref_audio_transport_prepare_tx(
 bool openref_audio_transport_accept_rx(
     openref_audio_transport_t *transport,
     const uint8_t wire[OPENREF_AUDIO_LINK_FRAME_BYTES]);
+
+bool openref_audio_transport_accept_rx_at(
+    openref_audio_transport_t *transport,
+    const uint8_t wire[OPENREF_AUDIO_LINK_FRAME_BYTES],
+    uint32_t local_timestamp_us);
 
 bool openref_audio_transport_pop_audio(
     openref_audio_transport_t *transport,

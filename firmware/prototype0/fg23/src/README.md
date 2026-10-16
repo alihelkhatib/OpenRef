@@ -25,7 +25,8 @@ license.
 | `openref_security_fg23.h/.c` | Feature-gated Silicon Labs SE Manager AES-CCM adapter with no embedded key. |
 | `openref_boot_counter_fg23.h/.c` | Feature-gated, fail-closed NVM3 boot-counter adapter. |
 | `openref_audio_link_fg23.h/.c` | FG23 controller seam for persistent 98-byte SPI/DMA buffers, AUDIO_REQn service, ISR handoff, start retry, timeout abort, and peer-reset hold. |
-| `openref_audio_link_fg23_sdk.h/.c` | Opt-in ICD-005 EUSART1/LDMA/GPIO binding for PA7, PA8, and PB0-PB3. |
+| `openref_audio_link_fg23_sdk.h/.c` | Opt-in ICD-005 EUSART1/LDMA/GPIO binding for PA5, PA7, PA8, and PB0-PB2. |
+| `openref_audio_protocol_test_fg23.h/.c` | Opt-in endurance fixture for CRC, sequencing, bounded queues, and real H563 LC3 payloads over the four-wire SPI path. |
 | `openref_watchdog_fg23.h/.c` | Portable-gate target seam that extends the wrapping RAIL clock and feeds hardware only after required progress. |
 | `openref_watchdog_fg23_sdk.h/.c` | Feature-gated WDOG0/ULFRCO binding for the Silicon Labs SDK. |
 
@@ -45,6 +46,33 @@ transfers and EUSART `TXC` complete. The switch is disabled by default because
 BRD2600A peripheral conflicts, the final processor pinout, SPI mode/polarity,
 pin drive, request timing, and signal integrity still require schematic review
 and bench validation. A successful SDK link is not electrical validation.
+
+`-EnableAudioProtocolTest -AudioProtocolTestTransfers <count>` enables the
+four-wire protocol fixture. It waits five seconds for the H563 to arm, then
+queues one valid remote-audio frame every 10 ms and validates received local
+audio through `openref_audio_transport`. This fixture deliberately initiates
+periodically, so AUDIO_REQn and AUDIO_RESETn may remain disconnected until the
+request/reset qualification.
+
+`-EnableAudioProtocolRequestTest -AudioProtocolTestTransfers <count>` enables
+the request-driven fixture. Connect H563 PG14 (CN10 pin 12/D2) to FG23 PB2
+(breakout pad 11) for AUDIO_REQn, and FG23 PA5 (breakout pad 7) to H563 NRST
+(CN8 pin 5) for AUDIO_RESETn. PA5 is driven open-drain so it can share NRST
+with ST-LINK and the reset button. Do not use FG23 PB3/pad 15 for reset: its
+BRD2600A LC-sensor connection held the H563 in reset during bench validation.
+
+The portable controller accepts only one transaction per observed AUDIO_REQn
+assertion and requires a release before servicing another, which prevents a
+stuck-low request from producing an unbounded transfer loop. Timeout or DMA
+failure aborts the active transfer, clears session queues/sequences, and pulses
+the peer reset while retaining diagnostic counters.
+
+Recovery fixtures are opt-in installer switches used with the request test:
+`-EnableAudioRequestStallTest`, `-EnableAudioDataFaultTest`,
+`-EnableAudioDmaFailureTest`, and `-EnableAudioQueuePressureTest`. The first
+three inject one controller stall, CRC/sequence corruption, or DMA completion
+failure. Queue pressure expects one received discontinuity and one sequence gap
+after the H563 deliberately drops three frames.
 
 Enable the FG23 watchdog overlay with `-EnableWatchdog -EmlibSourceRoot <path>`.
 The installer copies the SDK's Zlib-licensed `em_wdog.c` into the ignored local

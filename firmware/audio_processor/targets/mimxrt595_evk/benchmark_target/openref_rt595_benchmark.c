@@ -197,7 +197,7 @@ int main(void)
     }
     openref_audio_benchmark_hooks_t hooks = {
         openref_rt595_lc3_encode, openref_rt595_lc3_decode,
-        benchmark_clock_us, &codec, NULL};
+        benchmark_clock_us, &codec, NULL, NULL, NULL};
     if (!openref_audio_benchmark_init(&benchmark, NULL, hooks)) {
         PRINTF("OPENREF_RT595_BENCHMARK benchmark_init=fail\r\n");
         for (;;) {

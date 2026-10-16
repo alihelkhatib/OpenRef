@@ -33,7 +33,7 @@ int main(void)
     openref_audio_benchmark_config_t config = {0u, 4u, 1u};
     openref_audio_benchmark_hooks_t hooks = {
         openref_rt595_lc3_encode, openref_rt595_lc3_decode, smoke_clock_us,
-        &codec, &clock_us,
+        &codec, &clock_us, NULL, NULL,
     };
     bool initialized = openref_audio_benchmark_init(&benchmark, &config, hooks);
     bool processed = initialized;

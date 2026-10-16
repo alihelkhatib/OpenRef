@@ -17,6 +17,12 @@
 #ifdef OPENREF_APP_AUDIO_LINK_FG23
 #include "openref_audio_link_fg23_sdk.h"
 #endif
+#ifdef OPENREF_APP_AUDIO_PROTOCOL_TEST
+#include "openref_audio_protocol_test_fg23.h"
+#endif
+#ifdef OPENREF_APP_SPI_WIRE_TEST
+#include "openref_spi_wire_test_fg23.h"
+#endif
 
 #if defined(OPENREF_APP_AUTOTX) || defined(OPENREF_APP_AUTORX) || defined(OPENREF_APP_AUTOROLE) || defined(OPENREF_APP_NETWORK)
 #include "app_common.h"
@@ -173,8 +179,22 @@ void openref_app_init(void)
     openref_lc3_benchmark_init();
 #endif
 #ifdef OPENREF_APP_AUDIO_LINK_FG23
+    bool audio_link_ready = openref_audio_fg23_sdk_init(&app_audio_link);
     printf("\r\n{{(openrefAudioLink)}{Status:%s}{Bus:EUSART1}{BitRate:8000000}}}\r\n",
-           openref_audio_fg23_sdk_init(&app_audio_link) ? "Armed" : "InitFail");
+           audio_link_ready ? "Armed" : "InitFail");
+#ifdef OPENREF_APP_AUDIO_PROTOCOL_TEST
+    if (audio_link_ready) {
+        (void)openref_audio_protocol_test_fg23_init(&app_audio_link);
+    }
+#endif
+#if defined(OPENREF_APP_NETWORK)
+    if (audio_link_ready) {
+        openref_network_fg23_attach_audio(&app_audio_link);
+    }
+#endif
+#endif
+#ifdef OPENREF_APP_SPI_WIRE_TEST
+    (void)openref_spi_wire_test_fg23_init();
 #endif
 #ifdef OPENREF_APP_WATCHDOG
     const openref_watchdog_fg23_config_t watchdog_config = {
@@ -197,6 +217,12 @@ void openref_app_process_action(void)
 {
 #ifdef OPENREF_APP_AUDIO_LINK_FG23
     openref_audio_fg23_sdk_process();
+#endif
+#ifdef OPENREF_APP_AUDIO_PROTOCOL_TEST
+    openref_audio_protocol_test_fg23_process();
+#endif
+#ifdef OPENREF_APP_SPI_WIRE_TEST
+    openref_spi_wire_test_fg23_process();
 #endif
 #ifdef OPENREF_APP_WATCHDOG
     bool watchdog_ok = app_watchdog_ready &&

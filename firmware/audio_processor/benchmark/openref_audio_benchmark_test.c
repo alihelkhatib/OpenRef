@@ -11,10 +11,18 @@ typedef struct {
     uint32_t decode_calls;
     uint32_t decoder_calls[OPENREF_AUDIO_REMOTE_SOURCES];
     uint32_t plc_calls;
+    uint32_t output_calls;
     uint32_t fail_encode_call;
     uint32_t fail_decode_call;
     bool fast_codec;
 } fake_target_t;
+
+static void observe_output(void *context, const int16_t *pcm)
+{
+    fake_target_t *target = context;
+    assert(pcm != NULL);
+    target->output_calls++;
+}
 
 static uint32_t clock_us(void *context)
 {
@@ -66,6 +74,7 @@ static void test_complete_passing_run(void)
     fake_target_t target = {.encode_us = 100u, .decode_us = 200u};
     openref_audio_benchmark_hooks_t hooks = {
         encode, decode, clock_us, &target, &target,
+        observe_output, &target,
     };
     openref_audio_benchmark_config_t config = {
         .warmup_blocks = 2u,
@@ -88,6 +97,7 @@ static void test_complete_passing_run(void)
     assert(result.plc_calls == 2u);
     assert(target.encode_calls == 11u);
     assert(target.decode_calls == 50u);
+    assert(target.output_calls == 10u);
     for (uint8_t decoder = 0u; decoder < OPENREF_AUDIO_REMOTE_SOURCES;
          decoder++) {
         assert(target.decoder_calls[decoder] == 10u);
@@ -100,6 +110,7 @@ static void test_deadline_failure(void)
     fake_target_t target = {.encode_us = 4000u, .decode_us = 1000u};
     openref_audio_benchmark_hooks_t hooks = {
         encode, decode, clock_us, &target, &target,
+        NULL, NULL,
     };
     openref_audio_benchmark_config_t config = {
         .warmup_blocks = 0u,
@@ -127,6 +138,7 @@ static void test_timer_wraparound(void)
     };
     openref_audio_benchmark_hooks_t hooks = {
         encode, decode, clock_us, &target, &target,
+        NULL, NULL,
     };
     openref_audio_benchmark_config_t config = {0u, 1u, 1u};
     openref_audio_benchmark_t benchmark;
@@ -144,6 +156,7 @@ static void test_warmup_plc_does_not_satisfy_measured_workload(void)
     fake_target_t target = {.encode_us = 100u, .decode_us = 200u};
     openref_audio_benchmark_hooks_t hooks = {
         encode, decode, clock_us, &target, &target,
+        NULL, NULL,
     };
     openref_audio_benchmark_config_t config = {
         .warmup_blocks = 4u,
@@ -171,6 +184,7 @@ static void test_codec_failure_fails_result(void)
     };
     openref_audio_benchmark_hooks_t hooks = {
         encode, decode, clock_us, &target, &target,
+        NULL, NULL,
     };
     openref_audio_benchmark_config_t config = {0u, 1u, 1u};
     openref_audio_benchmark_t benchmark;
@@ -191,6 +205,7 @@ static void test_diagnostic_counters_saturate(void)
     };
     openref_audio_benchmark_hooks_t hooks = {
         encode, decode, clock_us, &target, &target,
+        NULL, NULL,
     };
     openref_audio_benchmark_config_t config = {0u, 1u, 1u};
     openref_audio_benchmark_t benchmark;
@@ -208,6 +223,7 @@ static void test_invalid_configuration(void)
     fake_target_t target = {0};
     openref_audio_benchmark_hooks_t hooks = {
         encode, decode, clock_us, &target, &target,
+        NULL, NULL,
     };
     openref_audio_benchmark_t benchmark;
     openref_audio_benchmark_config_t no_measurement = {0u, 0u, 1u};
@@ -227,6 +243,7 @@ static void test_canonical_workload_schedule(void)
     };
     openref_audio_benchmark_hooks_t hooks = {
         encode, decode, clock_us, &target, &target,
+        NULL, NULL,
     };
     openref_audio_benchmark_t benchmark;
     assert(openref_audio_benchmark_init(&benchmark, NULL, hooks));

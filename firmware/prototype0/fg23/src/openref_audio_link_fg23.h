@@ -33,6 +33,7 @@ typedef struct {
 typedef struct {
     uint32_t reset_hold_us;
     uint32_t transfer_timeout_us;
+    uint32_t inter_transfer_us;
 } openref_audio_fg23_config_t;
 
 typedef struct {
@@ -43,6 +44,9 @@ typedef struct {
     uint8_t rx_wire[OPENREF_AUDIO_LINK_FRAME_BYTES];
     uint32_t reset_started_us;
     uint32_t transfer_started_us;
+    uint32_t last_transfer_completed_us;
+    uint32_t active_frame_local_timestamp_us;
+    uint8_t active_frame_kind;
     uint32_t transfers_started;
     uint32_t transfers_completed;
     uint32_t start_failures;
@@ -52,12 +56,19 @@ typedef struct {
     uint32_t reset_count;
     uint32_t reset_failures;
     uint32_t unexpected_completions;
+    uint32_t remote_egress_samples;
+    uint64_t remote_egress_sum_us;
+    uint32_t remote_egress_min_us;
+    uint32_t remote_egress_max_us;
+    uint32_t remote_egress_histogram[6];
     volatile bool completion_pending;
     volatile bool completion_success;
     bool initialized;
     bool reset_asserted;
     bool transfer_active;
     bool tx_prepared;
+    bool prepared_from_peer_request;
+    bool peer_request_serviced;
 } openref_audio_fg23_t;
 
 bool openref_audio_fg23_init(

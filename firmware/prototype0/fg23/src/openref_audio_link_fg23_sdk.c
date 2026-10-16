@@ -20,8 +20,24 @@
 #define AUDIO_CS_PIN 1u
 #define AUDIO_REQ_PORT gpioPortB
 #define AUDIO_REQ_PIN 2u
-#define AUDIO_RESET_PORT gpioPortB
-#define AUDIO_RESET_PIN 3u
+#define AUDIO_RESET_PORT gpioPortA
+#define AUDIO_RESET_PIN 5u
+
+#ifndef OPENREF_AUDIO_REQUEST_STALL_TEST
+#define OPENREF_AUDIO_REQUEST_STALL_TEST 0
+#endif
+#ifndef OPENREF_AUDIO_REQUEST_STALL_AFTER_TRANSFERS
+#define OPENREF_AUDIO_REQUEST_STALL_AFTER_TRANSFERS 100u
+#endif
+#ifndef OPENREF_AUDIO_REQUEST_STALL_US
+#define OPENREF_AUDIO_REQUEST_STALL_US 3500u
+#endif
+#ifndef OPENREF_AUDIO_DATA_FAULT_TEST
+#define OPENREF_AUDIO_DATA_FAULT_TEST 0
+#endif
+#ifndef OPENREF_AUDIO_DMA_FAILURE_TEST
+#define OPENREF_AUDIO_DMA_FAILURE_TEST 0
+#endif
 
 typedef struct {
     openref_audio_fg23_t *adapter;
@@ -32,6 +48,18 @@ typedef struct {
     bool active;
 } audio_sdk_t;
 static audio_sdk_t sdk;
+#if OPENREF_AUDIO_REQUEST_STALL_TEST
+static bool request_stall_started;
+static bool request_stall_complete;
+static uint32_t request_stall_started_us;
+#endif
+#if OPENREF_AUDIO_DATA_FAULT_TEST
+static bool crc_fault_injected;
+static bool sequence_fault_injected;
+#endif
+#if OPENREF_AUDIO_DMA_FAILURE_TEST
+static bool dma_failure_injected;
+#endif
 
 static void dma_done(sl_dma_channel_handle_t *handle, void *arg, bool error, bool aborted)
 {
@@ -62,6 +90,21 @@ static bool start_transfer(void *arg, const uint8_t *tx, uint8_t *rx, uint16_t l
         length != OPENREF_AUDIO_LINK_FRAME_BYTES) return false;
     s->rx_done = s->tx_done = s->error = false;
     s->active = true;
+#if OPENREF_AUDIO_DATA_FAULT_TEST
+    uint8_t *fault_tx = (uint8_t *)tx;
+    if (!crc_fault_injected && s->adapter->transfers_completed >= 200u) {
+        fault_tx[20] ^= 1u;
+        crc_fault_injected = true;
+    } else if (!sequence_fault_injected &&
+               s->adapter->transfers_completed >= 400u) {
+        openref_audio_link_frame_t frame;
+        if (openref_audio_link_decode(fault_tx, length, &frame)) {
+            frame.sequence++;
+            (void)openref_audio_link_encode(&frame, fault_tx, length);
+            sequence_fault_injected = true;
+        }
+    }
+#endif
     EUSART_IntClear(AUDIO_EUSART, _EUSART_IF_MASK);
     GPIO_PinOutClear(AUDIO_CS_PORT, AUDIO_CS_PIN);
     if (sl_dma_channel_submit_transfer_p2m(&s->rx, (void *)&AUDIO_EUSART->RXDATA,
@@ -75,18 +118,45 @@ static bool start_transfer(void *arg, const uint8_t *tx, uint8_t *rx, uint16_t l
     return true;
 }
 
-static bool request_asserted(void *arg) { (void)arg; return GPIO_PinInGet(AUDIO_REQ_PORT, AUDIO_REQ_PIN) == 0; }
+static bool request_asserted(void *arg)
+{
+    (void)arg;
+    bool asserted = GPIO_PinInGet(AUDIO_REQ_PORT, AUDIO_REQ_PIN) == 0;
+#if OPENREF_AUDIO_REQUEST_STALL_TEST
+    if (asserted && !request_stall_complete && sdk.adapter != NULL &&
+        sdk.adapter->transfers_completed >=
+            OPENREF_AUDIO_REQUEST_STALL_AFTER_TRANSFERS) {
+        uint32_t now_us = RAIL_GetTime();
+        if (!request_stall_started) {
+            request_stall_started = true;
+            request_stall_started_us = now_us;
+        }
+        if ((uint32_t)(now_us - request_stall_started_us) <
+            OPENREF_AUDIO_REQUEST_STALL_US) {
+            return false;
+        }
+        request_stall_complete = true;
+    }
+#endif
+    return asserted;
+}
 static bool set_reset(void *arg, bool asserted) { (void)arg; if (asserted) GPIO_PinOutClear(AUDIO_RESET_PORT, AUDIO_RESET_PIN); else GPIO_PinOutSet(AUDIO_RESET_PORT, AUDIO_RESET_PIN); return true; }
 static uint32_t clock_us(void *arg) { (void)arg; return RAIL_GetTime(); }
 
 bool openref_audio_fg23_sdk_init(openref_audio_fg23_t *adapter)
 {
     EUSART_SpiInit_TypeDef spi = EUSART_SPI_MASTER_INIT_DEFAULT_HF;
-    const openref_audio_fg23_config_t config = { .reset_hold_us = 10000u, .transfer_timeout_us = 2000u };
+    EUSART_SpiAdvancedInit_TypeDef advanced = EUSART_SPI_ADVANCED_INIT_DEFAULT;
+    const openref_audio_fg23_config_t config = {
+        .reset_hold_us = 10000u,
+        .transfer_timeout_us = 2000u,
+        .inter_transfer_us = 2000u,
+    };
     const openref_audio_fg23_hooks_t hooks = { start_transfer, abort_transfer, request_asserted, set_reset, clock_us, &sdk };
     if (adapter == NULL) return false;
     sdk.adapter = adapter;
-    GPIO_PinModeSet(AUDIO_RESET_PORT, AUDIO_RESET_PIN, gpioModePushPull, 0);
+    /* NRST is shared with the debugger and push button: only pull it low. */
+    GPIO_PinModeSet(AUDIO_RESET_PORT, AUDIO_RESET_PIN, gpioModeWiredAndPullUp, 0);
     GPIO_PinModeSet(AUDIO_CS_PORT, AUDIO_CS_PIN, gpioModePushPull, 1);
     GPIO_PinModeSet(AUDIO_REQ_PORT, AUDIO_REQ_PIN, gpioModeInputPullFilter, 1);
     GPIO_PinModeSet(AUDIO_COPI_PORT, AUDIO_COPI_PIN, gpioModePushPull, 0);
@@ -99,6 +169,9 @@ bool openref_audio_fg23_sdk_init(openref_audio_fg23_t *adapter)
     GPIO->EUSARTROUTE[EUSART_NUM(AUDIO_EUSART)].ROUTEEN = GPIO_EUSART_ROUTEEN_TXPEN | GPIO_EUSART_ROUTEEN_RXPEN | GPIO_EUSART_ROUTEEN_SCLKPEN;
     spi.bitRate = 8000000u;
     spi.clockMode = eusartClockMode0;
+    advanced.autoCsEnable = false;
+    advanced.msbFirst = true;
+    spi.advancedSettings = &advanced;
     EUSART_SpiInit(AUDIO_EUSART, &spi);
     if (sl_dma_manager_allocate_channel(NULL, &sdk.rx_number) != SL_STATUS_OK ||
         sl_dma_manager_allocate_channel(NULL, &sdk.tx_number) != SL_STATUS_OK ||
@@ -120,7 +193,14 @@ void openref_audio_fg23_sdk_process(void)
         (AUDIO_EUSART->STATUS & EUSART_STATUS_TXC) != 0u) {
         sdk.active = false;
         GPIO_PinOutSet(AUDIO_CS_PORT, AUDIO_CS_PIN);
-        (void)openref_audio_fg23_transfer_complete_isr(sdk.adapter, true);
+        bool success = true;
+#if OPENREF_AUDIO_DMA_FAILURE_TEST
+        if (!dma_failure_injected && sdk.adapter->transfers_completed >= 100u) {
+            dma_failure_injected = true;
+            success = false;
+        }
+#endif
+        (void)openref_audio_fg23_transfer_complete_isr(sdk.adapter, success);
     }
     if (sdk.adapter != NULL) (void)openref_audio_fg23_process(sdk.adapter);
 }

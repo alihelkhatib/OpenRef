@@ -27,12 +27,18 @@ typedef bool (*openref_benchmark_decode_fn)(
     bool use_plc,
     int16_t pcm[OPENREF_AUDIO_FRAME_SAMPLES]);
 
+typedef void (*openref_benchmark_output_fn)(
+    void *context,
+    const int16_t pcm[OPENREF_AUDIO_FRAME_SAMPLES]);
+
 typedef struct {
     openref_benchmark_encode_fn encode;
     openref_benchmark_decode_fn decode;
     openref_audio_clock_us_fn clock_us;
     void *codec_context;
     void *clock_context;
+    openref_benchmark_output_fn output;
+    void *output_context;
 } openref_audio_benchmark_hooks_t;
 
 typedef struct {

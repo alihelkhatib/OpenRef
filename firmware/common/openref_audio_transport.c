@@ -13,6 +13,22 @@ void openref_audio_transport_init(openref_audio_transport_t *transport)
     openref_audio_link_queue_init(&transport->audio_rx);
 }
 
+void openref_audio_transport_reset_session(openref_audio_transport_t *transport)
+{
+    if (transport == NULL) {
+        return;
+    }
+    transport->audio_tx.head = 0u;
+    transport->audio_tx.count = 0u;
+    transport->audio_rx.head = 0u;
+    transport->audio_rx.count = 0u;
+    transport->status_pending = false;
+    transport->latest_status_valid = false;
+    memset(transport->sequence_valid, 0, sizeof(transport->sequence_valid));
+    memset(transport->last_sequence, 0, sizeof(transport->last_sequence));
+    transport->idle_sequence = 0u;
+}
+
 bool openref_audio_transport_queue(
     openref_audio_transport_t *transport,
     const openref_audio_link_frame_t *frame)
@@ -62,6 +78,8 @@ bool openref_audio_transport_prepare_tx(
         }
     }
     frame.producer_queue_depth = transport->audio_tx.count;
+    transport->prepared_kind = frame.kind;
+    transport->prepared_local_timestamp_us = frame.local_timestamp_us;
     if (!openref_audio_link_encode(&frame, wire, OPENREF_AUDIO_LINK_FRAME_BYTES)) {
         return false;
     }
@@ -69,9 +87,10 @@ bool openref_audio_transport_prepare_tx(
     return true;
 }
 
-bool openref_audio_transport_accept_rx(
+static bool accept_rx_at(
     openref_audio_transport_t *transport,
-    const uint8_t wire[OPENREF_AUDIO_LINK_FRAME_BYTES])
+    const uint8_t wire[OPENREF_AUDIO_LINK_FRAME_BYTES],
+    uint32_t local_timestamp_us)
 {
     if (transport == NULL || wire == NULL) {
         return false;
@@ -81,6 +100,7 @@ bool openref_audio_transport_accept_rx(
         transport->malformed_frames++;
         return false;
     }
+    frame.local_timestamp_us = local_timestamp_us;
     if (frame.kind == OPENREF_AUDIO_LINK_STATUS) {
         transport->latest_status = frame;
         transport->latest_status_valid = true;
@@ -97,6 +117,21 @@ bool openref_audio_transport_accept_rx(
     transport->last_sequence[source_index] = frame.sequence;
     transport->sequence_valid[source_index] = true;
     return openref_audio_link_queue_push(&transport->audio_rx, &frame);
+}
+
+bool openref_audio_transport_accept_rx(
+    openref_audio_transport_t *transport,
+    const uint8_t wire[OPENREF_AUDIO_LINK_FRAME_BYTES])
+{
+    return accept_rx_at(transport, wire, 0u);
+}
+
+bool openref_audio_transport_accept_rx_at(
+    openref_audio_transport_t *transport,
+    const uint8_t wire[OPENREF_AUDIO_LINK_FRAME_BYTES],
+    uint32_t local_timestamp_us)
+{
+    return accept_rx_at(transport, wire, local_timestamp_us);
 }
 
 bool openref_audio_transport_pop_audio(

@@ -8,10 +8,25 @@ param(
     [switch]$EnableNetwork,
     [ValidateRange(1, 6)]
     [int]$NetworkNodeId = 1,
+    [ValidateRange(1, 63)]
+    [int]$NetworkMemberMask = 15,
     [switch]$EnableLc3Benchmark,
     [string]$Lc3Root = "",
     [switch]$EnableWatchdog,
     [switch]$EnableAudioLink,
+    [switch]$EnableAudioProtocolTest,
+    [switch]$EnableAudioProtocolRequestTest,
+    [switch]$EnableAudioRequestStallTest,
+    [switch]$EnableAudioDataFaultTest,
+    [switch]$EnableAudioDmaFailureTest,
+    [switch]$EnableAudioQueuePressureTest,
+    [switch]$EnableSpiWireTest,
+    [ValidateRange(100000, 20000000)]
+    [int]$SpiWireTestBitRate = 8000000,
+    [ValidateRange(1, 10000000)]
+    [int]$SpiWireTestTransfers = 1000,
+    [ValidateRange(1, 10000000)]
+    [int]$AudioProtocolTestTransfers = 1000,
     [string]$EmlibSourceRoot = "",
     [switch]$EnableGpioMarkers,
     [string]$BuildMarker = "",
@@ -106,6 +121,10 @@ Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\op
 Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\openref_audio_link_fg23.c") -Destination $overlayFg23
 Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\openref_audio_link_fg23_sdk.h") -Destination $overlayFg23
 Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\openref_audio_link_fg23_sdk.c") -Destination $overlayFg23
+Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\openref_audio_protocol_test_fg23.h") -Destination $overlayFg23
+Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\openref_audio_protocol_test_fg23.c") -Destination $overlayFg23
+Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\openref_spi_wire_test_fg23.h") -Destination $overlayFg23
+Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\openref_spi_wire_test_fg23.c") -Destination $overlayFg23
 Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\openref_watchdog_fg23.h") -Destination $overlayFg23
 Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\openref_watchdog_fg23.c") -Destination $overlayFg23
 Copy-Item -Force -Path (Join-Path $repoRootPath "firmware\prototype0\fg23\src\openref_watchdog_fg23_sdk.h") -Destination $overlayFg23
@@ -147,13 +166,46 @@ target_include_directories(slc PRIVATE
 )
 "@
 
-if ($EnableAudioLink) {
+if ($EnableAudioLink -or $EnableAudioProtocolTest -or $EnableAudioProtocolRequestTest) {
     $cmake += @"
 
 target_sources(rail_soc_railtest PRIVATE
     `${CMAKE_CURRENT_LIST_DIR}/../openref/fg23/openref_audio_link_fg23_sdk.c
 )
 target_compile_definitions(rail_soc_railtest PRIVATE OPENREF_APP_AUDIO_LINK_FG23=1)
+"@
+}
+
+if ($EnableAudioProtocolTest -or $EnableAudioProtocolRequestTest) {
+    $cmake += @"
+
+target_sources(rail_soc_railtest PRIVATE
+    `${CMAKE_CURRENT_LIST_DIR}/../openref/fg23/openref_audio_protocol_test_fg23.c
+)
+target_compile_definitions(rail_soc_railtest PRIVATE
+    OPENREF_APP_AUDIO_PROTOCOL_TEST=1
+    OPENREF_AUDIO_PROTOCOL_TEST_TRANSFERS=$($AudioProtocolTestTransfers)u
+    OPENREF_AUDIO_PROTOCOL_REQUEST_TEST=$(if ($EnableAudioProtocolRequestTest) { 1 } else { 0 })
+    OPENREF_AUDIO_REQUEST_STALL_TEST=$(if ($EnableAudioRequestStallTest) { 1 } else { 0 })
+    OPENREF_AUDIO_DATA_FAULT_TEST=$(if ($EnableAudioDataFaultTest) { 1 } else { 0 })
+    OPENREF_AUDIO_DMA_FAILURE_TEST=$(if ($EnableAudioDmaFailureTest) { 1 } else { 0 })
+    OPENREF_AUDIO_EXPECT_DMA_FAILURE_RECOVERY=$(if ($EnableAudioDmaFailureTest) { 1 } else { 0 })
+    OPENREF_AUDIO_EXPECT_QUEUE_PRESSURE=$(if ($EnableAudioQueuePressureTest) { 1 } else { 0 })
+)
+"@
+}
+
+if ($EnableSpiWireTest) {
+    $cmake += @"
+
+target_sources(rail_soc_railtest PRIVATE
+    `${CMAKE_CURRENT_LIST_DIR}/../openref/fg23/openref_spi_wire_test_fg23.c
+)
+target_compile_definitions(rail_soc_railtest PRIVATE
+    OPENREF_APP_SPI_WIRE_TEST=1
+    OPENREF_SPI_WIRE_TEST_BITRATE=$($SpiWireTestBitRate)u
+    OPENREF_SPI_WIRE_TEST_TRANSFERS=$($SpiWireTestTransfers)u
+)
 "@
 }
 
@@ -205,7 +257,7 @@ target_compile_definitions(rail_soc_railtest PRIVATE OPENREF_APP_AUTOROLE=1)
 if ($EnableNetwork) {
     $cmake += @"
 
-target_compile_definitions(rail_soc_railtest PRIVATE OPENREF_APP_NETWORK=1 OPENREF_APP_NETWORK_NODE_ID=$NetworkNodeId)
+target_compile_definitions(rail_soc_railtest PRIVATE OPENREF_APP_NETWORK=1 OPENREF_APP_NETWORK_NODE_ID=$NetworkNodeId OPENREF_APP_NETWORK_MEMBER_MASK=$NetworkMemberMask)
 "@
 }
 

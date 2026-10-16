@@ -32,6 +32,8 @@ typedef struct {
     uint8_t flags;
     uint16_t sequence;
     uint32_t timestamp_us;
+    /* Local-only receive timestamp; not serialized on the 98-byte wire. */
+    uint32_t local_timestamp_us;
     uint8_t producer_queue_depth;
     uint8_t payload[OPENREF_AUDIO_LINK_PAYLOAD_BYTES];
 } openref_audio_link_frame_t;

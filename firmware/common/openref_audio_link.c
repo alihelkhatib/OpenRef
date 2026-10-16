@@ -110,6 +110,7 @@ bool openref_audio_link_decode(
     frame->flags = wire[5];
     frame->sequence = read_u16_le(&wire[6]);
     frame->timestamp_us = read_u32_le(&wire[8]);
+    frame->local_timestamp_us = 0u;
     frame->producer_queue_depth = wire[14];
     memcpy(frame->payload, &wire[OPENREF_AUDIO_LINK_HEADER_BYTES],
            OPENREF_AUDIO_LINK_PAYLOAD_BYTES);

@@ -94,10 +94,38 @@ static void test_latest_status_replaces_old_status(void)
     assert(decoded.sequence == 2u);
 }
 
+static void test_session_reset_drops_stale_state_and_preserves_diagnostics(void)
+{
+    openref_audio_transport_t transport;
+    openref_audio_transport_init(&transport);
+    openref_audio_link_frame_t audio = audio_frame(10u);
+    uint8_t wire[OPENREF_AUDIO_LINK_FRAME_BYTES];
+    assert(openref_audio_transport_queue(&transport, &audio));
+    assert(openref_audio_link_encode(&audio, wire, sizeof(wire)));
+    assert(openref_audio_transport_accept_rx(&transport, wire));
+    wire[20] ^= 1u;
+    assert(!openref_audio_transport_accept_rx(&transport, wire));
+    uint32_t malformed = transport.malformed_frames;
+    uint32_t pushes = transport.audio_tx.pushes;
+
+    openref_audio_transport_reset_session(&transport);
+    assert(transport.audio_tx.count == 0u && transport.audio_rx.count == 0u);
+    assert(!transport.status_pending && !transport.latest_status_valid);
+    assert(!transport.sequence_valid[1] && transport.idle_sequence == 0u);
+    assert(transport.malformed_frames == malformed);
+    assert(transport.audio_tx.pushes == pushes);
+
+    audio.sequence = 0u;
+    assert(openref_audio_link_encode(&audio, wire, sizeof(wire)));
+    assert(openref_audio_transport_accept_rx(&transport, wire));
+    assert(transport.sequence_gaps == 0u);
+}
+
 int main(void)
 {
     test_audio_priority_and_request();
     test_idle_and_receive_diagnostics();
     test_latest_status_replaces_old_status();
+    test_session_reset_drops_stale_state_and_preserves_diagnostics();
     return 0;
 }

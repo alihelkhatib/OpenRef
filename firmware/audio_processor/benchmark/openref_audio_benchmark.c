@@ -198,6 +198,9 @@ bool openref_audio_benchmark_step(openref_audio_benchmark_t *benchmark)
         finalize(benchmark);
         return false;
     }
+    if (benchmark->hooks.output != NULL) {
+        benchmark->hooks.output(benchmark->hooks.output_context, headphone);
+    }
 
     if (benchmark->total_blocks >= benchmark->config.warmup_blocks) {
         benchmark->result.completed_blocks++;
