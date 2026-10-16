@@ -271,6 +271,146 @@ TESTS = {
         "firmware/audio_processor/targets/mimxrt595_evk/openref_rt595_bootstrap.c",
         "firmware/audio_processor/targets/mimxrt595_evk/openref_rt595_bootstrap_test.c",
     ],
+    "radio_session": [
+        "firmware/common/openref_crew_session.c",
+        "firmware/common/openref_radio_session.c",
+        "firmware/common/openref_radio_session_test.c",
+    ],
+    "secure_startup": [
+        "firmware/common/openref_boot_counter.c",
+        "firmware/common/openref_crew_session.c",
+        "firmware/common/openref_radio_session.c",
+        "firmware/common/openref_secure_startup.c",
+        "firmware/common/openref_secure_startup_test.c",
+    ],
+    "secure_transport": [
+        "firmware/common/openref_network_packet.c",
+        "firmware/common/openref_proto0_packet.c",
+        "firmware/common/openref_secure_network_packet.c",
+        "firmware/common/openref_secure_transport.c",
+        "firmware/common/openref_secure_transport_test.c",
+        "firmware/common/openref_security.c",
+    ],
+    "boot_state_store_fg23": [
+        "firmware/prototype0/fg23/src/openref_boot_state_store_fg23.c",
+        "firmware/prototype0/fg23/src/openref_boot_state_store_fg23_test.c",
+        "firmware/system/common/openref_config_store.c",
+    ],
+    "config_store_fg23": [
+        "firmware/prototype0/fg23/src/openref_config_store_fg23.c",
+        "firmware/prototype0/fg23/src/openref_config_store_fg23_test.c",
+        "firmware/system/common/openref_config_store.c",
+    ],
+    "device_record_store_fg23": [
+        "firmware/prototype0/fg23/src/openref_device_record_store_fg23.c",
+        "firmware/prototype0/fg23/src/openref_device_record_store_fg23_test.c",
+        "firmware/system/common/openref_config_store.c",
+    ],
+    "network_epoch_fg23": [
+        "firmware/prototype0/fg23/src/openref_network_epoch_fg23.c",
+        "firmware/prototype0/fg23/src/openref_network_epoch_fg23_test.c",
+    ],
+    "radio_session_fg23": [
+        "firmware/common/openref_crew_session.c",
+        "firmware/common/openref_network.c",
+        "firmware/common/openref_network_packet.c",
+        "firmware/common/openref_proto0_packet.c",
+        "firmware/common/openref_radio_session.c",
+        "firmware/prototype0/fg23/src/openref_network_fg23.c",
+        "firmware/prototype0/fg23/src/openref_radio_session_fg23.c",
+        "firmware/prototype0/fg23/src/openref_radio_session_fg23_test.c",
+    ],
+    "reset_cause_fg23": [
+        "firmware/prototype0/fg23/src/openref_reset_cause_fg23.c",
+        "firmware/prototype0/fg23/src/openref_reset_cause_fg23_test.c",
+    ],
+    "secure_startup_fg23": [
+        "firmware/common/openref_boot_counter.c",
+        "firmware/common/openref_crew_session.c",
+        "firmware/common/openref_network.c",
+        "firmware/common/openref_network_packet.c",
+        "firmware/common/openref_proto0_packet.c",
+        "firmware/common/openref_radio_session.c",
+        "firmware/common/openref_secure_startup.c",
+        "firmware/prototype0/fg23/src/openref_boot_counter_fg23.c",
+        "firmware/prototype0/fg23/src/openref_network_fg23.c",
+        "firmware/prototype0/fg23/src/openref_radio_session_fg23.c",
+        "firmware/prototype0/fg23/src/openref_secure_startup_fg23.c",
+        "firmware/prototype0/fg23/src/openref_secure_startup_fg23_test.c",
+    ],
+    "security_counters_fg23": [
+        "firmware/prototype0/fg23/src/openref_security_counters_fg23.c",
+        "firmware/prototype0/fg23/src/openref_security_counters_fg23_test.c",
+    ],
+    "boot_confirmation": [
+        "firmware/system/common/openref_boot_confirmation.c",
+        "firmware/system/common/openref_boot_confirmation_test.c",
+        "firmware/system/common/openref_boot_policy.c",
+    ],
+    "boot_state_store": [
+        "firmware/system/common/openref_boot_policy.c",
+        "firmware/system/common/openref_boot_state_store.c",
+        "firmware/system/common/openref_boot_state_store_test.c",
+        "firmware/system/common/openref_config_store.c",
+    ],
+    "device_record_store": [
+        "firmware/system/common/openref_config_store.c",
+        "firmware/system/common/openref_device_lifecycle.c",
+        "firmware/system/common/openref_device_record_store.c",
+        "firmware/system/common/openref_device_record_store_test.c",
+    ],
+    "prototype1_runtime_integration": [
+        "firmware/system/common/openref_config_store.c",
+        "firmware/system/common/openref_peer_supervisor.c",
+        "firmware/system/common/openref_power_supervisor.c",
+        "firmware/system/common/openref_prototype1_runtime_integration_test.c",
+        "firmware/system/common/openref_safety_arbiter.c",
+        "firmware/system/common/openref_safety_gate_driver.c",
+        "firmware/system/common/openref_settings_runtime.c",
+        "firmware/system/common/openref_settings_v1.c",
+        "firmware/system/common/openref_startup_supervisor.c",
+        "firmware/system/common/openref_system_runtime.c",
+        "firmware/system/common/openref_volume_manager.c",
+    ],
+    "safety_gate_driver": [
+        "firmware/system/common/openref_peer_supervisor.c",
+        "firmware/system/common/openref_power_supervisor.c",
+        "firmware/system/common/openref_safety_arbiter.c",
+        "firmware/system/common/openref_safety_gate_driver.c",
+        "firmware/system/common/openref_safety_gate_driver_test.c",
+        "firmware/system/common/openref_startup_supervisor.c",
+    ],
+    "settings_runtime": [
+        "firmware/system/common/openref_config_store.c",
+        "firmware/system/common/openref_settings_runtime.c",
+        "firmware/system/common/openref_settings_runtime_test.c",
+        "firmware/system/common/openref_settings_v1.c",
+        "firmware/system/common/openref_volume_manager.c",
+    ],
+    "settings_v1": [
+        "firmware/system/common/openref_settings_v1.c",
+        "firmware/system/common/openref_settings_v1_test.c",
+    ],
+    "system_runtime": [
+        "firmware/system/common/openref_peer_supervisor.c",
+        "firmware/system/common/openref_power_supervisor.c",
+        "firmware/system/common/openref_safety_arbiter.c",
+        "firmware/system/common/openref_safety_gate_driver.c",
+        "firmware/system/common/openref_startup_supervisor.c",
+        "firmware/system/common/openref_system_runtime.c",
+        "firmware/system/common/openref_system_runtime_test.c",
+    ],
+    "update_stager": [
+        "firmware/system/common/openref_boot_policy.c",
+        "firmware/system/common/openref_update_stager.c",
+        "firmware/system/common/openref_update_stager_test.c",
+        "firmware/system/common/openref_update_verifier.c",
+    ],
+    "watchdog_driver": [
+        "firmware/system/common/openref_watchdog_driver.c",
+        "firmware/system/common/openref_watchdog_driver_test.c",
+        "firmware/system/common/openref_watchdog_gate.c",
+    ],
 }
 
 
@@ -279,6 +419,9 @@ def main() -> int:
     parser.add_argument("--zig", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
+    # Resolve caller-relative paths before invoking the compiler from ROOT.
+    args.zig = args.zig.resolve()
+    args.output_dir = args.output_dir.resolve()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     environment = os.environ.copy()
     environment["ZIG_GLOBAL_CACHE_DIR"] = str(args.output_dir / "global-cache")
@@ -292,17 +435,26 @@ def main() -> int:
         "-Ifirmware/audio_processor/targets/mimxrt595_evk",
         "-Ifirmware/system/common",
     ]
+    failed: list[str] = []
     for name, sources in TESTS.items():
         executable = args.output_dir / f"{name}.exe"
-        subprocess.run(
-            [*common, *sources, "-o", str(executable)],
-            cwd=ROOT,
-            env=environment,
-            check=True,
-        )
-        subprocess.run([str(executable)], cwd=ROOT, check=True)
-        print(f"PASS {name}")
-    return 0
+        try:
+            subprocess.run(
+                [*common, *sources, "-o", str(executable)],
+                cwd=ROOT,
+                env=environment,
+                check=True,
+            )
+            subprocess.run([str(executable)], cwd=ROOT, check=True)
+        except subprocess.CalledProcessError:
+            failed.append(name)
+            print(f"FAIL {name}", flush=True)
+            continue
+        print(f"PASS {name}", flush=True)
+    print(f"{len(TESTS) - len(failed)} passed, {len(failed)} failed", flush=True)
+    if failed:
+        print("Failed tests: " + ", ".join(failed), flush=True)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

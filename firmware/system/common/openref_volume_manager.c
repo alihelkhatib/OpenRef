@@ -25,6 +25,18 @@ bool openref_volume_manager_init(
     return true;
 }
 
+bool openref_volume_manager_restore_step(
+    openref_volume_manager_t *manager, uint8_t step)
+{
+    if (manager == NULL || step >= manager->config.step_count ||
+        (manager->mute_reasons & OPENREF_VOLUME_MUTE_STARTUP) == 0u) {
+        return false;
+    }
+    manager->requested_step = step > manager->active_ceiling_step
+        ? manager->active_ceiling_step : step;
+    return true;
+}
+
 bool openref_volume_manager_step(
     openref_volume_manager_t *manager,
     int8_t direction)

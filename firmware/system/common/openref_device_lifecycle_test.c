@@ -117,6 +117,13 @@ static void test_explicit_quarantine_and_corrupt_persisted_state(void)
 
 int main(void)
 {
+    assert(!openref_device_record_valid(NULL));
+    openref_device_record_t invalid = {.state = (openref_device_state_t)-1};
+    assert(!openref_device_record_valid(&invalid));
+    invalid.state = OPENREF_DEVICE_FACTORY_TEST;
+    assert(!openref_device_record_valid(&invalid));
+    invalid.generation = 1u;
+    assert(openref_device_record_valid(&invalid));
     test_ordered_provision_lock_and_retire();
     test_evidence_and_backend_failures_quarantine();
     test_explicit_quarantine_and_corrupt_persisted_state();

@@ -36,6 +36,10 @@ bool openref_volume_manager_step(
     openref_volume_manager_t *manager,
     int8_t direction);
 
+/* Restore a preference during muted startup, bounded by the active ceiling. */
+bool openref_volume_manager_restore_step(
+    openref_volume_manager_t *manager, uint8_t step);
+
 bool openref_volume_manager_set_ceiling(
     openref_volume_manager_t *manager,
     uint8_t ceiling_step);

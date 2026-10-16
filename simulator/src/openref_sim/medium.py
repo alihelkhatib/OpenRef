@@ -38,6 +38,10 @@ class SharedMedium:
         self.active: list[Transmission] = []
 
     def add_loss_window(self, start_us: int, duration_us: int, probability: float) -> None:
+        if start_us < 0 or duration_us <= 0:
+            raise ValueError("loss windows require a nonnegative start and positive duration")
+        if not 0 <= probability <= 1:
+            raise ValueError("loss probability must be between 0 and 1")
         self.loss_windows.append((start_us, start_us + duration_us, probability))
 
     def _loss_probability(self, time_us: int) -> float:

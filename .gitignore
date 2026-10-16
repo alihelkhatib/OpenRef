@@ -13,6 +13,9 @@ __pycache__/
 venv/
 .pytest-*
 
+# Local scratch space, downloaded references, and generated test/build output.
+tmp/
+
 # Local engineering run artifacts. Keep the directory guide, but do not commit
 # raw serial logs, captures, firmware binaries, or machine-specific manifests.
 artifacts/local/
@@ -33,6 +36,7 @@ firmware/**/Debug/
 firmware/**/Release/
 firmware/**/.settings/
 firmware/**/.metadata/
+firmware/**/.pio/
 firmware/**/*.log
 firmware/**/*.csv
 firmware/**/*.json

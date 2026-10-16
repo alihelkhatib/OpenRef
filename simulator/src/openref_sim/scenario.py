@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+import math
 from typing import Any
 
 import yaml
@@ -46,6 +47,39 @@ class Scenario:
     election_delay_ms: float = 50.0
     initial_coordinator_id: int = 1
     faults: tuple[FaultSpec, ...] = field(default_factory=tuple)
+
+    def __post_init__(self) -> None:
+        """Reject inputs that would stall the event loop or distort evidence."""
+        positive = (
+            "duration_seconds", "frame_duration_ms", "encoded_bitrate_bps",
+            "radio_bitrate_bps", "slot_spacing_us", "schedule_slots",
+            "max_queue_frames", "audio_deadline_ms", "heartbeat_interval_ms",
+            "heartbeat_timeout_ms", "election_delay_ms",
+        )
+        for name in positive:
+            value = getattr(self, name)
+            if not math.isfinite(value) or value <= 0:
+                raise ValueError(f"{name} must be finite and positive")
+        for name in ("overhead_bytes", "security_overhead_bytes", "preamble_us", "propagation_delay_us"):
+            value = getattr(self, name)
+            if not math.isfinite(value) or value < 0:
+                raise ValueError(f"{name} must be finite and nonnegative")
+        for name in ("duration_us", "frame_interval_us", "audio_deadline_us",
+                     "heartbeat_interval_us", "heartbeat_timeout_us", "election_delay_us"):
+            if getattr(self, name) < 1:
+                raise ValueError(f"{name} must be at least one microsecond")
+        if not 0 <= self.packet_loss_probability <= 1:
+            raise ValueError("packet_loss_probability must be between 0 and 1")
+        node_ids = [node.node_id for node in self.nodes]
+        if not node_ids or len(set(node_ids)) != len(node_ids):
+            raise ValueError("nodes must contain unique node IDs and cannot be empty")
+        if self.initial_coordinator_id not in node_ids:
+            raise ValueError("initial_coordinator_id must reference an existing node")
+        if self.schedule_slots < len(node_ids):
+            raise ValueError("schedule_slots must accommodate every node")
+        for node in self.nodes:
+            if not math.isfinite(node.drift_ppm) or node.drift_ppm <= -1_000_000:
+                raise ValueError("drift_ppm must produce a finite positive clock rate")
 
     @property
     def node_count(self) -> int:
