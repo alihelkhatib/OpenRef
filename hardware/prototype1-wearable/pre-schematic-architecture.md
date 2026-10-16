@@ -1,8 +1,8 @@
 # Prototype 1 Pre-Schematic Architecture
 
 **Document ID:** OR-HW-004
-**Revision:** 0.1
-**Status:** Controlled pre-schematic baseline; component selection gated
+**Revision:** 0.2
+**Status:** Rev-A schematic capture authorized with named evaluation dispositions
 
 ## Purpose
 
@@ -15,7 +15,7 @@ audio, or mechanical gates in the readiness checklist.
 
 | Sheet | Function | Required boundary evidence |
 |---|---|---|
-| 01 | Protected 1S pack entry, reverse blocking, input limiting, ship/load switch | insertion transient, reverse case, short protection, leakage |
+| 01 | Protected 1S pack entry, reverse MOSFET, hardware ship controller/switch, then input limiting and runtime switch | insertion transient, reverse case, forced-off behavior, short protection, ship leakage |
 | 02 | Always-on monitor and power sequencing | UV/temperature thresholds, rail order, hard shutdown |
 | 03 | FG23 radio/network processor and debug | secured 114-byte airtime, TX/RX current, RF path decision |
 | 04 | RT-class audio processor and debug | LC3/mixer timing, memory, current, peer recovery |
@@ -29,8 +29,11 @@ audio, or mechanical gates in the readiness checklist.
 Use unambiguous domain names through schematic and layout:
 
 - `VBAT_PROTECTED`: pack output after pack-internal protection;
-- `VSYS_BLOCKED`: after wearable reverse-current and insertion protection;
+- `V_PACK_POLARIZED`: after the zero-static-current reverse-polarity MOSFET;
+- `V_SHIP_ON`: after the pack-side ultra-low-leakage ship switch;
+- `VSYS_BLOCKED`: after active insertion and current protection, energized only outside ship mode;
 - `V_ALWAYS_ON`: supervisor, latch, wake, pack sensing;
+- `VSYS_SWITCHED`: subsystem input after the always-on-controlled load switch;
 - `V_RADIO`: FG23 and RF-domain supply;
 - `V_AUDIO`: audio-processor I/O and permitted core regulators;
 - `V_CODEC`: codec analog/digital and microphone-bias source;
@@ -41,6 +44,21 @@ high-frequency decoupling, a removable current-measurement link, and accessible
 voltage/ground test points. No signal may back-power a disabled domain; use
 defined reset states or isolation where the powered side can drive the
 unpowered side.
+
+The required source order is `VBAT_PROTECTED -> REVERSE_PROTECTION ->
+V_PACK_POLARIZED -> SHIP_SWITCH -> V_SHIP_ON -> INPUT_PROTECTION ->
+VSYS_BLOCKED`. From there, `VSYS_BLOCKED -> V_ALWAYS_ON` and, in parallel,
+`VSYS_BLOCKED -> SYSTEM_SWITCH -> VSYS_SWITCHED`. The radio, audio, codec, and
+haptic regulators are supplied by `VSYS_SWITCHED`. `V_ALWAYS_ON` may never be
+placed downstream of `SYSTEM_SWITCH`, because it owns that switch and the
+fail-safe mute.
+
+`LTC2955ITS8-1#TRMPBF` is powered from `V_PACK_POLARIZED` and controls the
+pack-side `TPS22919DCKR`. Its KILL input receives an automatic hardware hold
+from `V_SHIP_ON`; always-on safety logic may pull it low for orderly shutdown.
+The application MCU is not required to keep the unit on, enter ship mode, or
+complete the forced long-press hardware turnoff. Populate 0.68 uF on TMR for an
+approximately 3.6 s forced-off press and verify the actual interval.
 
 ## Processor and Recovery Nets
 
@@ -100,8 +118,16 @@ not verification.
 ## Capture Entry and Release Gates
 
 CAD library preparation and hierarchical sheet capture may begin against this
-baseline. Part numbers, board outline, copper geometry, RF matching, regulator
-ratings, acoustic gain values, and connector footprints remain provisional
-until their named evidence is available. A schematic review may not be called
-complete while any readiness item is open or lacks an explicit, risk-owned
-waiver in the decision log.
+baseline and OR-HW-014 through OR-HW-019. Exact rev-A evaluation parts, pin
+allocation, validation thresholds, and every unresolved input are now named.
+Board outline, copper geometry, RF matching, final acoustic gain, and
+production BOM remain provisional until their named evidence is available. A
+schematic review may not be called complete while any blocker lacks the owner,
+evidence, correction path, and schedule impact recorded in OR-HW-016.
+
+## Revision History
+
+| Revision | Date | Change |
+|---|---|---|
+| 0.1 | 2026-09-09 | Initial controlled pre-schematic partition. |
+| 0.2 | 2026-09-15 | Added corrected always-on topology and linked the rev-A audio/power design-input package. |

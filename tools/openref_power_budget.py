@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 from pathlib import Path
 from typing import Any
@@ -38,7 +39,7 @@ def _evidence_class(value: Any, label: str, unmeasured: list[str]) -> str:
     return evidence_class
 
 
-def evaluate(config: dict[str, Any]) -> dict[str, Any]:
+def _evaluate_single(config: dict[str, Any]) -> dict[str, Any]:
     battery = config["battery"]
     voltage_v = float(battery["nominal_voltage_v"])
     capacity_mah = float(battery["capacity_mah"])
@@ -126,6 +127,81 @@ def evaluate(config: dict[str, Any]) -> dict[str, Any]:
         "unmeasured_inputs": unmeasured_inputs,
         "loads": loads,
     }
+
+
+def evaluate(config: dict[str, Any]) -> dict[str, Any]:
+    """Evaluate the baseline and any explicitly named operating cases.
+
+    A case inherits the baseline loads and may override only load calculation
+    fields. This keeps evidence and part attribution in one place while making
+    idle, coordinator, talker, retry, and other production cases comparable.
+    """
+    result = _evaluate_single(config)
+    cases = config.get("operating_cases", [])
+    if not isinstance(cases, list):
+        raise ValueError("operating_cases must be a list")
+    if not cases:
+        return result
+
+    load_names = [str(load["name"]) for load in config["loads"]]
+    if len(load_names) != len(set(load_names)):
+        raise ValueError("baseline load names must be unique")
+    seen_cases: set[str] = set()
+    evaluated_cases: list[dict[str, Any]] = []
+    allowed_overrides = {
+        "duty_cycle", "conversion_efficiency", "power_mw",
+        "voltage_v", "current_ma",
+    }
+    for case in cases:
+        if not isinstance(case, dict):
+            raise ValueError("each operating case must be an object")
+        case_name = str(case.get("name", "")).strip()
+        if not case_name or case_name in seen_cases:
+            raise ValueError("operating case names must be non-empty and unique")
+        seen_cases.add(case_name)
+        overrides = case.get("load_overrides", {})
+        if not isinstance(overrides, dict):
+            raise ValueError(f"load_overrides for {case_name} must be an object")
+        unknown_loads = set(overrides) - set(load_names)
+        if unknown_loads:
+            raise ValueError(
+                f"unknown load override in {case_name}: {sorted(unknown_loads)}")
+
+        case_config = copy.deepcopy(config)
+        case_config.pop("operating_cases", None)
+        case_config["name"] = case_name
+        if "target_endurance_h" in case:
+            case_config["target_endurance_h"] = case["target_endurance_h"]
+        for load in case_config["loads"]:
+            values = overrides.get(load["name"], {})
+            if not isinstance(values, dict) or set(values) - allowed_overrides:
+                raise ValueError(f"invalid load override for {load['name']}")
+            if "power_mw" in values:
+                load.pop("voltage_v", None)
+                load.pop("current_ma", None)
+            elif "voltage_v" in values or "current_ma" in values:
+                load.pop("power_mw", None)
+            load.update(values)
+        case_result = _evaluate_single(case_config)
+        case_result["description"] = str(case.get("description", ""))
+        evaluated_cases.append(case_result)
+
+    result["operating_cases"] = evaluated_cases
+    worst = max(evaluated_cases, key=lambda item: item["total_average_mw"])
+    result["worst_active_case"] = {
+        "name": worst["name"],
+        "total_average_mw": worst["total_average_mw"],
+        "estimated_endurance_h": worst["estimated_endurance_h"],
+        "target_margin_h": worst["target_margin_h"],
+    }
+    result["release_ready"] = result["release_ready"] and all(
+        case["release_ready"] for case in evaluated_cases)
+    result["unmeasured_inputs"] = sorted(set(
+        result["unmeasured_inputs"] + [
+            item for case in evaluated_cases for item in case["unmeasured_inputs"]
+        ]
+    ))
+    return result
 
 
 def main() -> int:

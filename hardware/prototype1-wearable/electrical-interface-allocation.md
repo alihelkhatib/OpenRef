@@ -26,6 +26,9 @@ Prototype 1 exposes compact, normally unpopulated interfaces:
 - radio TX-start, audio capture-ready, and playback-commit timing markers;
 - removable current links for radio, audio, and codec/headset domains;
 - battery voltage, temperature, regulator enable, and power-good pads.
+- pack-entry `VBAT_PROTECTED`, `V_PACK_POLARIZED`, `V_SHIP_ON`, and
+  `VSYS_BLOCKED` current/voltage access plus `POWER_BUTTON_N`, `SHIP_ENABLE`,
+  `SHIP_KILL_N`, and `SHIP_INT_N` pads for the hardware ship gate.
 
 A Tag-Connect-style footprint is the prototype debug direction, but the exact
 footprint is not frozen. Production pads remain fixture-accessible after
@@ -36,6 +39,9 @@ assembly without becoming user-accessible conductors.
 Allocate microphone, microphone return, earpiece drive/return, accessory ID,
 shield/drain, and connector-detect functions. Allocate direct GPIO for
 power/latch, volume up, volume down, and crew/join, plus at least one multicolor
-indicator and one vibration-driver control. The connector family remains a
-mechanical decision.
+indicator and one vibration-driver control. The primary PTT uses the distinct
+outboard upper-side actuator; power and secondary controls are recessed or
+guarded elsewhere. `M5-04PFFP-SF7001` is the top-exit Rev-A evaluation
+connector only; its retention, strain relief, sweat behavior, headset
+compatibility, and production qualification remain provisional.
 

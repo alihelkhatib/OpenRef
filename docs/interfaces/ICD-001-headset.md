@@ -1,7 +1,7 @@
 # OR-ICD-001: Headset Interface
 
-**Revision:** 0.3
-**Status:** Prototype electrical baseline; production connector deferred
+**Revision:** 0.5
+**Status:** Rev-A evaluation electrical baseline; top-exit M5 is explicitly provisional
 
 ## Purpose
 
@@ -20,11 +20,26 @@ The interface shall:
 - support deterministic accessory compatibility;
 - avoid user-accessible settings that can create unsafe listening levels.
 
-## Deferred Decisions
+## Rev-A Evaluation Selection
 
-- connector family;
-- accessory identification;
-- waterproofing approach.
+- `TAC5111IRGER` mono codec, with `TAC5112IRGER` as a reviewed functional
+  alternate rather than a drop-in qualification;
+- 2.5 V microphone bias through `ERJ-2RKF2201X` (2.21 kohm, 1%);
+- `TS5A22364DGSR` independent fail-safe output mute;
+- `ERJ-2RKF47R0X` in each differential output leg as the initial physical
+  electrical ceiling;
+- `TPD4E02B04DQAR` connector ESD protection;
+- top-face `M5-04PFFP-SF7001` four-contact sealed evaluation connector, with MIC+,
+  microphone return, earpiece+, and earpiece-; shell is reserved for the
+  reviewed chassis/shield connection.
+
+Presence and fault classification use protected microphone-bias sensing. The
+connector, cable exit, strain relief, headset impedance/sensitivity,
+waterproofing, and acoustic limit remain named external/measurement inputs in
+OR-HW-016. Selection permits rev-A capture and fixture orders, not production
+qualification. The M5 connector must not be treated as frozen before mechanical
+fit, sweat/wet leakage, mating-cycle, cable strain/side-load, and approved
+headset compatibility tests pass.
 
 ## Prototype 1 Electrical Baseline
 
@@ -49,9 +64,12 @@ The custom electronics shall provide:
   load before human listening;
 - an optional passive identification resistance, isolated from the audio path.
 
-The exact microphone bias voltage/current, earpiece impedance, gain ceiling,
-and connector pinout remain unset until representative headset candidates and
-safe-output measurements exist.
+The four named analog conductors and safety behaviors are fixed for rev-A. The
+M5 mechanical connector choice is not. Electrical starting values
+remain tunable only through controlled schematic options. Representative
+headset population, wet-fault thresholds, acoustic ceiling, and safe-output
+measurements must pass OR-HW-018 before values are promoted or human listening
+is permitted.
 
 ## Accessory Fault Classification
 

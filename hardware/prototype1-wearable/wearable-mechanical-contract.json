@@ -1,21 +1,46 @@
 {
   "document_id": "OR-HW-009",
-  "revision": 1,
-  "status": "controlled mechanical interface baseline; dimensional decisions pending physical mockup",
+  "revision": 2,
+  "status": "Rev-A prototype layout baseline; populated assumptions are provisional until physical verification",
+  "coordinate_system": {
+    "x": "enclosure width across the worn body",
+    "y": "vertical enclosure height when worn",
+    "z": "depth normal to the wearer"
+  },
   "product_configuration": {
-    "wear_location": null,
-    "mounting_orientation": null,
-    "maximum_envelope_mm": {"x": null, "y": null, "z": null},
-    "target_mass_g": null,
-    "minimum_sealing_objective": null,
-    "service_configuration_defined": false
+    "wear_location": "belt or body-mounted clip",
+    "mounting_orientation": "vertical; headset end up",
+    "maximum_envelope_mm": {"x": 55, "y": 90, "z": 25},
+    "envelope_exclusions": ["belt clip", "headset cable strain relief"],
+    "target_mass_g": 100,
+    "minimum_sealing_objective": "normal-use rain and sweat resistance; no IP rating claimed",
+    "service_configuration_defined": true,
+    "service_configuration": "rear cover removed on bench; debug and service contacts inaccessible during wear"
   },
   "placement_decisions": {
-    "antenna_location": null,
-    "battery_location": null,
-    "headset_connector_location": null,
-    "control_location": null,
-    "status_visibility_direction": null
+    "antenna_location": "provisional lower outboard end zone, separated from battery, switching power, body plane, and top headset cable",
+    "battery_location": "flat pack behind the main PCB by default, or alongside if stack-up fails; isolated by nonconductive abrasion barrier and controlled compression gap",
+    "headset_connector_location": "top face; M5 evaluation connector only",
+    "control_location": "primary PTT on the wearer-outboard long side in the upper third with a large tactile geometry; recessed or guarded power and secondary controls on a separate lower/front region",
+    "status_visibility_direction": "outward/front and topward while vertically worn"
+  },
+  "decision_classification": {
+    "frozen_requirements": [
+      "vertical-wear control behavior: PTT blind-operable",
+      "power and secondary controls resist accidental activation",
+      "battery mechanically isolated from PCB and cannot become a projectile",
+      "headset load is not transferred to the PCB joint",
+      "physical mechanical, sweat, strain-relief, headset, audio, power, and battery tests are required before validation"
+    ],
+    "provisional_rev_a_assumptions": [
+      "55 x 90 x 25 mm X/Y/Z body envelope",
+      "100 g planning mass ceiling",
+      "vertical clip orientation and exact clip geometry",
+      "battery-behind-PCB default stack-up",
+      "lower outboard antenna zone",
+      "top-exit M5 connector and exact strain relief",
+      "specific PTT side, actuator geometry, and indicator viewing window"
+    ]
   },
   "zones": [
     {"id": "ANTENNA", "required": true, "excludes": ["BATTERY", "HEADSET_CABLE", "DEBUG", "SWITCHING_POWER", "HAPTIC"], "dimensions_source": "selected antenna reference design plus body-loss results"},
@@ -26,7 +51,7 @@
   ],
   "interfaces": [
     {"id": "BATTERY", "removable": true, "external_charging_only": true, "polarized": true, "retention_required": true, "seal_boundary_required": true},
-    {"id": "HEADSET", "replaceable": true, "strain_relief_required": true, "wet_mate_behavior_tested": true, "seal_boundary_required": true},
+    {"id": "HEADSET", "replaceable": true, "connector_status": "provisional", "candidate": "M5-04PFFP-SF7001", "strain_relief_required": true, "wet_mate_behavior_tested": true, "seal_boundary_required": true},
     {"id": "CONTROLS", "wet_glove_operable": true, "accidental_activation_tested": true, "seal_boundary_required": true},
     {"id": "SERVICE", "wearer_inaccessible": true, "fixture_accessible": true, "seal_restored_after_service": true},
     {"id": "MOUNT", "running_retention_tested": true, "direction_change_tested": true, "breakaway_decision_required": true}

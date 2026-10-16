@@ -1,8 +1,17 @@
 # OpenRef Program Status
 
 **Document ID:** OR-PGM-001  
-**Revision:** 0.5
-**Status:** Draft
+**Revision:** 0.7
+**Status:** Active
+**Owner:** OpenRef product owner
+
+## Active Execution Baseline
+
+The [Accelerated Production Plan](accelerated-production-plan.md) is the active
+schedule and prioritization baseline. Prototype 0 evidence closure and
+reversible Prototype 1 design work proceed in parallel. The initial delivery
+target is ten production-intent wearable units for controlled field trials;
+this target does not authorize commercial release or waive release evidence.
 
 ## Product Scope Assumption
 
@@ -20,6 +29,8 @@ Pennsylvania is the initial development and field-validation environment. The de
 - Detailed design: in progress for protocol, processor link, audio mixer, and power tree
 - Prototype implementation: Prototype 0 radio network active on three boards;
   fourth board reserved for external timing capture
+- Acceleration: Prototype 1 rev-A schematic, enclosure, firmware, fixtures, and
+  residual Prototype 0 measurements authorized to proceed in parallel
 
 ## Current Evidence
 
@@ -31,9 +42,21 @@ Pennsylvania is the initial development and field-validation environment. The de
   result establishes a separate audio processor.
 - The fixed FG23/audio-processor link, real-payload packet path, and bounded
   five-source mixer are implemented.
+- The provisional STM32H563 audio processor completed a 30-minute physical
+  FG23-link workload with 90,500/90,500 request-driven transfers, no deadline
+  misses, and passing timeout, corruption, peer-reset, reset-cycle, and queue
+  pressure recovery probes. Real analog audio, power, RF-scheduler integration,
+  environmental, and final-board qualification remain open.
+- A two-node H563/FG23-to-FG23/H723 hardware chain completed a simultaneous
+  five-minute bidirectional LC3 workload with 15,000/15,000 packets and 30,000
+  decoded frames in each direction, zero loss, corruption, queue overruns,
+  deadline misses, SPI errors, and RF errors. This closes the two-node
+  development-board RF-scheduler integration gate; six-node, body-worn, analog
+  audio, power, environmental, and final-board qualification remain open.
 - The full-duplex processor-link transaction policy is implemented with audio
   priority, bounded queues, valid idle transfers, request-line semantics, and
-  corruption/sequence-gap diagnostics; target SPI/DMA adapters remain pending.
+  corruption/sequence-gap diagnostics; the H563 target SPI/DMA adapter is
+  bench-qualified and final wearable integration remains pending.
 - The target-facing 10 ms audio runtime is implemented with capture-gap,
   codec-failure, and 8 ms deadline diagnostics.
 - The 114-byte authenticated wrapper, replay window, verified boot-counter
@@ -101,8 +124,12 @@ Pennsylvania is the initial development and field-validation environment. The de
   observation remain pending.
 - Prototype 1 now has a controlled pre-schematic sheet partition, named power
   domains, safe-state startup contract, protection boundaries, and layout
-  constraints. Component selection remains correctly gated by measurements.
-- All 59 controlled SYS/NET/AUD/PWR/FW/MEC requirements now map to valid
+  constraints. Its rev-A audio/power package now names exact evaluation parts,
+  alternates, a corrected always-on topology, pack-side hardware ship
+  isolation, an executable seven-case power model, conflict-checked H563 pins,
+  a provisional physical envelope, quantitative fixtures, and all remaining
+  inputs. Production qualification remains gated by measurements.
+- All 62 controlled SYS/NET/AUD/PWR/FW/MEC requirements now map to valid
   architecture-verification tests. An executable traceability validator rejects
   unknown references, uncovered requirements, and duplicate test identifiers.
 
@@ -110,10 +137,15 @@ Pennsylvania is the initial development and field-validation environment. The de
 
 - E0-03 external GPIO timing capture after the ordered logic analyzer arrives;
 - current waveforms for FG23 operating modes;
-- RT595 LC3, mixer, audio-I/O, and processor-link benchmark;
+- production-intent analog audio and power qualification for the provisional
+  STM32H563 path;
 - controlled attenuation/body-placement evidence;
 - four-board ten-minute final-payload run after E0-03;
-- mechanical volume, connector, antenna, battery, controls, and sealing inputs.
+- physical confirmation of the provisional volume, connector, antenna,
+  battery, controls, clip, and sealing inputs;
+- PW-05 schematic review and measurement of the new pack-side ship path;
+- approved headset samples, acoustic safety ceiling, analog/power rev-A
+  hardware, and the OR-HW-018 measurement campaign.
 
 ## Current Decision Authority
 
@@ -131,3 +163,11 @@ Product-owner approval is required for decisions that materially change:
 - market geography;
 - licensing strategy;
 - risk acceptance.
+
+## Revision History
+
+| Revision | Date | Change |
+|---|---|---|
+| 0.5 | 2026-09-09 | Recorded expanded portable firmware and Prototype 1 readiness state. |
+| 0.6 | 2026-09-14 | Activated accelerated parallel execution and recorded the provisional STM32H563 bench result. |
+| 0.7 | 2026-09-15 | Established the named rev-A audio/power evaluation package and its remaining external and measurement gates. |

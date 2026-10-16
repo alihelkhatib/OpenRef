@@ -11,13 +11,21 @@ protected 1-cell battery. Architecture inputs are:
 - `docs/power/prototype1-power-tree.md`;
 - `docs/adr/ADR-0006-prototype-audio-processor-platform.md`;
 - `hardware/prototype1-wearable/pre-schematic-architecture.md`;
+- `hardware/prototype1-wearable/reva-audio-power-bom.json`;
+- `hardware/prototype1-wearable/stm32h563-reva-pin-allocation.json`;
+- `hardware/prototype1-wearable/reva-design-input-register.json`;
+- `hardware/prototype1-wearable/reva-audio-power-design-inputs.md`;
+- `hardware/prototype1-wearable/reva-audio-power-validation-plan.md`;
+- `hardware/prototype1-wearable/reva-prototype-build-package.md`;
 - `hardware/prototype1-wearable/ship-path-coupon/README.md`;
 - `firmware/prototype0/fg23/20260814-openref-80-byte-network-result.md`.
 
-Do not begin custom wearable schematic capture until the readiness checklist is
-satisfied or explicitly waived.
+Audio/power schematic and provisional placement may proceed under DEC-010 and
+OR-HW-009 revision 2. Fabrication still requires physical part dimensions,
+reference-design passives, ERC/DFM review, and the explicitly named pre-build
+inputs in OR-HW-019.
 
-The nine currently open inputs have a machine-checkable intake template at
+The legacy readiness inputs have a machine-checkable intake template at
 `readiness-inputs-template.json`. Create a dated copy, replace an item's
 `open` status only after recording its concrete value or decision, reviewer,
 timezone-qualified timestamp, and SHA-256-bound evidence, then run:
@@ -45,9 +53,11 @@ fails its engineering acceptance criterion.
 
 - final radio silicon/module;
 - antenna architecture;
-- audio codec part number and analog component values;
-- regulator, protection, and supervisor part numbers;
-- connector family;
+- production qualification or substitution of the OR-HW-014 rev-A audio,
+  regulator, protection, supervisor, battery, and connector candidates;
+- final analog tuning values, acoustic gain table, microphone fault thresholds,
+  and measured ship leakage/sequencing;
+- final connector placement, strain relief, and enclosure interface;
 - enclosure-driven board outline;
 - Rev-A ship-path promotion until the released OR-HW-020 coupon passes PW-05
   on all three assemblies at 3.0 V, 3.7 V, and 4.2 V.

@@ -10,13 +10,14 @@ from pathlib import Path
 
 REQUIRED_SHEETS = {f"{number:02d}" for number in range(1, 9)}
 REQUIRED_DOMAINS = {
-    "VBAT_PROTECTED", "VSYS_BLOCKED", "V_ALWAYS_ON", "V_RADIO",
+    "VBAT_PROTECTED", "V_PACK_POLARIZED", "V_SHIP_ON", "VSYS_BLOCKED", "V_ALWAYS_ON", "VSYS_SWITCHED", "V_RADIO",
     "V_AUDIO", "V_CODEC", "V_HAPTIC",
 }
 REQUIRED_LINK_SIGNALS = {
     "AUD_SCLK", "AUD_COPI", "AUD_CIPO", "AUD_CSN", "AUD_REQ_N",
     "AUD_RESET_N", "RADIO_RESET_REQ_N",
 }
+REQUIRED_SHIP_SIGNALS = {"POWER_BUTTON_N", "SHIP_ENABLE", "SHIP_KILL_N", "SHIP_INT_N"}
 SAFE_RESET_STATES = {"low", "high", "high_z"}
 FIXED_SIGNAL_POLICIES = {
     "AUD_SCLK": ("03", "04", "V_RADIO", "V_AUDIO", "low"),
@@ -60,6 +61,9 @@ def validate_contract(data: dict) -> list[str]:
     missing = REQUIRED_LINK_SIGNALS - set(signal_names)
     if missing:
         errors.append(f"processor link is missing: {', '.join(sorted(missing))}")
+    missing_ship = REQUIRED_SHIP_SIGNALS - set(signal_names)
+    if missing_ship:
+        errors.append(f"hardware ship interface is missing: {', '.join(sorted(missing_ship))}")
     domain_set = set(domain_names)
     for signal in signals:
         name = signal.get("name", "<unnamed>")
@@ -85,7 +89,7 @@ def validate_contract(data: dict) -> list[str]:
     test_points = data.get("required_test_points", [])
     if len(test_points) != len(set(test_points)):
         errors.append("required test-point names must be unique")
-    for name in REQUIRED_DOMAINS | REQUIRED_LINK_SIGNALS:
+    for name in REQUIRED_DOMAINS | REQUIRED_LINK_SIGNALS | REQUIRED_SHIP_SIGNALS:
         if name not in test_points:
             errors.append(f"required test point is missing: {name}")
     return errors

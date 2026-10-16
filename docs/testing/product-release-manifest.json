@@ -10,7 +10,7 @@
   "status": "BLOCKED",
   "gates": [
     {"id": "NETWORK_RADIO", "status": "BLOCKED", "required_tests": ["AV-001", "AV-002", "AV-003", "AV-004", "AV-005", "AV-006", "AV-007", "AV-024", "AV-026", "AV-027", "AV-032", "AV-040"], "blocker": "external timing, four-board load, body placement and live security evidence pending", "evidence": []},
-    {"id": "AUDIO", "status": "BLOCKED", "required_tests": ["AV-001", "AV-002", "AV-008", "AV-018", "AV-019", "AV-031", "AV-039"], "blocker": "RT595, headset, acoustic safety and integrated latency evidence pending", "evidence": []},
+    {"id": "AUDIO", "status": "BLOCKED", "required_tests": ["AV-001", "AV-002", "AV-008", "AV-018", "AV-019", "AV-031", "AV-039"], "blocker": "production-intent STM32H563 analog audio, headset, acoustic safety and integrated latency evidence pending", "evidence": []},
     {"id": "POWER_CHARGING", "status": "BLOCKED", "required_tests": ["AV-009", "AV-010", "AV-011", "AV-023", "AV-034", "AV-035", "AV-037", "AV-039"], "blocker": "measured load, cell, charger and fault-injection evidence pending", "evidence": []},
     {"id": "FIRMWARE_SECURITY_SERVICE", "status": "BLOCKED", "required_tests": ["AV-004", "AV-007", "AV-012", "AV-013", "AV-014", "AV-021", "AV-022", "AV-025", "AV-028", "AV-033", "AV-037", "AV-039", "AV-040"], "blocker": "target backends and physical reset, power-cut, update and authorization evidence pending", "evidence": []},
     {"id": "MECHANICAL_ENVIRONMENTAL", "status": "BLOCKED", "required_tests": ["AV-015", "AV-016", "AV-017", "AV-018", "AV-036"], "blocker": "body-worn mockup, enclosure and environmental prototypes pending", "evidence": []},

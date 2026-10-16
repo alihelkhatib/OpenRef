@@ -1,6 +1,6 @@
 {
   "contract_id": "OR-HW-005",
-  "revision": 1,
+  "revision": 3,
   "sheets": [
     {"id": "01", "name": "pack_entry"},
     {"id": "02", "name": "power_sequence"},
@@ -13,14 +13,21 @@
   ],
   "power_domains": [
     {"name": "VBAT_PROTECTED", "owner_sheet": "01", "switched": false},
+    {"name": "V_PACK_POLARIZED", "owner_sheet": "01", "switched": false},
+    {"name": "V_SHIP_ON", "owner_sheet": "01", "switched": true},
     {"name": "VSYS_BLOCKED", "owner_sheet": "01", "switched": false},
     {"name": "V_ALWAYS_ON", "owner_sheet": "02", "switched": false},
+    {"name": "VSYS_SWITCHED", "owner_sheet": "01", "switched": true},
     {"name": "V_RADIO", "owner_sheet": "03", "switched": true},
     {"name": "V_AUDIO", "owner_sheet": "04", "switched": true},
     {"name": "V_CODEC", "owner_sheet": "05", "switched": true},
     {"name": "V_HAPTIC", "owner_sheet": "06", "switched": true}
   ],
   "signals": [
+    {"name": "POWER_BUTTON_N", "source": "06", "sink": "01", "source_domain": "V_PACK_POLARIZED", "sink_domain": "V_PACK_POLARIZED", "reset_state": "high", "isolation_required": false, "test_access": true},
+    {"name": "SHIP_ENABLE", "source": "01", "sink": "01", "source_domain": "V_PACK_POLARIZED", "sink_domain": "V_PACK_POLARIZED", "reset_state": "low", "isolation_required": false, "test_access": true},
+    {"name": "SHIP_KILL_N", "source": "02", "sink": "01", "source_domain": "V_ALWAYS_ON", "sink_domain": "V_PACK_POLARIZED", "reset_state": "low", "isolation_required": false, "test_access": true},
+    {"name": "SHIP_INT_N", "source": "01", "sink": "02", "source_domain": "V_PACK_POLARIZED", "sink_domain": "V_ALWAYS_ON", "reset_state": "high", "isolation_required": false, "test_access": true},
     {"name": "AUD_SCLK", "source": "03", "sink": "04", "source_domain": "V_RADIO", "sink_domain": "V_AUDIO", "reset_state": "low", "isolation_required": true, "test_access": true},
     {"name": "AUD_COPI", "source": "03", "sink": "04", "source_domain": "V_RADIO", "sink_domain": "V_AUDIO", "reset_state": "low", "isolation_required": true, "test_access": true},
     {"name": "AUD_CIPO", "source": "04", "sink": "03", "source_domain": "V_AUDIO", "sink_domain": "V_RADIO", "reset_state": "high_z", "isolation_required": true, "test_access": true},
@@ -35,7 +42,8 @@
     {"name": "HAPTIC_EN", "source": "03", "sink": "06", "source_domain": "V_RADIO", "sink_domain": "V_HAPTIC", "reset_state": "low", "isolation_required": true, "test_access": true}
   ],
   "required_test_points": [
-    "VBAT_PROTECTED", "VSYS_BLOCKED", "V_ALWAYS_ON", "V_RADIO", "V_AUDIO", "V_CODEC", "V_HAPTIC",
+    "VBAT_PROTECTED", "V_PACK_POLARIZED", "V_SHIP_ON", "VSYS_BLOCKED", "V_ALWAYS_ON", "VSYS_SWITCHED", "V_RADIO", "V_AUDIO", "V_CODEC", "V_HAPTIC",
+    "POWER_BUTTON_N", "SHIP_ENABLE", "SHIP_KILL_N", "SHIP_INT_N",
     "AUD_SCLK", "AUD_COPI", "AUD_CIPO", "AUD_CSN", "AUD_REQ_N", "AUD_RESET_N",
     "RADIO_RESET_N", "RADIO_RESET_REQ_N", "RADIO_EN", "AUDIO_EN", "CODEC_MUTE_N",
     "RADIO_TX_START", "AUDIO_CAPTURE_READY", "PLAYBACK_COMMIT"

@@ -1,8 +1,8 @@
 # Power Budget Framework
 
 **Document ID:** OR-PWR-001  
-**Revision:** 0.1  
-**Status:** Initial model
+**Revision:** 0.2
+**Status:** Executable rev-A provisional model
 
 ## Endurance Requirement
 
@@ -77,17 +77,23 @@ Prototype current shall be measured with:
 ## Executable Prototype 1 Budget
 
 `tools/openref_power_budget.py` evaluates the explicit JSON assumptions in
-`docs/power/prototype1-assumed-budget.json`. The initial 1,500 mAh single-cell
-model allocates 245.3 mW average and applies the aging, environmental, and
-warning reserves multiplicatively, leaving 68.85% usable nominal energy. It
-estimates 15.6 hours and permits at most 382.1 mW average for the 10-hour target.
+`docs/power/prototype1-assumed-budget.json`. The 1,500 mAh single-cell model
+applies the aging, environmental, and warning reserves multiplicatively,
+leaving 68.85% usable nominal energy. The current worst active case is six
+simultaneous talkers at 271.441 mW and 14.077 h; the 10-hour maximum remains
+382.1 mW. Named cases also cover idle, typical member, coordinator, dominant
+talker, poor-link retries, and storage/ship electronics.
 
 These are allocation results, not measurements or an endurance claim. The
-The executable model validates battery factors and loads with an explicit
+executable model validates battery factors and loads with an explicit
 `assumed`, `datasheet`, or `measured` evidence class. It reports
 `release_ready: false` and names every unmeasured input until all release-case
 inputs are measured. A positive arithmetic margin cannot close the gate.
 
-The model's useful early conclusion is that the assumed loads may rise by about
-1.56 times before the 10-hour objective is lost. Each assumed domain must be
-replaced with captured data and evidence metadata before Gate C can close.
+The model's useful early conclusion is that the provisional worst-active case
+has about 4.077 hours of arithmetic margin. Each assumed domain must be replaced
+with current-link captures and evidence metadata before Gate C can close. Ship
+mode must be measured at the pack terminal and include cell self-discharge.
+The rev-A topology places an ultra-low-leakage switch ahead of the active eFuse;
+the arithmetic allocation is 5 uA, while the physical acceptance gate remains
+<=25 uA after 24 hours.

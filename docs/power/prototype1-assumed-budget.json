@@ -1,61 +1,29 @@
 {
-  "name": "Prototype 1 wearable bounding budget",
-  "status": "ASSUMED - not a measured endurance claim",
+  "name": "Prototype 1 rev-A typical member allocation",
+  "status": "PROVISIONAL DATASHEET/ASSUMED - not a measured endurance claim",
   "target_endurance_h": 10,
   "battery": {
     "nominal_voltage_v": 3.7,
     "capacity_mah": 1500,
-    "capacity_evidence_class": "assumed",
-    "usable_capacity_factors": {
-      "aging": 0.85,
-      "cold_and_variation": 0.90,
-      "warning_and_shutdown": 0.90
-    },
-    "factor_evidence_class": {
-      "aging": "assumed",
-      "cold_and_variation": "assumed",
-      "warning_and_shutdown": "assumed"
-    }
+    "capacity_evidence_class": "datasheet",
+    "usable_capacity_factors": {"aging": 0.85, "cold_and_variation": 0.90, "warning_and_shutdown": 0.90},
+    "factor_evidence_class": {"aging": "assumed", "cold_and_variation": "assumed", "warning_and_shutdown": "assumed"}
   },
   "loads": [
-    {
-      "name": "FG23 receive and timing",
-      "evidence": "assumed allocation pending current-profile capture",
-      "evidence_class": "assumed",
-      "voltage_v": 3.3,
-      "current_ma": 12.0,
-      "duty_cycle": 0.9165,
-      "conversion_efficiency": 0.90
-    },
-    {
-      "name": "FG23 transmit at selected power",
-      "evidence": "assumed allocation pending current-profile capture",
-      "evidence_class": "assumed",
-      "voltage_v": 3.3,
-      "current_ma": 30.0,
-      "duty_cycle": 0.0835,
-      "conversion_efficiency": 0.90
-    },
-    {
-      "name": "audio processor codec and mixer",
-      "evidence": "assumed allocation pending RT595 benchmark",
-      "evidence_class": "assumed",
-      "power_mw": 100.0,
-      "conversion_efficiency": 0.90
-    },
-    {
-      "name": "microphone codec and headphone path",
-      "evidence": "assumed allocation pending approved-headset load test",
-      "evidence_class": "assumed",
-      "power_mw": 55.0,
-      "conversion_efficiency": 0.88
-    },
-    {
-      "name": "controls status battery monitor and leakage",
-      "evidence": "assumed allocation",
-      "evidence_class": "assumed",
-      "power_mw": 20.0,
-      "conversion_efficiency": 0.90
-    }
+    {"name": "FG23 receive and timing", "evidence": "existing allocation pending current-link capture on rev-A", "evidence_class": "assumed", "voltage_v": 3.3, "current_ma": 12.0, "duty_cycle": 0.9165, "conversion_efficiency": 0.90},
+    {"name": "FG23 transmit at selected power", "evidence": "existing allocation pending +14 dBm burst capture on rev-A", "evidence_class": "assumed", "voltage_v": 3.3, "current_ma": 30.0, "duty_cycle": 0.0835, "conversion_efficiency": 0.90},
+    {"name": "STM32H563 codec and mixer", "evidence": "allocation bounded by physical timing result; current not yet measured", "evidence_class": "assumed", "power_mw": 100.0, "conversion_efficiency": 0.90},
+    {"name": "TAC5111 microphone and earpiece path", "evidence": "TI TAC5111 datasheet 5 mW record and 7 mW playback cores plus provisional earpiece/bias margin", "evidence_class": "datasheet", "power_mw": 25.0, "conversion_efficiency": 0.90},
+    {"name": "always-on protection gauge and supervisors", "evidence": "sum allocation for TPS25947, MAX17262, TPS3840 and leakage; validate in ship and active states", "evidence_class": "assumed", "power_mw": 5.0, "conversion_efficiency": 0.95},
+    {"name": "controls status and haptic average", "evidence": "allocation pending LED and haptic mechanical selections", "evidence_class": "assumed", "power_mw": 8.0, "conversion_efficiency": 0.90}
+  ],
+  "operating_cases": [
+    {"name": "idle crew member listening", "description": "Member synchronized and receiving with no local speech and sparse status activity.", "load_overrides": {"FG23 receive and timing": {"duty_cycle": 0.98}, "FG23 transmit at selected power": {"duty_cycle": 0.02}, "STM32H563 codec and mixer": {"power_mw": 70.0}, "TAC5111 microphone and earpiece path": {"power_mw": 18.0}, "controls status and haptic average": {"power_mw": 4.0}}},
+    {"name": "typical officiating member", "description": "Baseline member case with scheduled receive/transmit and active bidirectional audio.", "load_overrides": {}},
+    {"name": "typical coordinator", "description": "Coordinator heartbeat and control traffic increases transmit duty.", "load_overrides": {"FG23 receive and timing": {"duty_cycle": 0.85}, "FG23 transmit at selected power": {"duty_cycle": 0.15}}},
+    {"name": "continuous dominant talker", "description": "Continuous capture, LC3 encode, five decodes, mixing, and earpiece playback.", "load_overrides": {"STM32H563 codec and mixer": {"power_mw": 115.0}, "TAC5111 microphone and earpiece path": {"power_mw": 40.0}}},
+    {"name": "six simultaneous talkers", "description": "Bounding audio compute and approved maximum earpiece electrical load.", "load_overrides": {"STM32H563 codec and mixer": {"power_mw": 130.0}, "TAC5111 microphone and earpiece path": {"power_mw": 55.0}, "controls status and haptic average": {"power_mw": 10.0}}},
+    {"name": "poor-link retry member", "description": "Bounding increased radio transmit duty/current without changing the six-member audio workload.", "load_overrides": {"FG23 receive and timing": {"duty_cycle": 0.84}, "FG23 transmit at selected power": {"current_ma": 35.0, "duty_cycle": 0.16}, "STM32H563 codec and mixer": {"power_mw": 120.0}, "TAC5111 microphone and earpiece path": {"power_mw": 45.0}}},
+    {"name": "ship storage selected architecture", "description": "LTC2955-1 plus disabled TPS22919 pack-side ship switch ahead of the active TPS259470; 5 uA electronics allocation excludes cell self-discharge and remains subject to 24-hour pack-terminal measurement.", "target_endurance_h": 4380, "load_overrides": {"FG23 receive and timing": {"duty_cycle": 0.0}, "FG23 transmit at selected power": {"duty_cycle": 0.0}, "STM32H563 codec and mixer": {"power_mw": 0.0}, "TAC5111 microphone and earpiece path": {"power_mw": 0.0}, "always-on protection gauge and supervisors": {"power_mw": 0.0185, "conversion_efficiency": 1.0}, "controls status and haptic average": {"power_mw": 0.0}}}
   ]
 }

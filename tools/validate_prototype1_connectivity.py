@@ -9,15 +9,19 @@ from pathlib import Path
 
 
 REQUIRED_BLOCKS = {
-    "PACK", "INPUT_PROTECTION", "SYSTEM_SWITCH", "ALWAYS_ON", "RADIO_REG",
+    "PACK", "REVERSE_PROTECTION", "SHIP_CONTROLLER", "SHIP_SWITCH",
+    "INPUT_PROTECTION", "SYSTEM_SWITCH", "ALWAYS_ON", "RADIO_REG",
     "AUDIO_REG", "CODEC_REG", "FGM230", "AUDIO_PROCESSOR", "CODEC",
     "MIC_BIAS_SENSE", "OUTPUT_LIMIT_MUTE", "HEADSET_PROTECTION", "HEADSET",
     "LINK_ISOLATION", "LINK_TEST", "RF_BOUNDARY", "ANTENNA",
 }
 REQUIRED_POWER_CHAIN = {
-    "VBAT_PROTECTED": ("PACK", {"INPUT_PROTECTION"}),
+    "VBAT_PROTECTED": ("PACK", {"REVERSE_PROTECTION"}),
+    "V_PACK_POLARIZED": ("REVERSE_PROTECTION", {"SHIP_CONTROLLER", "SHIP_SWITCH"}),
+    "V_SHIP_ON": ("SHIP_SWITCH", {"INPUT_PROTECTION"}),
     "VSYS_BLOCKED": ("INPUT_PROTECTION", {"SYSTEM_SWITCH", "ALWAYS_ON"}),
-    "V_ALWAYS_ON": ("SYSTEM_SWITCH", {"ALWAYS_ON", "RADIO_REG", "AUDIO_REG", "CODEC_REG"}),
+    "V_ALWAYS_ON": ("INPUT_PROTECTION", {"ALWAYS_ON"}),
+    "VSYS_SWITCHED": ("SYSTEM_SWITCH", {"RADIO_REG", "AUDIO_REG", "CODEC_REG", "HAPTIC_SWITCH"}),
     "V_RADIO": ("RADIO_REG", {"FGM230"}),
     "V_AUDIO": ("AUDIO_REG", {"AUDIO_PROCESSOR"}),
     "V_CODEC": ("CODEC_REG", {"CODEC", "MIC_BIAS_SENSE", "OUTPUT_LIMIT_MUTE"}),
@@ -42,8 +46,11 @@ def validate_connectivity(graph: dict, contract: dict, allocation: dict) -> list
         if block.get("selection") not in {
             "selected", "pending", "pending_benchmark", "pending_mechanical",
             "pending_antenna", "pending_body_test", "interface_selected",
+            "evaluation_selected_not_qualified",
         }:
             errors.append(f"block {block.get('id')} lacks an explicit selection state")
+        if str(block.get("selection", "")).startswith("pending") and not block.get("design_input_ids"):
+            errors.append(f"pending block {block.get('id')} lacks named design-input IDs")
 
     power = {path.get("net"): path for path in graph.get("power_paths", [])}
     contract_domains = {domain["name"] for domain in contract.get("power_domains", [])}
@@ -53,6 +60,10 @@ def validate_connectivity(graph: dict, contract: dict, allocation: dict) -> list
         path = power.get(net, {})
         if path.get("source") != source or not required_sinks.issubset(set(path.get("sinks", []))):
             errors.append(f"{net} does not implement its required source/sink topology")
+    if power.get("V_ALWAYS_ON", {}).get("source") == "SYSTEM_SWITCH":
+        errors.append("V_ALWAYS_ON must not be downstream of SYSTEM_SWITCH")
+    if power.get("V_SHIP_ON", {}).get("source") != "SHIP_SWITCH" or power.get("VSYS_BLOCKED", {}).get("source") != "INPUT_PROTECTION":
+        errors.append("ship isolation must be upstream of the active input protection path")
     for net, path in power.items():
         if not path.get("current_link") or not path.get("test_point"):
             errors.append(f"{net} requires a current link and test point")
@@ -71,6 +82,11 @@ def validate_connectivity(graph: dict, contract: dict, allocation: dict) -> list
             errors.append(f"{net} requires LINK_ISOLATION")
         if controlled.get("test_access") and not path.get("test_point"):
             errors.append(f"{net} requires test access")
+    for net in ("POWER_BUTTON_N", "SHIP_ENABLE", "SHIP_KILL_N", "SHIP_INT_N"):
+        if net not in signals:
+            errors.append(f"hardware ship signal is absent: {net}")
+    if "application firmware not required" not in signals.get("SHIP_KILL_N", {}).get("hardware_bias", ""):
+        errors.append("SHIP_KILL_N must document firmware-independent hardware hold/off behavior")
     allocation_nets = {pin.get("net") for pin in allocation.get("pins", [])}
     for net in ("AUD_SCLK", "AUD_COPI", "AUD_CIPO", "AUD_CSN", "AUD_REQ_N", "AUD_RESET_N", "RADIO_RESET_REQ_N", "RADIO_RESET_N", "RF_50OHM"):
         if net not in allocation_nets or net not in signals:

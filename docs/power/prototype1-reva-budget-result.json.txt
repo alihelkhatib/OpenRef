@@ -1,0 +1,623 @@
+{
+  "name": "Prototype 1 rev-A typical member allocation",
+  "status": "PROVISIONAL DATASHEET/ASSUMED - not a measured endurance claim",
+  "total_average_mw": 202.552,
+  "nominal_battery_wh": 5.55,
+  "usable_battery_wh": 3.821,
+  "usable_capacity_fraction": 0.6885,
+  "usable_capacity_factors": {
+    "aging": 0.85,
+    "cold_and_variation": 0.9,
+    "warning_and_shutdown": 0.9
+  },
+  "estimated_endurance_h": 18.865,
+  "target_endurance_h": 10.0,
+  "target_margin_h": 8.865,
+  "maximum_average_mw_at_target": 382.117,
+  "load_headroom_factor": 1.887,
+  "required_nominal_capacity_mah": 795.1,
+  "release_ready": false,
+  "unmeasured_inputs": [
+    "battery.capacity_mah",
+    "battery.usable_capacity_factors.aging",
+    "battery.usable_capacity_factors.cold_and_variation",
+    "battery.usable_capacity_factors.warning_and_shutdown",
+    "loads.FG23 receive and timing",
+    "loads.FG23 transmit at selected power",
+    "loads.STM32H563 codec and mixer",
+    "loads.TAC5111 microphone and earpiece path",
+    "loads.always-on protection gauge and supervisors",
+    "loads.controls status and haptic average"
+  ],
+  "loads": [
+    {
+      "name": "FG23 receive and timing",
+      "evidence": "existing allocation pending current-link capture on rev-A",
+      "evidence_class": "assumed",
+      "rail_mw": 36.293,
+      "battery_mw": 40.326
+    },
+    {
+      "name": "FG23 transmit at selected power",
+      "evidence": "existing allocation pending +14 dBm burst capture on rev-A",
+      "evidence_class": "assumed",
+      "rail_mw": 8.267,
+      "battery_mw": 9.185
+    },
+    {
+      "name": "STM32H563 codec and mixer",
+      "evidence": "allocation bounded by physical timing result; current not yet measured",
+      "evidence_class": "assumed",
+      "rail_mw": 100.0,
+      "battery_mw": 111.111
+    },
+    {
+      "name": "TAC5111 microphone and earpiece path",
+      "evidence": "TI TAC5111 datasheet 5 mW record and 7 mW playback cores plus provisional earpiece/bias margin",
+      "evidence_class": "datasheet",
+      "rail_mw": 25.0,
+      "battery_mw": 27.778
+    },
+    {
+      "name": "always-on protection gauge and supervisors",
+      "evidence": "sum allocation for TPS25947, MAX17262, TPS3840 and leakage; validate in ship and active states",
+      "evidence_class": "assumed",
+      "rail_mw": 5.0,
+      "battery_mw": 5.263
+    },
+    {
+      "name": "controls status and haptic average",
+      "evidence": "allocation pending LED and haptic mechanical selections",
+      "evidence_class": "assumed",
+      "rail_mw": 8.0,
+      "battery_mw": 8.889
+    }
+  ],
+  "operating_cases": [
+    {
+      "name": "idle crew member listening",
+      "status": "PROVISIONAL DATASHEET/ASSUMED - not a measured endurance claim",
+      "total_average_mw": 152.805,
+      "nominal_battery_wh": 5.55,
+      "usable_battery_wh": 3.821,
+      "usable_capacity_fraction": 0.6885,
+      "usable_capacity_factors": {
+        "aging": 0.85,
+        "cold_and_variation": 0.9,
+        "warning_and_shutdown": 0.9
+      },
+      "estimated_endurance_h": 25.007,
+      "target_endurance_h": 10.0,
+      "target_margin_h": 15.007,
+      "maximum_average_mw_at_target": 382.117,
+      "load_headroom_factor": 2.501,
+      "required_nominal_capacity_mah": 599.8,
+      "release_ready": false,
+      "unmeasured_inputs": [
+        "battery.capacity_mah",
+        "battery.usable_capacity_factors.aging",
+        "battery.usable_capacity_factors.cold_and_variation",
+        "battery.usable_capacity_factors.warning_and_shutdown",
+        "loads.FG23 receive and timing",
+        "loads.FG23 transmit at selected power",
+        "loads.STM32H563 codec and mixer",
+        "loads.TAC5111 microphone and earpiece path",
+        "loads.always-on protection gauge and supervisors",
+        "loads.controls status and haptic average"
+      ],
+      "loads": [
+        {
+          "name": "FG23 receive and timing",
+          "evidence": "existing allocation pending current-link capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 38.808,
+          "battery_mw": 43.12
+        },
+        {
+          "name": "FG23 transmit at selected power",
+          "evidence": "existing allocation pending +14 dBm burst capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 1.98,
+          "battery_mw": 2.2
+        },
+        {
+          "name": "STM32H563 codec and mixer",
+          "evidence": "allocation bounded by physical timing result; current not yet measured",
+          "evidence_class": "assumed",
+          "rail_mw": 70.0,
+          "battery_mw": 77.778
+        },
+        {
+          "name": "TAC5111 microphone and earpiece path",
+          "evidence": "TI TAC5111 datasheet 5 mW record and 7 mW playback cores plus provisional earpiece/bias margin",
+          "evidence_class": "datasheet",
+          "rail_mw": 18.0,
+          "battery_mw": 20.0
+        },
+        {
+          "name": "always-on protection gauge and supervisors",
+          "evidence": "sum allocation for TPS25947, MAX17262, TPS3840 and leakage; validate in ship and active states",
+          "evidence_class": "assumed",
+          "rail_mw": 5.0,
+          "battery_mw": 5.263
+        },
+        {
+          "name": "controls status and haptic average",
+          "evidence": "allocation pending LED and haptic mechanical selections",
+          "evidence_class": "assumed",
+          "rail_mw": 4.0,
+          "battery_mw": 4.444
+        }
+      ],
+      "description": "Member synchronized and receiving with no local speech and sparse status activity."
+    },
+    {
+      "name": "typical officiating member",
+      "status": "PROVISIONAL DATASHEET/ASSUMED - not a measured endurance claim",
+      "total_average_mw": 202.552,
+      "nominal_battery_wh": 5.55,
+      "usable_battery_wh": 3.821,
+      "usable_capacity_fraction": 0.6885,
+      "usable_capacity_factors": {
+        "aging": 0.85,
+        "cold_and_variation": 0.9,
+        "warning_and_shutdown": 0.9
+      },
+      "estimated_endurance_h": 18.865,
+      "target_endurance_h": 10.0,
+      "target_margin_h": 8.865,
+      "maximum_average_mw_at_target": 382.117,
+      "load_headroom_factor": 1.887,
+      "required_nominal_capacity_mah": 795.1,
+      "release_ready": false,
+      "unmeasured_inputs": [
+        "battery.capacity_mah",
+        "battery.usable_capacity_factors.aging",
+        "battery.usable_capacity_factors.cold_and_variation",
+        "battery.usable_capacity_factors.warning_and_shutdown",
+        "loads.FG23 receive and timing",
+        "loads.FG23 transmit at selected power",
+        "loads.STM32H563 codec and mixer",
+        "loads.TAC5111 microphone and earpiece path",
+        "loads.always-on protection gauge and supervisors",
+        "loads.controls status and haptic average"
+      ],
+      "loads": [
+        {
+          "name": "FG23 receive and timing",
+          "evidence": "existing allocation pending current-link capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 36.293,
+          "battery_mw": 40.326
+        },
+        {
+          "name": "FG23 transmit at selected power",
+          "evidence": "existing allocation pending +14 dBm burst capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 8.267,
+          "battery_mw": 9.185
+        },
+        {
+          "name": "STM32H563 codec and mixer",
+          "evidence": "allocation bounded by physical timing result; current not yet measured",
+          "evidence_class": "assumed",
+          "rail_mw": 100.0,
+          "battery_mw": 111.111
+        },
+        {
+          "name": "TAC5111 microphone and earpiece path",
+          "evidence": "TI TAC5111 datasheet 5 mW record and 7 mW playback cores plus provisional earpiece/bias margin",
+          "evidence_class": "datasheet",
+          "rail_mw": 25.0,
+          "battery_mw": 27.778
+        },
+        {
+          "name": "always-on protection gauge and supervisors",
+          "evidence": "sum allocation for TPS25947, MAX17262, TPS3840 and leakage; validate in ship and active states",
+          "evidence_class": "assumed",
+          "rail_mw": 5.0,
+          "battery_mw": 5.263
+        },
+        {
+          "name": "controls status and haptic average",
+          "evidence": "allocation pending LED and haptic mechanical selections",
+          "evidence_class": "assumed",
+          "rail_mw": 8.0,
+          "battery_mw": 8.889
+        }
+      ],
+      "description": "Baseline member case with scheduled receive/transmit and active bidirectional audio."
+    },
+    {
+      "name": "typical coordinator",
+      "status": "PROVISIONAL DATASHEET/ASSUMED - not a measured endurance claim",
+      "total_average_mw": 206.941,
+      "nominal_battery_wh": 5.55,
+      "usable_battery_wh": 3.821,
+      "usable_capacity_fraction": 0.6885,
+      "usable_capacity_factors": {
+        "aging": 0.85,
+        "cold_and_variation": 0.9,
+        "warning_and_shutdown": 0.9
+      },
+      "estimated_endurance_h": 18.465,
+      "target_endurance_h": 10.0,
+      "target_margin_h": 8.465,
+      "maximum_average_mw_at_target": 382.117,
+      "load_headroom_factor": 1.847,
+      "required_nominal_capacity_mah": 812.3,
+      "release_ready": false,
+      "unmeasured_inputs": [
+        "battery.capacity_mah",
+        "battery.usable_capacity_factors.aging",
+        "battery.usable_capacity_factors.cold_and_variation",
+        "battery.usable_capacity_factors.warning_and_shutdown",
+        "loads.FG23 receive and timing",
+        "loads.FG23 transmit at selected power",
+        "loads.STM32H563 codec and mixer",
+        "loads.TAC5111 microphone and earpiece path",
+        "loads.always-on protection gauge and supervisors",
+        "loads.controls status and haptic average"
+      ],
+      "loads": [
+        {
+          "name": "FG23 receive and timing",
+          "evidence": "existing allocation pending current-link capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 33.66,
+          "battery_mw": 37.4
+        },
+        {
+          "name": "FG23 transmit at selected power",
+          "evidence": "existing allocation pending +14 dBm burst capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 14.85,
+          "battery_mw": 16.5
+        },
+        {
+          "name": "STM32H563 codec and mixer",
+          "evidence": "allocation bounded by physical timing result; current not yet measured",
+          "evidence_class": "assumed",
+          "rail_mw": 100.0,
+          "battery_mw": 111.111
+        },
+        {
+          "name": "TAC5111 microphone and earpiece path",
+          "evidence": "TI TAC5111 datasheet 5 mW record and 7 mW playback cores plus provisional earpiece/bias margin",
+          "evidence_class": "datasheet",
+          "rail_mw": 25.0,
+          "battery_mw": 27.778
+        },
+        {
+          "name": "always-on protection gauge and supervisors",
+          "evidence": "sum allocation for TPS25947, MAX17262, TPS3840 and leakage; validate in ship and active states",
+          "evidence_class": "assumed",
+          "rail_mw": 5.0,
+          "battery_mw": 5.263
+        },
+        {
+          "name": "controls status and haptic average",
+          "evidence": "allocation pending LED and haptic mechanical selections",
+          "evidence_class": "assumed",
+          "rail_mw": 8.0,
+          "battery_mw": 8.889
+        }
+      ],
+      "description": "Coordinator heartbeat and control traffic increases transmit duty."
+    },
+    {
+      "name": "continuous dominant talker",
+      "status": "PROVISIONAL DATASHEET/ASSUMED - not a measured endurance claim",
+      "total_average_mw": 235.885,
+      "nominal_battery_wh": 5.55,
+      "usable_battery_wh": 3.821,
+      "usable_capacity_fraction": 0.6885,
+      "usable_capacity_factors": {
+        "aging": 0.85,
+        "cold_and_variation": 0.9,
+        "warning_and_shutdown": 0.9
+      },
+      "estimated_endurance_h": 16.199,
+      "target_endurance_h": 10.0,
+      "target_margin_h": 6.199,
+      "maximum_average_mw_at_target": 382.117,
+      "load_headroom_factor": 1.62,
+      "required_nominal_capacity_mah": 926.0,
+      "release_ready": false,
+      "unmeasured_inputs": [
+        "battery.capacity_mah",
+        "battery.usable_capacity_factors.aging",
+        "battery.usable_capacity_factors.cold_and_variation",
+        "battery.usable_capacity_factors.warning_and_shutdown",
+        "loads.FG23 receive and timing",
+        "loads.FG23 transmit at selected power",
+        "loads.STM32H563 codec and mixer",
+        "loads.TAC5111 microphone and earpiece path",
+        "loads.always-on protection gauge and supervisors",
+        "loads.controls status and haptic average"
+      ],
+      "loads": [
+        {
+          "name": "FG23 receive and timing",
+          "evidence": "existing allocation pending current-link capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 36.293,
+          "battery_mw": 40.326
+        },
+        {
+          "name": "FG23 transmit at selected power",
+          "evidence": "existing allocation pending +14 dBm burst capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 8.267,
+          "battery_mw": 9.185
+        },
+        {
+          "name": "STM32H563 codec and mixer",
+          "evidence": "allocation bounded by physical timing result; current not yet measured",
+          "evidence_class": "assumed",
+          "rail_mw": 115.0,
+          "battery_mw": 127.778
+        },
+        {
+          "name": "TAC5111 microphone and earpiece path",
+          "evidence": "TI TAC5111 datasheet 5 mW record and 7 mW playback cores plus provisional earpiece/bias margin",
+          "evidence_class": "datasheet",
+          "rail_mw": 40.0,
+          "battery_mw": 44.444
+        },
+        {
+          "name": "always-on protection gauge and supervisors",
+          "evidence": "sum allocation for TPS25947, MAX17262, TPS3840 and leakage; validate in ship and active states",
+          "evidence_class": "assumed",
+          "rail_mw": 5.0,
+          "battery_mw": 5.263
+        },
+        {
+          "name": "controls status and haptic average",
+          "evidence": "allocation pending LED and haptic mechanical selections",
+          "evidence_class": "assumed",
+          "rail_mw": 8.0,
+          "battery_mw": 8.889
+        }
+      ],
+      "description": "Continuous capture, LC3 encode, five decodes, mixing, and earpiece playback."
+    },
+    {
+      "name": "six simultaneous talkers",
+      "status": "PROVISIONAL DATASHEET/ASSUMED - not a measured endurance claim",
+      "total_average_mw": 271.441,
+      "nominal_battery_wh": 5.55,
+      "usable_battery_wh": 3.821,
+      "usable_capacity_fraction": 0.6885,
+      "usable_capacity_factors": {
+        "aging": 0.85,
+        "cold_and_variation": 0.9,
+        "warning_and_shutdown": 0.9
+      },
+      "estimated_endurance_h": 14.077,
+      "target_endurance_h": 10.0,
+      "target_margin_h": 4.077,
+      "maximum_average_mw_at_target": 382.117,
+      "load_headroom_factor": 1.408,
+      "required_nominal_capacity_mah": 1065.5,
+      "release_ready": false,
+      "unmeasured_inputs": [
+        "battery.capacity_mah",
+        "battery.usable_capacity_factors.aging",
+        "battery.usable_capacity_factors.cold_and_variation",
+        "battery.usable_capacity_factors.warning_and_shutdown",
+        "loads.FG23 receive and timing",
+        "loads.FG23 transmit at selected power",
+        "loads.STM32H563 codec and mixer",
+        "loads.TAC5111 microphone and earpiece path",
+        "loads.always-on protection gauge and supervisors",
+        "loads.controls status and haptic average"
+      ],
+      "loads": [
+        {
+          "name": "FG23 receive and timing",
+          "evidence": "existing allocation pending current-link capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 36.293,
+          "battery_mw": 40.326
+        },
+        {
+          "name": "FG23 transmit at selected power",
+          "evidence": "existing allocation pending +14 dBm burst capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 8.267,
+          "battery_mw": 9.185
+        },
+        {
+          "name": "STM32H563 codec and mixer",
+          "evidence": "allocation bounded by physical timing result; current not yet measured",
+          "evidence_class": "assumed",
+          "rail_mw": 130.0,
+          "battery_mw": 144.444
+        },
+        {
+          "name": "TAC5111 microphone and earpiece path",
+          "evidence": "TI TAC5111 datasheet 5 mW record and 7 mW playback cores plus provisional earpiece/bias margin",
+          "evidence_class": "datasheet",
+          "rail_mw": 55.0,
+          "battery_mw": 61.111
+        },
+        {
+          "name": "always-on protection gauge and supervisors",
+          "evidence": "sum allocation for TPS25947, MAX17262, TPS3840 and leakage; validate in ship and active states",
+          "evidence_class": "assumed",
+          "rail_mw": 5.0,
+          "battery_mw": 5.263
+        },
+        {
+          "name": "controls status and haptic average",
+          "evidence": "allocation pending LED and haptic mechanical selections",
+          "evidence_class": "assumed",
+          "rail_mw": 10.0,
+          "battery_mw": 11.111
+        }
+      ],
+      "description": "Bounding audio compute and approved maximum earpiece electrical load."
+    },
+    {
+      "name": "poor-link retry member",
+      "status": "PROVISIONAL DATASHEET/ASSUMED - not a measured endurance claim",
+      "total_average_mw": 254.979,
+      "nominal_battery_wh": 5.55,
+      "usable_battery_wh": 3.821,
+      "usable_capacity_fraction": 0.6885,
+      "usable_capacity_factors": {
+        "aging": 0.85,
+        "cold_and_variation": 0.9,
+        "warning_and_shutdown": 0.9
+      },
+      "estimated_endurance_h": 14.986,
+      "target_endurance_h": 10.0,
+      "target_margin_h": 4.986,
+      "maximum_average_mw_at_target": 382.117,
+      "load_headroom_factor": 1.499,
+      "required_nominal_capacity_mah": 1000.9,
+      "release_ready": false,
+      "unmeasured_inputs": [
+        "battery.capacity_mah",
+        "battery.usable_capacity_factors.aging",
+        "battery.usable_capacity_factors.cold_and_variation",
+        "battery.usable_capacity_factors.warning_and_shutdown",
+        "loads.FG23 receive and timing",
+        "loads.FG23 transmit at selected power",
+        "loads.STM32H563 codec and mixer",
+        "loads.TAC5111 microphone and earpiece path",
+        "loads.always-on protection gauge and supervisors",
+        "loads.controls status and haptic average"
+      ],
+      "loads": [
+        {
+          "name": "FG23 receive and timing",
+          "evidence": "existing allocation pending current-link capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 33.264,
+          "battery_mw": 36.96
+        },
+        {
+          "name": "FG23 transmit at selected power",
+          "evidence": "existing allocation pending +14 dBm burst capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 18.48,
+          "battery_mw": 20.533
+        },
+        {
+          "name": "STM32H563 codec and mixer",
+          "evidence": "allocation bounded by physical timing result; current not yet measured",
+          "evidence_class": "assumed",
+          "rail_mw": 120.0,
+          "battery_mw": 133.333
+        },
+        {
+          "name": "TAC5111 microphone and earpiece path",
+          "evidence": "TI TAC5111 datasheet 5 mW record and 7 mW playback cores plus provisional earpiece/bias margin",
+          "evidence_class": "datasheet",
+          "rail_mw": 45.0,
+          "battery_mw": 50.0
+        },
+        {
+          "name": "always-on protection gauge and supervisors",
+          "evidence": "sum allocation for TPS25947, MAX17262, TPS3840 and leakage; validate in ship and active states",
+          "evidence_class": "assumed",
+          "rail_mw": 5.0,
+          "battery_mw": 5.263
+        },
+        {
+          "name": "controls status and haptic average",
+          "evidence": "allocation pending LED and haptic mechanical selections",
+          "evidence_class": "assumed",
+          "rail_mw": 8.0,
+          "battery_mw": 8.889
+        }
+      ],
+      "description": "Bounding increased radio transmit duty/current without changing the six-member audio workload."
+    },
+    {
+      "name": "ship storage selected architecture",
+      "status": "PROVISIONAL DATASHEET/ASSUMED - not a measured endurance claim",
+      "total_average_mw": 0.018,
+      "nominal_battery_wh": 5.55,
+      "usable_battery_wh": 3.821,
+      "usable_capacity_fraction": 0.6885,
+      "usable_capacity_factors": {
+        "aging": 0.85,
+        "cold_and_variation": 0.9,
+        "warning_and_shutdown": 0.9
+      },
+      "estimated_endurance_h": 206550.0,
+      "target_endurance_h": 4380.0,
+      "target_margin_h": 202170.0,
+      "maximum_average_mw_at_target": 0.872,
+      "load_headroom_factor": 47.158,
+      "required_nominal_capacity_mah": 31.8,
+      "release_ready": false,
+      "unmeasured_inputs": [
+        "battery.capacity_mah",
+        "battery.usable_capacity_factors.aging",
+        "battery.usable_capacity_factors.cold_and_variation",
+        "battery.usable_capacity_factors.warning_and_shutdown",
+        "loads.FG23 receive and timing",
+        "loads.FG23 transmit at selected power",
+        "loads.STM32H563 codec and mixer",
+        "loads.TAC5111 microphone and earpiece path",
+        "loads.always-on protection gauge and supervisors",
+        "loads.controls status and haptic average"
+      ],
+      "loads": [
+        {
+          "name": "FG23 receive and timing",
+          "evidence": "existing allocation pending current-link capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 0.0,
+          "battery_mw": 0.0
+        },
+        {
+          "name": "FG23 transmit at selected power",
+          "evidence": "existing allocation pending +14 dBm burst capture on rev-A",
+          "evidence_class": "assumed",
+          "rail_mw": 0.0,
+          "battery_mw": 0.0
+        },
+        {
+          "name": "STM32H563 codec and mixer",
+          "evidence": "allocation bounded by physical timing result; current not yet measured",
+          "evidence_class": "assumed",
+          "rail_mw": 0.0,
+          "battery_mw": 0.0
+        },
+        {
+          "name": "TAC5111 microphone and earpiece path",
+          "evidence": "TI TAC5111 datasheet 5 mW record and 7 mW playback cores plus provisional earpiece/bias margin",
+          "evidence_class": "datasheet",
+          "rail_mw": 0.0,
+          "battery_mw": 0.0
+        },
+        {
+          "name": "always-on protection gauge and supervisors",
+          "evidence": "sum allocation for TPS25947, MAX17262, TPS3840 and leakage; validate in ship and active states",
+          "evidence_class": "assumed",
+          "rail_mw": 0.018,
+          "battery_mw": 0.018
+        },
+        {
+          "name": "controls status and haptic average",
+          "evidence": "allocation pending LED and haptic mechanical selections",
+          "evidence_class": "assumed",
+          "rail_mw": 0.0,
+          "battery_mw": 0.0
+        }
+      ],
+      "description": "LTC2955-1 plus disabled TPS22919 pack-side ship switch ahead of the active TPS259470; 5 uA electronics allocation excludes cell self-discharge and remains subject to 24-hour pack-terminal measurement."
+    }
+  ],
+  "worst_active_case": {
+    "name": "six simultaneous talkers",
+    "total_average_mw": 271.441,
+    "estimated_endurance_h": 14.077,
+    "target_margin_h": 4.077
+  }
+}

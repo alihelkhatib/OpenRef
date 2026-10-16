@@ -1,11 +1,19 @@
 # OR-ICD-004: Controls and Status
 
-**Revision:** 0.2
-**Status:** Semantic firmware baseline; physical interaction pending
+**Revision:** 0.3
+**Status:** Semantic baseline with provisional Rev-A physical placement
 
 ## Controls
 
 Core functions shall be operable with wet hands and gloves without menu navigation.
+
+For Rev-A, the primary PTT is a physically distinct large actuator on the
+wearer-outboard long side in the upper third so it can be found and operated
+without sight in the vertical worn orientation. Power and secondary controls
+are separated and recessed or guarded in a lower/front region. KSC222JLFS is a
+prototype switch candidate under the enclosure plungers, not a frozen
+production control. Blind operation and zero unintended activation must be
+demonstrated in the OR-HW-018 ME-02 wear script.
 
 Candidate control functions:
 

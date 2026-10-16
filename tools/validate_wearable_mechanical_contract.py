@@ -46,6 +46,9 @@ def validate_contract(data: dict) -> tuple[list[str], list[str]]:
     blockers: list[str] = []
     if data.get("document_id") != "OR-HW-009" or data.get("revision", 0) < 1:
         errors.append("invalid document identity or revision")
+    classification = data.get("decision_classification", {})
+    if not classification.get("frozen_requirements") or not classification.get("provisional_rev_a_assumptions"):
+        errors.append("mechanical contract must distinguish frozen requirements from provisional assumptions")
     zones = {zone.get("id"): zone for zone in data.get("zones", [])}
     if set(zones) != REQUIRED_ZONES:
         errors.append("zones must exactly match the controlled zone set")

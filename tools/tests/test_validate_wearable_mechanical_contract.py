@@ -13,12 +13,12 @@ def contract() -> dict:
     return json.loads(CONTRACT.read_text(encoding="utf-8"))
 
 
-def test_controlled_incomplete_contract_is_valid_and_reports_real_inputs() -> None:
+def test_controlled_rev_a_layout_contract_is_complete_but_provisional() -> None:
     errors, blockers = validate_contract(contract())
     assert errors == []
-    assert "product_configuration.wear_location" in blockers
-    assert "placement_decisions.antenna_location" in blockers
-    assert len(blockers) == 13
+    assert blockers == []
+    assert contract()["product_configuration"]["maximum_envelope_mm"] == {"x": 55, "y": 90, "z": 25}
+    assert "top-exit M5 connector and exact strain relief" in contract()["decision_classification"]["provisional_rev_a_assumptions"]
 
 
 def test_safety_constraint_and_antenna_battery_overlap_are_rejected() -> None:

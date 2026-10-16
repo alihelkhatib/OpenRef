@@ -1,7 +1,23 @@
 # Prototype Roadmap
 
 **Document ID:** OR-PGM-004  
-**Revision:** 0.1
+**Revision:** 0.2
+**Status:** Active
+**Owner:** OpenRef product owner
+
+## Accelerated Execution Overlay
+
+The phases below remain evidence maturity levels, but they are no longer
+required to execute strictly serially. Under
+[OR-PGM-005](accelerated-production-plan.md), reversible Prototype 1 design,
+wearable mockups, firmware integration, manufacturing-fixture work, and
+compliance planning may begin while residual Prototype 0 evidence is collected.
+Promotion claims still require the exit evidence for the claimed phase.
+
+The active delivery target is ten production-intent wearable units for a
+controlled field pilot. Commercial release additionally requires engineering
+validation, production validation, applicable authorization, and a passing
+release manifest.
 
 ## Prototype 0 — Network Feasibility
 
@@ -109,3 +125,10 @@ Includes:
 Purpose:
 
 - validate manufacturing, provisioning, acceptance testing, packaging, and service workflow.
+
+## Revision History
+
+| Revision | Date | Change |
+|---|---|---|
+| 0.1 | 2026-07-29 | Established the sequential prototype maturity model. |
+| 0.2 | 2026-09-14 | Added the accelerated parallel-execution overlay and controlled-pilot target. |

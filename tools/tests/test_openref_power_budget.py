@@ -105,3 +105,51 @@ def test_power_budget_loader_rejects_duplicate_evidence_keys(
     )
     with pytest.raises(ValueError, match="duplicate JSON key: name"):
         MODULE.load_config(config)
+
+
+def test_power_budget_evaluates_named_operating_cases() -> None:
+    result = MODULE.evaluate({
+        "name": "baseline",
+        "status": "assumed",
+        "target_endurance_h": 2,
+        "battery": {
+            "nominal_voltage_v": 4,
+            "capacity_mah": 100,
+            "usable_capacity_factors": {"reserve": 1},
+        },
+        "loads": [{
+            "name": "radio",
+            "evidence": "assumed",
+            "evidence_class": "assumed",
+            "power_mw": 100,
+        }],
+        "operating_cases": [{
+            "name": "retry",
+            "description": "radio load doubles",
+            "load_overrides": {"radio": {"power_mw": 200}},
+        }],
+    })
+    assert result["operating_cases"][0]["total_average_mw"] == 200
+    assert result["operating_cases"][0]["estimated_endurance_h"] == 2
+    assert result["worst_active_case"]["name"] == "retry"
+
+
+def test_power_budget_rejects_unknown_case_load() -> None:
+    with pytest.raises(ValueError, match="unknown load override"):
+        MODULE.evaluate({
+            "name": "baseline",
+            "status": "assumed",
+            "target_endurance_h": 1,
+            "battery": {
+                "nominal_voltage_v": 4,
+                "capacity_mah": 100,
+                "usable_capacity_factors": {"reserve": 1},
+            },
+            "loads": [{
+                "name": "known", "evidence": "assumed", "power_mw": 100,
+            }],
+            "operating_cases": [{
+                "name": "bad",
+                "load_overrides": {"missing": {"power_mw": 1}},
+            }],
+        })

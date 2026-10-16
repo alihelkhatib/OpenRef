@@ -1,8 +1,8 @@
 # Listening-Level Control
 
 **Document ID:** OR-AUD-006
-**Revision:** 0.1
-**Status:** Software policy implemented; acoustic calibration pending
+**Revision:** 0.2
+**Status:** Rev-A layered hardware/software baseline; acoustic calibration pending
 
 OpenRef uses layered output protection. No single software value is treated as
 proof of a safe listening level.
@@ -36,3 +36,14 @@ calibration, headset sample spread, maximum continuous and transient level,
 startup/shutdown/cable-fault impulses, and the exact firmware/codec register
 configuration. Human listening is prohibited until dummy-load electrical tests
 and the conservative acoustic ceiling pass.
+
+## Rev-A hardware realization
+
+The initial physical ceiling is 47 ohms in each leg of the differential
+TAC5111 output, followed by a TS5A22364 fail-safe mute whose unsafe state is
+owned by always-on logic. Codec gain/limiting and the volume manager are
+additional layers; neither can override that path. OR-HW-018 sets the initial
+fixture gates: mute to no more than 10 mVrms within 10 ms, a provisional 82
+dBA 10-hour equivalent stop limit, and 100 dB SPL peak. Those acoustic values
+are conservative engineering limits awaiting product-owner and safety review,
+not a release or medical-safety claim.

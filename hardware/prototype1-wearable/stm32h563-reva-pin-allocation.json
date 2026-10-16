@@ -1,0 +1,60 @@
+{
+  "document_id": "OR-HW-015",
+  "revision": 1,
+  "status": "rev-A schematic allocation; evaluation selected, final-board validation pending",
+  "device": "STM32H563ZIT6",
+  "package": "LQFP144",
+  "datasheet": "https://www.st.com/resource/en/datasheet/stm32h563zi.pdf",
+  "rules": {
+    "audio_sample_rate_hz": 16000,
+    "audio_word_bits": 16,
+    "sai1_role": "STM32 clock controller; block A transmit, synchronous block B receive",
+    "fg23_spi_role": "STM32 SPI1 peripheral; EFR32FG23 controller",
+    "dma_requirement": "SAI1 A TX, SAI1 B RX, SPI1 RX, and SPI1 TX each require independent GPDMA requests/channels selected in Cube configuration",
+    "dma_channels": {
+      "GPDMA1_Channel0": "GPDMA1_REQUEST_SAI1_A transmit",
+      "GPDMA1_Channel1": "GPDMA1_REQUEST_SAI1_B receive",
+      "GPDMA1_Channel2": "GPDMA1_REQUEST_SPI1_TX",
+      "GPDMA1_Channel3": "GPDMA1_REQUEST_SPI1_RX"
+    },
+    "safe_state": "CODEC_RESET_N low and HW_MUTE_N low until rails, clocks, codec configuration, accessory state, and calibrated ceiling are valid"
+  },
+  "pins": [
+    {"pin": "PE2", "signal": "SAI1_MCLK_A", "peripheral": "SAI1", "af": 6, "direction": "output", "reset_owner": "hardware pulldown", "required": false},
+    {"pin": "PE3", "signal": "SAI1_SD_B", "peripheral": "SAI1", "af": 6, "direction": "input", "reset_owner": "codec high-impedance while reset", "required": true},
+    {"pin": "PE4", "signal": "SAI1_FS_A", "peripheral": "SAI1", "af": 6, "direction": "output", "reset_owner": "GPIO low before SAI enable", "required": true},
+    {"pin": "PE5", "signal": "SAI1_SCK_A", "peripheral": "SAI1", "af": 6, "direction": "output", "reset_owner": "GPIO low before SAI enable", "required": true},
+    {"pin": "PE6", "signal": "SAI1_SD_A", "peripheral": "SAI1", "af": 6, "direction": "output", "reset_owner": "GPIO low before SAI enable", "required": true},
+    {"pin": "PA5", "signal": "AUD_SCLK", "peripheral": "SPI1", "af": 5, "direction": "input", "reset_owner": "radio domain plus isolation", "required": true},
+    {"pin": "PB5", "signal": "AUD_COPI", "peripheral": "SPI1", "af": 5, "direction": "input", "reset_owner": "radio domain plus isolation", "required": true},
+    {"pin": "PG9", "signal": "AUD_CIPO", "peripheral": "SPI1", "af": 5, "direction": "output", "reset_owner": "high impedance until selected", "required": true},
+    {"pin": "PG10", "signal": "AUD_CSN", "peripheral": "SPI1", "af": 5, "direction": "input", "reset_owner": "hardware pullup plus isolation", "required": true},
+    {"pin": "PE13", "signal": "AUD_REQ_N", "peripheral": "GPIO", "af": null, "direction": "open_drain_output", "reset_owner": "hardware pullup in radio domain", "required": true},
+    {"pin": "NRST", "signal": "AUD_RESET_N", "peripheral": "SYSTEM", "af": null, "direction": "input", "reset_owner": "FG23 plus fail-safe bias", "required": true},
+    {"pin": "PE14", "signal": "RADIO_RESET_REQ_N", "peripheral": "GPIO", "af": null, "direction": "open_drain_output", "reset_owner": "hardware pullup in radio domain", "required": true},
+    {"pin": "PB8", "signal": "CODEC_I2C_SCL", "peripheral": "I2C1", "af": 4, "direction": "open_drain_bidirectional", "reset_owner": "pullup to V_CODEC; isolation prevents back-power", "required": true},
+    {"pin": "PB9", "signal": "CODEC_I2C_SDA", "peripheral": "I2C1", "af": 4, "direction": "open_drain_bidirectional", "reset_owner": "pullup to V_CODEC; isolation prevents back-power", "required": true},
+    {"pin": "PB0", "signal": "CODEC_IRQ_N", "peripheral": "GPIO_EXTI", "af": null, "direction": "input", "reset_owner": "pullup to V_AUDIO through domain-safe interface", "required": true},
+    {"pin": "PD0", "signal": "CODEC_RESET_N", "peripheral": "GPIO", "af": null, "direction": "open_drain_output", "reset_owner": "hardware pulldown at codec", "required": true},
+    {"pin": "PD1", "signal": "CODEC_MUTE_REQUEST_N", "peripheral": "GPIO", "af": null, "direction": "open_drain_output", "reset_owner": "always-on logic dominates low", "required": true},
+    {"pin": "PC0", "signal": "MIC_BIAS_SENSE", "peripheral": "ADC1", "af": null, "direction": "analog_input", "reset_owner": "high impedance with series protection", "required": true},
+    {"pin": "PB1", "signal": "POWER_FAULT_N", "peripheral": "GPIO_EXTI", "af": null, "direction": "input", "reset_owner": "always-on open-drain fault source", "required": true},
+    {"pin": "PB10", "signal": "GAUGE_I2C_SCL", "peripheral": "I2C2", "af": 4, "direction": "open_drain_bidirectional", "reset_owner": "pullup to V_ALWAYS_ON through domain-safe interface", "required": true},
+    {"pin": "PB11", "signal": "GAUGE_I2C_SDA", "peripheral": "I2C2", "af": 4, "direction": "open_drain_bidirectional", "reset_owner": "pullup to V_ALWAYS_ON through domain-safe interface", "required": true},
+    {"pin": "PB2", "signal": "GAUGE_ALERT_N", "peripheral": "GPIO_EXTI", "af": null, "direction": "input", "reset_owner": "pullup to V_ALWAYS_ON through domain-safe interface", "required": true},
+    {"pin": "PE7", "signal": "AUDIO_CAPTURE_READY", "peripheral": "GPIO", "af": null, "direction": "output", "reset_owner": "GPIO low", "required": true},
+    {"pin": "PE8", "signal": "PLAYBACK_COMMIT", "peripheral": "GPIO", "af": null, "direction": "output", "reset_owner": "GPIO low", "required": true},
+    {"pin": "PD8", "signal": "AUDIO_UART_TX", "peripheral": "USART3", "af": 7, "direction": "output", "reset_owner": "fixture only", "required": true},
+    {"pin": "PD9", "signal": "AUDIO_UART_RX", "peripheral": "USART3", "af": 7, "direction": "input", "reset_owner": "fixture only pullup", "required": true},
+    {"pin": "PA13", "signal": "SWDIO", "peripheral": "SYSTEM", "af": 0, "direction": "bidirectional", "reset_owner": "debug port", "required": true},
+    {"pin": "PA14", "signal": "SWCLK", "peripheral": "SYSTEM", "af": 0, "direction": "input", "reset_owner": "debug port", "required": true},
+    {"pin": "PH0", "signal": "HSE_IN", "peripheral": "RCC", "af": 0, "direction": "analog_input", "reset_owner": "crystal network", "required": true},
+    {"pin": "PH1", "signal": "HSE_OUT", "peripheral": "RCC", "af": 0, "direction": "analog_output", "reset_owner": "crystal network", "required": true},
+    {"pin": "PC14", "signal": "LSE_IN", "peripheral": "RCC", "af": 0, "direction": "analog_input", "reset_owner": "crystal network or DNP", "required": false},
+    {"pin": "PC15", "signal": "LSE_OUT", "peripheral": "RCC", "af": 0, "direction": "analog_output", "reset_owner": "crystal network or DNP", "required": false}
+  ],
+  "reserved_interfaces": [
+    {"name": "production_test", "requirement": "Expose SWDIO, SWCLK, NRST, AUDIO_UART_TX, AUDIO_UART_RX, ground, and V_AUDIO reference on fixture-only pads."},
+    {"name": "power_measurement", "requirement": "Expose removable current links and voltage test points for V_AUDIO, V_CODEC, V_RADIO, and V_ALWAYS_ON."}
+  ]
+}

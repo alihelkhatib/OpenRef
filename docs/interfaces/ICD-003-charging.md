@@ -1,7 +1,7 @@
 # OR-ICD-003: Charging Interface
 
-**Revision:** 0.2
-**Status:** Portable safety policy implemented; electrical design pending
+**Revision:** 0.3
+**Status:** Rev-A external-charger evaluation baseline; qualification pending
 
 ## Required Behaviors
 
@@ -15,6 +15,19 @@ Charging shall:
 - prevent a single failed charging position from disabling all other positions where practical.
 
 Charging during active match communication is not assumed and requires a later explicit decision.
+
+## Rev-A Electrical Selection
+
+Use one `BQ25185DLHR` per independent bay, initially programmed for 500 mA and
+the purchased pack's approved charge voltage. Each bay has its own CE/status,
+NTC network, current-measurement link, thermal path, fault latch, and indicator.
+No shared control may turn on a bay whose local supervisor has inhibited it.
+The six-bay source is provisionally 5 V/3 A-class plus documented margin.
+
+The charger part is active and rated for a 1-cell pack and up to 1 A, but that
+does not qualify the pack network or enclosure. Purchased-pack NTC data,
+six-bay thermal performance, USB-C source/cable behavior, voltage/current
+accuracy, timeout, and injected single-bay faults must pass OR-HW-018.
 
 ## Independent Bay Safety Policy
 

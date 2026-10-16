@@ -7,7 +7,12 @@ infrastructure.
 
 ## Current Phase
 
-OpenRef is in requirements refinement and Prototype 0 preparation.
+OpenRef is in requirements refinement and active Prototype 0 development.
+The repository includes portable firmware, FG23 radio integration, RT595 and
+STM32H563 audio-processor integration, hardware interface contracts, and host
+simulation.
+Hardware readiness is tracked in the program status documents; host tests do
+not establish physical board readiness.
 
 Prototype 0 focuses on network feasibility:
 
@@ -20,23 +25,32 @@ Prototype 0 focuses on network feasibility:
 See [docs/program/program-status.md](docs/program/program-status.md) and
 [docs/program/prototype-roadmap.md](docs/program/prototype-roadmap.md).
 
+The active execution baseline is the
+[Accelerated Production Plan](docs/program/accelerated-production-plan.md).
+It authorizes Prototype 1 design and residual Prototype 0 evidence collection
+to proceed in parallel, targeting ten production-intent wearable units for a
+controlled field pilot while retaining non-waivable commercial-release gates.
+
 ## Repository Map
 
 | Path | Purpose |
 |---|---|
 | `docs/` | Product, requirements, architecture, standards, testing, compliance, and program docs. |
 | `simulator/` | Deterministic Python simulator for early radio scheduling and recovery analysis. |
-| `firmware/` | Firmware workspace placeholder for Prototype 0 and later embedded work. |
-| `hardware/` | Electronics workspace placeholder. |
+| `firmware/` | Portable C firmware, host tests, and FG23/audio-processor board integration. |
+| `hardware/` | Electronics interface contracts, pin allocation, and CAD assets. |
 | `mechanical/` | Mechanical and enclosure workspace placeholder. |
 | `software/` | Desktop/mobile/service software workspace placeholder. |
-| `tools/` | Engineering scripts and local tooling workspace placeholder. |
+| `tools/` | Capture, analysis, firmware test, and engineering validation scripts. |
 | `artifacts/` | Local run-data convention and external archival guidance. |
 
 See [Repository and Evidence Workflow](docs/program/repository-workflow.md) for
 where generated bench output belongs and how milestone evidence is archived.
 
 ## Simulator Quick Start
+
+For repository-wide setup, tests, hardware simulation limits, and recovery
+guidance, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bash
 cd simulator
@@ -51,9 +65,9 @@ python -m openref_sim.sweep scenarios/six_nodes_nominal.yaml \
 
 ## Near-Term Build Direction
 
-1. Use the simulator to compare candidate Prototype 0 schedules, codec bitrates,
-   packetization intervals, and radio bitrates.
-2. Convert the strongest scenarios into architecture verification evidence.
-3. Select development-board radio candidates for measured six-node tests.
-4. Replace simulator assumptions with measured airtime, current draw, latency,
-   and recovery data.
+1. Preserve and merge the qualified STM32H563/FG23 implementation and evidence.
+2. Restore a green host baseline and continuous integration.
+3. Freeze the remaining electrical and physical inputs and start Prototype 1
+   rev-A schematic/layout work.
+4. Close external radio timing, current, attenuation, and six-node evidence in
+   parallel with PCB, enclosure, firmware, and fixture development.

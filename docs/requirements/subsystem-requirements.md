@@ -43,6 +43,7 @@
 | PWR-005 | The system shall enter a controlled safe state before energy loss can corrupt persistent data. |
 | PWR-006 | Charging shall be inhibited outside validated temperature and voltage limits. |
 | PWR-007 | A battery fault shall be contained from unrelated system domains where practical. |
+| PWR-008 | The wearable shall provide a hardware ship state using true battery isolation or an ultra-low-leakage load switch ahead of normal system loads; storage disconnect shall not depend solely on application firmware. |
 
 ## Firmware Platform
 
@@ -67,3 +68,23 @@
 | MEC-004 | The mounting system shall remain secure during running and directional changes. |
 | MEC-005 | The headset connection shall include appropriate strain relief. |
 | MEC-006 | The enclosure shall not expose sharp edges in normal or foreseeable damaged states. |
+| MEC-007 | The primary push-to-talk control shall be identifiable and operable without sight while worn. |
+| MEC-008 | Power and secondary controls shall resist foreseeable accidental activation while worn. |
+
+## Rev-A Prototype Constraints
+
+The following are authorized for Rev-A prototype layout but are not product-frozen:
+
+- approximately 90 mm high by 55 mm wide by 25 mm deep maximum body envelope,
+  excluding the clip and cable strain relief;
+- vertical belt/body orientation;
+- flat internal LiPo behind or alongside the PCB with electrical, abrasion, and
+  compression isolation;
+- top-exit headset cable;
+- four-contact M5 evaluation connector; and
+- 82 dBA nominal and 100 dB SPL maximum-capability engineering fixture limits.
+
+The RF/SPI/LC3 architecture and its completed qualification evidence remain the
+controlled baseline. The M5 choice and acoustic numbers cannot become product
+requirements until physical connector/headset and calibrated acoustic evidence
+close their named gates.
