@@ -1,0 +1,157 @@
+{
+  "schema": "openref.hardware.rf-e2e.sustained.v1",
+  "date": "2026-09-15",
+  "status": "PASS",
+  "duration_seconds": 300,
+  "packet_interval_us": 20000,
+  "expected_packets_per_direction": 15000,
+  "topology": {
+    "node_a": {
+      "processor": "NUCLEO-H563ZI",
+      "processor_port": "COM17",
+      "radio": "EFR32FG23 BRD2600A",
+      "radio_port": "COM10",
+      "radio_probe": "440320878",
+      "source_id": 1
+    },
+    "node_b": {
+      "processor": "NUCLEO-H723ZG",
+      "processor_port": "COM16",
+      "radio": "EFR32FG23 BRD2600A",
+      "radio_port": "COM8",
+      "radio_probe": "440320955",
+      "source_id": 2
+    }
+  },
+  "firmware_sha256": {
+    "fg23_node_1_s37": "F35A527FFBA4C9B49FA80D87870DEE517721B0E8B9A2499D9BA222B21ED51A55",
+    "fg23_node_2_s37": "77C640FDA3AE44234506C955ADC9D8C47FA7CD8A2186295E575048515309C7E5",
+    "h563_bin": "F0C062BE526042BB418124814D487BF2FAF33C2AF332A43B0672CCC009DEC17A",
+    "h723_bin": "0DAEEC12333A8127E16B6A98951D299CDEDDDECD01F215173174D90666FDE70A"
+  },
+  "directions": {
+    "h563_to_h723": {
+      "sent": 15000,
+      "received": 15000,
+      "packet_loss_count": 0,
+      "packet_loss_percent": 0.0,
+      "corrupt": 0,
+      "sequence_gaps": 0,
+      "destination_jitter_us": { "mean": 42, "max": 2486 },
+      "composed_latency_us": { "mean": 22823, "conservative_stage_max_sum": 39128 },
+      "lc3_frames_decoded": 30000,
+      "lc3_errors": 0
+    },
+    "h723_to_h563": {
+      "sent": 15000,
+      "received": 15000,
+      "packet_loss_count": 0,
+      "packet_loss_percent": 0.0,
+      "corrupt": 0,
+      "sequence_gaps": 0,
+      "destination_jitter_us": { "mean": 61, "max": 16171 },
+      "composed_latency_us": { "mean": 33225, "conservative_stage_max_sum": 68761 },
+      "lc3_frames_decoded": 30000,
+      "lc3_errors": 0
+    }
+  },
+  "processors": {
+    "h563": {
+      "max_spi_transaction_us": 10045,
+      "spi_latency": {
+        "samples": 15000,
+        "mean_us": 2173,
+        "histogram": { "lt1ms": 1, "ms1to2": 2178, "ms2to5": 12703, "ms5to10": 109, "ms10to20": 9, "ge20ms": 0 }
+      },
+      "spi_malformed": 0,
+      "spi_sequence_gaps": 0,
+      "tx_overruns": 0,
+      "rx_overruns": 0,
+      "spi_errors": 0,
+      "arm_errors": 0,
+      "deadline_misses": 0,
+      "idle_transactions": 29397
+    },
+    "h723": {
+      "max_spi_transaction_us": 18237,
+      "spi_latency": {
+        "samples": 15000,
+        "mean_us": 2301,
+        "histogram": { "lt1ms": 633, "ms1to2": 1574, "ms2to5": 12389, "ms5to10": 49, "ms10to20": 355, "ge20ms": 0 }
+      },
+      "spi_malformed": 0,
+      "spi_sequence_gaps": 0,
+      "tx_overruns": 0,
+      "rx_overruns": 0,
+      "spi_errors": 0,
+      "arm_errors": 0,
+      "deadline_misses": 0,
+      "idle_transactions": 26057
+    }
+  },
+  "radios": {
+    "node_1": {
+      "rf_packets_received": 15000,
+      "audio_rx": 15000,
+      "audio_tx": 15000,
+      "catchup_tx": 0,
+      "audio_slot_replans": 0,
+      "audio_drop": 0,
+      "local_queue_final": 0,
+      "remote_queue_final": 0,
+      "local_overrun": 0,
+      "remote_overrun": 0,
+      "parse_failures": 0,
+      "schedule_failures": 0,
+      "rf_errors": 0,
+      "reset_events": 1,
+      "ingress_latency": {
+        "samples": 15000, "min_us": 13003, "max_us": 25632, "mean_us": 19392,
+        "histogram": { "lt1ms": 0, "ms1to2": 0, "ms2to5": 0, "ms5to10": 0, "ms10to20": 8148, "ge20ms": 6852 }
+      },
+      "rf_phase_latency": {
+        "samples": 15000, "min_us": 3439, "max_us": 8441, "mean_us": 3445,
+        "histogram": { "lt1ms": 0, "ms1to2": 0, "ms2to5": 14983, "ms5to10": 17, "ms10to20": 0, "ge20ms": 0 }
+      },
+      "egress_latency": {
+        "samples": 15000, "min_us": 936, "max_us": 3445, "mean_us": 1195,
+        "histogram": { "lt1ms": 2256, "ms1to2": 11535, "ms2to5": 1209, "ms5to10": 0, "ms10to20": 0, "ge20ms": 0 }
+      }
+    },
+    "node_2": {
+      "rf_packets_received": 18055,
+      "audio_rx": 15000,
+      "audio_tx": 15000,
+      "catchup_tx": 17,
+      "audio_slot_replans": 2932,
+      "audio_drop": 0,
+      "local_queue_final": 0,
+      "remote_queue_final": 0,
+      "local_overrun": 0,
+      "remote_overrun": 0,
+      "parse_failures": 0,
+      "schedule_failures": 0,
+      "rf_errors": 0,
+      "reset_events": 1,
+      "ingress_latency": {
+        "samples": 15000, "min_us": 1487, "max_us": 38638, "mean_us": 26284,
+        "histogram": { "lt1ms": 0, "ms1to2": 16, "ms2to5": 0, "ms5to10": 60, "ms10to20": 2511, "ge20ms": 12413 }
+      },
+      "rf_phase_latency": {
+        "samples": 15000, "min_us": 0, "max_us": 2, "mean_us": 0,
+        "histogram": { "lt1ms": 15000, "ms1to2": 0, "ms2to5": 0, "ms5to10": 0, "ms10to20": 0, "ge20ms": 0 }
+      },
+      "egress_latency": {
+        "samples": 15000, "min_us": 938, "max_us": 3449, "mean_us": 1258,
+        "histogram": { "lt1ms": 1906, "ms1to2": 11425, "ms2to5": 1669, "ms5to10": 0, "ms10to20": 0, "ge20ms": 0 }
+      }
+    }
+  },
+  "latency_method": {
+    "composed_mean": "source request-to-SPI mean + source-radio ingress mean + destination-radio RF phase mean + destination-radio egress mean",
+    "conservative_stage_max_sum": "sum of independently observed stage maxima; not a jointly sampled percentile or observed single-packet maximum",
+    "rf_phase_reference": "The follower aligns its local schedule origin to the received coordinator heartbeat packet timestamp, so node_2 RF phase is approximately zero by definition; node_1 provides the physical over-air phase observation for follower-origin traffic.",
+    "audio_slot_replans": "Reported by this firmware image as AudioSlotSkip; it counts follower heartbeat-driven schedule recalculations while audio is queued, not packet loss. Exact delivery and all sequence counters are independently checked."
+  },
+  "raw_logs": "tmp/rf-e2e/sustained-catchup-production-20260915"
+}
