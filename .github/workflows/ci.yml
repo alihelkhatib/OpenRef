@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: simulator/pyproject.toml
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e "simulator[dev]"
+      - name: Run repository test suite
+        run: python -m pytest -q
+
+  native-firmware-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install pinned Zig toolchain
+        run: python -m pip install ziglang==0.15.2
+      - name: Run portable firmware tests
+        shell: bash
+        run: |
+          zig_path="$(python -c 'import pathlib, ziglang; print(pathlib.Path(ziglang.__file__).parent / "zig")')"
+          python tools/run_firmware_native_tests.py \
+            --zig "$zig_path" \
+            --output-dir artifacts/local/ci-native-tests
