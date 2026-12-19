@@ -1,0 +1,59 @@
+{
+  "schema": "openref-prototype1-unit-record-v1",
+  "engineering_serial": null,
+  "record_status": "UNBUILT",
+  "hardware": {
+    "revision": "Prototype1-RevA",
+    "pcb_lot": null,
+    "assembly_lot": null,
+    "source_commit": null,
+    "fabrication_package_sha256": null,
+    "bom_revision": null,
+    "substitutions": [],
+    "rework_history": []
+  },
+  "firmware": {
+    "radio_source_commit": null,
+    "radio_image_sha256": null,
+    "system_source_commit": null,
+    "system_image_sha256": null,
+    "bootloader_image_sha256": null,
+    "build_provenance_uri": null
+  },
+  "configuration": {
+    "battery_model": null,
+    "headset_model": null,
+    "antenna_revision": null,
+    "enclosure_revision": null,
+    "fixture_revisions": []
+  },
+  "inspection": {
+    "visual": "NOT_RUN",
+    "unpowered_resistance": "NOT_RUN",
+    "deviations": [],
+    "evidence": []
+  },
+  "promotion_gates": {
+    "power_and_ship_path": "NOT_RUN",
+    "programming_and_recovery": "NOT_RUN",
+    "audio_and_acoustic_safety": "NOT_RUN",
+    "six_unit_integration": "NOT_RUN",
+    "wearable_and_endurance": "NOT_RUN",
+    "field_test_entry": "NOT_RUN"
+  },
+  "test_allocation": null,
+  "quarantine": {
+    "active": false,
+    "reason": null,
+    "opened_utc": null,
+    "closed_utc": null,
+    "disposition": null
+  },
+  "evidence": [],
+  "final_disposition": null,
+  "review": {
+    "prepared_by": null,
+    "reviewed_by": null,
+    "reviewed_utc": null
+  }
+}

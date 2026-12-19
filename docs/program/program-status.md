@@ -1,17 +1,33 @@
 # OpenRef Program Status
 
 **Document ID:** OR-PGM-001  
-**Revision:** 0.7
+**Revision:** 0.8
 **Status:** Active
 **Owner:** OpenRef product owner
 
 ## Active Execution Baseline
 
-The [Accelerated Production Plan](accelerated-production-plan.md) is the active
-schedule and prioritization baseline. Prototype 0 evidence closure and
-reversible Prototype 1 design work proceed in parallel. The initial delivery
-target is ten production-intent wearable units for controlled field trials;
-this target does not authorize commercial release or waive release evidence.
+The [Accelerated Production Plan](accelerated-production-plan.md) remains the
+schedule and prioritization baseline. The program has entered Prototype 1 Rev A
+engineering development: design release, assembly, bring-up, and residual
+Prototype 0 evidence closure proceed in parallel. The executable sequence is
+the [Prototype 1 EVT Plan](../testing/prototype1-evt-plan.md). The initial
+delivery target is ten production-intent wearable units for controlled field
+trials; this target does not authorize commercial release or waive evidence.
+
+## Power-Coupon Planning Assumption
+
+At product-owner direction on 2026-12-19, the program shall plan the Rev A
+wearable as though the PW-05 ship-path coupon completed every mandatory case
+successfully. This removes PW-05 from the planning critical path and authorizes
+the coupon topology to be carried into Rev A.
+
+This is an explicit schedule and design assumption, not a bench-result claim.
+The repository's blank `PW-05-results.csv` is not altered, no measurements are
+invented, and the product release manifest remains blocked until the released
+wearable implementation passes integrated ship-current, sequencing, brownout,
+reverse-input, and forced-off verification. If actual coupon evidence is later
+archived, it supersedes this assumption.
 
 ## Product Scope Assumption
 
@@ -27,10 +43,13 @@ Pennsylvania is the initial development and field-validation environment. The de
 - Requirements refinement: in progress
 - Technology architecture: in progress; FG23 radio plus separate audio processor selected
 - Detailed design: in progress for protocol, processor link, audio mixer, and power tree
-- Prototype implementation: Prototype 0 radio network active on three boards;
-  fourth board reserved for external timing capture
-- Acceleration: Prototype 1 rev-A schematic, enclosure, firmware, fixtures, and
-  residual Prototype 0 measurements authorized to proceed in parallel
+- Prototype implementation: development-board radio/audio paths are qualified
+  for design use; final six-node and body-worn evidence remains open
+- Prototype 1 Rev A: production-intent PCB, target firmware, enclosure, fixture,
+  assembly, bring-up, and verification work authorized to proceed
+- First-version test readiness: ten serialized EVT units planned, with six
+  allocated to integrated network testing and four to fault, endurance,
+  environmental, and spare/rework coverage
 
 ## Current Evidence
 
@@ -129,6 +148,12 @@ Pennsylvania is the initial development and field-validation environment. The de
   isolation, an executable seven-case power model, conflict-checked H563 pins,
   a provisional physical envelope, quantitative fixtures, and all remaining
   inputs. Production qualification remains gated by measurements.
+- PW-05 is dispositioned as a successful planning assumption for Rev A design
+  progression. No coupon measurement is claimed; final-board repetition of its
+  safety-critical cases remains mandatory.
+- The Prototype 1 EVT plan now defines release-to-fabrication, receipt,
+  current-limited bring-up, subsystem promotion, six-unit integration,
+  wearable validation, and field-trial entry gates with per-unit records.
 - All 62 controlled SYS/NET/AUD/PWR/FW/MEC requirements now map to valid
   architecture-verification tests. An executable traceability validator rejects
   unknown references, uncovered requirements, and duplicate test identifiers.
@@ -143,9 +168,15 @@ Pennsylvania is the initial development and field-validation environment. The de
 - four-board ten-minute final-payload run after E0-03;
 - physical confirmation of the provisional volume, connector, antenna,
   battery, controls, clip, and sealing inputs;
-- PW-05 schematic review and measurement of the new pack-side ship path;
-- approved headset samples, acoustic safety ceiling, analog/power rev-A
-  hardware, and the OR-HW-018 measurement campaign.
+- released Rev A schematic/layout with passing design checks and independent
+  review;
+- assembly and current-limited bring-up of serialized Rev A units;
+- approved headset samples, calibrated acoustic safety ceiling, integrated
+  power/thermal/endurance data, and the OR-HW-018 measurement campaign;
+- target firmware backends, reproducible release images, and six-unit secured
+  body-worn operation;
+- representative enclosure, battery retention, sealing, controls, antenna,
+  drop, rain/sweat, and field-range evidence.
 
 ## Current Decision Authority
 
@@ -171,3 +202,4 @@ Product-owner approval is required for decisions that materially change:
 | 0.5 | 2026-09-09 | Recorded expanded portable firmware and Prototype 1 readiness state. |
 | 0.6 | 2026-09-14 | Activated accelerated parallel execution and recorded the provisional STM32H563 bench result. |
 | 0.7 | 2026-09-15 | Established the named rev-A audio/power evaluation package and its remaining external and measurement gates. |
+| 0.8 | 2026-12-19 | Entered Rev A EVT execution, recorded the successful PW-05 planning assumption without claiming bench evidence, and linked the integrated build/test plan. |

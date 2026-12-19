@@ -1,7 +1,20 @@
 # Next Engineering Gates
 
 **Document ID:** OR-PGM-003  
-**Revision:** 0.1
+**Revision:** 0.2
+
+## Current Gate — Prototype 1 Rev A EVT
+
+The earlier architecture gates below remain useful evidence categories. The
+active gate is now release, bring-up, and integrated verification of the first
+production-intent wearable described in the
+[Prototype 1 EVT Plan](../testing/prototype1-evt-plan.md).
+
+Entry requires a reviewed PCB/assembly package, reproducible target firmware,
+serialized unit records, current-limited bring-up fixtures, and explicit
+disposition of unresolved assumptions. Exit requires stable custom electronics,
+real approved-headset audio, measured power/thermal behavior, six-unit secured
+operation, safe update/recovery, and representative wearable evidence.
 
 ## Gate A — Radio Class Down-selection
 
@@ -60,3 +73,10 @@ Exit criteria:
 - eight-hour endurance demonstration;
 - field-range evidence;
 - basic rain, sweat, drop, and running validation.
+
+## Revision History
+
+| Revision | Date | Change |
+|---|---|---|
+| 0.1 | Initial | Established architecture and prototype gates. |
+| 0.2 | 2026-12-19 | Made Rev A EVT the active gate and linked its executable plan. |

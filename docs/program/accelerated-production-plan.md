@@ -1,7 +1,7 @@
 # Accelerated Production Plan
 
 **Document ID:** OR-PGM-005
-**Revision:** 1.0
+**Revision:** 1.1
 **Status:** Active baseline
 **Owner:** OpenRef product owner
 **Effective date:** 2026-09-14
@@ -29,6 +29,11 @@ layout, fixture, enclosure, or firmware work when all of the following are true:
 The program accepts a likely early PCB respin in exchange for learning from
 integrated hardware sooner. Measurements remain authoritative over simulation,
 host tests, estimates, and schedule pressure.
+
+For Rev A scheduling, PW-05 is treated as successful by product-owner
+assumption. That assumption authorizes implementation of the coupon topology
+but does not count as verification evidence. Safety-critical ship-path tests
+repeat on the integrated board before any wearable or field-test promotion.
 
 ## Frozen Prototype 1 Baseline
 
@@ -61,6 +66,10 @@ not dates, authorize promotion.
 | C — integrated wearable | Bring up, measure, correct, and start rev B | 2026-10-27 through 2026-12-07 | Six-node operation, real audio, power, thermal, RF, safety, update/recovery, and basic wearable evidence are captured. |
 | D — controlled pilot | Build 10–30 rev-B units and run controlled referee trials | By 2027-03-14 | Pilot acceptance criteria pass and field issues have owned dispositions. |
 | E — production qualification | Complete final verification, authorization, manufacturing validation, and release controls | By 2027-09-14 | The product release manifest and every required production record pass without waiver. |
+
+The dated windows above are historical planning targets. As of 2026-12-19,
+evidence maturity—not the missed calendar dates—controls execution. The active
+work package is the [Prototype 1 EVT Plan](../testing/prototype1-evt-plan.md).
 
 These targets assume parallel electrical/layout, embedded, mechanical, and
 test/compliance capacity. Resource shortfalls shall change forecast dates, not
@@ -132,3 +141,4 @@ commercial or compliance claims.
 | Revision | Date | Change | Approved by |
 |---|---|---|---|
 | 1.0 | 2026-09-14 | Established accelerated parallel execution, Prototype 1 baseline, pilot target, schedule, and non-waivable release gates. | Product owner |
+| 1.1 | 2026-12-19 | Activated Rev A EVT execution and recorded the PW-05 planning assumption while retaining integrated verification gates. | Product owner direction |

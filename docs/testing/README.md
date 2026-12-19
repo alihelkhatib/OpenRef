@@ -13,4 +13,6 @@ and early Prototype 0 evidence.
 | [prototype-0-test-plan.md](prototype-0-test-plan.md) | Six-node network feasibility test plan. |
 | [prototype-0-entry-tests.md](prototype-0-entry-tests.md) | Board-level tests before full protocol implementation. |
 | [prototype-0-simulator-screening.md](prototype-0-simulator-screening.md) | Simulator sweep method and initial screening result. |
+| [prototype1-evt-plan.md](prototype1-evt-plan.md) | Rev A build, bring-up, integrated verification, and controlled-field-test entry gates. |
 | [test-case-template.md](test-case-template.md) | Template for controlled test procedures. |
+| [prototype1-unit-record-template.json](prototype1-unit-record-template.json) | Per-assembly provenance, bring-up, disposition, and test-allocation record. |

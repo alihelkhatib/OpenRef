@@ -1,7 +1,7 @@
 # Prototype Roadmap
 
 **Document ID:** OR-PGM-004  
-**Revision:** 0.2
+**Revision:** 0.3
 **Status:** Active
 **Owner:** OpenRef product owner
 
@@ -18,6 +18,10 @@ The active delivery target is ten production-intent wearable units for a
 controlled field pilot. Commercial release additionally requires engineering
 validation, production validation, applicable authorization, and a passing
 release manifest.
+
+The current execution point is Prototype 1 Rev A EVT. Build and promotion gates
+are controlled by the [Prototype 1 EVT Plan](../testing/prototype1-evt-plan.md),
+not by calendar dates alone.
 
 ## Prototype 0 — Network Feasibility
 
@@ -62,6 +66,16 @@ Exit:
 - power profile;
 - update and recovery;
 - basic EMC pre-scan readiness.
+
+Rev A implementation sequence:
+
+1. release the reviewed fabrication, assembly, firmware, and fixture baseline;
+2. assemble and serialize at least ten units;
+3. promote units individually through current-limited power, debug, audio, RF,
+   safety, and recovery bring-up;
+4. run the six-unit integrated campaign;
+5. package passing electronics in representative wearable assemblies; and
+6. disposition every failure before controlled field use.
 
 ## Prototype 2 — Wearable Integration
 
@@ -132,3 +146,4 @@ Purpose:
 |---|---|---|
 | 0.1 | 2026-07-29 | Established the sequential prototype maturity model. |
 | 0.2 | 2026-09-14 | Added the accelerated parallel-execution overlay and controlled-pilot target. |
+| 0.3 | 2026-12-19 | Marked Prototype 1 Rev A EVT as the active execution point and linked its gated build/test sequence. |

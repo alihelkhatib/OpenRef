@@ -7,23 +7,29 @@ infrastructure.
 
 ## Current Phase
 
-OpenRef is in requirements refinement and active Prototype 0 development.
+OpenRef is in Prototype 1 Rev A engineering development. The program is now
+preparing the first integrated, production-intent wearable build while closing
+the remaining radio, audio, power, mechanical, and safety evidence needed to
+start controlled testing.
 The repository includes portable firmware, FG23 radio integration, RT595 and
 STM32H563 audio-processor integration, hardware interface contracts, and host
 simulation.
 Hardware readiness is tracked in the program status documents; host tests do
 not establish physical board readiness.
 
-Prototype 0 focuses on network feasibility:
+Prototype 0 established the development-board network and processor path.
+Prototype 1 now focuses on:
 
-- six simultaneous voice nodes;
-- scheduled shared-medium transport;
-- packet loss, latency, and queue behavior;
-- coordinator heartbeat, failure, and election behavior;
-- early evidence for radio, topology, codec, latency, and power decisions.
+- a custom STM32H563 plus FGM230/FG23 wearable board;
+- real headset audio and bounded acoustic output;
+- integrated battery, ship path, regulation, controls, and service access;
+- six-unit body-worn communication, recovery, and endurance testing; and
+- a traceable ten-unit engineering build for controlled field evaluation.
 
 See [docs/program/program-status.md](docs/program/program-status.md) and
-[docs/program/prototype-roadmap.md](docs/program/prototype-roadmap.md).
+[docs/program/prototype-roadmap.md](docs/program/prototype-roadmap.md). The
+executable build and test sequence is
+[Prototype 1 EVT Plan](docs/testing/prototype1-evt-plan.md).
 
 The active execution baseline is the
 [Accelerated Production Plan](docs/program/accelerated-production-plan.md).
