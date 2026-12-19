@@ -13,7 +13,7 @@ board inside the 55 x 90 mm enclosure envelope, marks the required placement
 zones, and places the selected radio module, audio processor, codec, domain
 isolators, primary regulators, and control-switch package envelopes.
 
-Sheet 05 has local routing for J501, R501–503 and TP501–509. See
+Sheet 05 has local routing for J501, D501, U6, C501, R501–504 and TP501–512. See
 [ICD-001](../../docs/interfaces/ICD-001-headset.md) for the fixture mapping.
 Sheet 01 carries the coupon reverse FET, LTC2955-1, TPS22919, KILL FET,
 pulls and capacitors as a locally routed two-layer study. TP101 through TP109
@@ -31,9 +31,10 @@ R115 holds SYSTEM_EN low pending the hardware safety latch. TP112 monitors
 enable. R116 and R117 are removable 0 ohm links to TP113 (VSYS_SWITCHED)
 and TP114 (V_ALWAYS_ON). Verify link current ratings and inrush before use.
 Sheet 07 includes local translator breakout routing. The U1 envelope moved
-0.75 mm left for fixture access. The processor, codec and mute circuits
+0.75 mm left for fixture access. The processors and codec
 still lack routing. The provisional two-layer return tracks need a plane
-and signal integrity review before any high-speed test.
+and signal integrity review before any high-speed test. U6 is routed
+locally to the output resistors and earpiece. Its upstream drive remains open.
 Generating Gerbers from it is prohibited.
 
 Regenerate it with KiCad 10's bundled Python (replace the example install

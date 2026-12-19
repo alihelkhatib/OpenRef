@@ -3,7 +3,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 from reva_power import CONTROLS, PARTS, SUPERVISOR, net_path
-from reva_headset import PARTS as AUDIO
+from reva_headset import PARTS as AUDIO, net_path as audio_path
 import reva_link
 
 
@@ -15,7 +15,7 @@ def check(path):
                 if ref in reva_link.PARTS:
                     expected[ref, str(pin)] = reva_link.net_path(name)
                 else:
-                    expected[ref, str(pin)] = "/05_codec_headset/" + name if ref in AUDIO else net_path(name)
+                    expected[ref, str(pin)] = audio_path(name) if ref in AUDIO else net_path(name)
     actual = {}
     for net in ET.parse(path).findall(".//nets/net"):
         for node in net.findall("node"):

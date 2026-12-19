@@ -128,16 +128,15 @@ def generate() -> None:
         ("SW2", "POWER KSC222JLFS", "Button_Switch_SMD", "SW_Push_1P1T_NO_CK_KSC6xxJ", 67, 74, False, 90),
     ]
     for ref, value, lib, name, x, y, custom, rotation in parts:
-        if ref not in {"U4", "U5"}:
+        if ref not in {"U4", "U5", "U6"}:
             add_footprint(board, ref, value, lib, name, x, y, custom=custom, rotation=rotation)
 
     for reference, x, y in [("H1", 23.5, 23.5), ("H2", 68.5, 23.5), ("H3", 23.5, 102.5), ("H4", 68.5, 102.5)]:
         fp = add_footprint(board, reference, "M2 PROVISIONAL", "MountingHole", "MountingHole_2.2mm_M2", x, y)
         fp.Reference().SetVisible(False)
 
-    from reva_headset import place
-    place(board, add_footprint, pcbnew)
     from reva_power import place_power
+    place_power(board, add_footprint, pcbnew, audio=True)
     place_power(board, add_footprint, pcbnew)
     text(board, "NOT ROUTED - NOT FOR FABRICATION", 46, 81, size=1.1)
     text(board, "TOP / HEADSET", 40, 21.5, pcbnew.Dwgs_User, 0.8)

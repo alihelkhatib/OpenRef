@@ -256,6 +256,16 @@
 		)
 		(uuid "7e08d924-3606-5d51-9dea-36ba76c0e723")
 	)
+	(label "GND"
+		(at 229.87 27.94 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "88c408db-022c-5c99-85c6-43d8d727722c")
+	)
 	(label "V_ALWAYS_ON"
 		(at 109.22 58.42 0)
 		(effects
@@ -1041,6 +1051,15 @@
 		(pin "CODEC_MUTE_N" input
 			(at 140.97 27.94 180)
 			(uuid "fb4ce523-9d81-5166-b19c-c621bceebe2b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "GND" bidirectional
+			(at 229.87 27.94 0)
+			(uuid "2ed0edd8-28ba-579e-b567-160948633c1c")
 			(effects
 				(font
 					(size 1.27 1.27)

@@ -31,7 +31,13 @@ disabled defaults. C701–704 bypass both supplies. TP701–708 expose U4
 and TP709–711 plus TP713–715 expose U5. Processor pads, source termination,
 domain-local idle pulls and enable sequencing remain open. Preserve the
 distinct A/B nets when replacing the root processor-link placeholders.
-KiCad ERC reports 36 `label_dangling` errors. Those errors are the executable
+On sheet 05, [U6](https://www.ti.com/lit/ds/symlink/ts5a22364.pdf)
+connects both earpiece leads to ground when powered with both controls low.
+R504 holds the shared control low. Check unpowered behavior separately.
+[D501](https://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf) uses external
+flow-through copper with pins 3 and 8 grounded. Verify the USON land
+pattern, return inductance and surge performance before release.
+KiCad ERC reports 34 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 

@@ -37,8 +37,10 @@ TP501–504 follow J501 order. Leave TP505 disconnected from bias until the
 microphone wiring, allowable bias and current are confirmed. R501 provides
 2.21 kohm in series and may be omitted for unbiased fixture work. TP506/507
 and TP508/509 bracket the two 47 ohm output resistors before the mute stage.
-These sections are electrically separate until codec, mute, input protection
-and ESD circuitry are captured. Start with a 32 ohm dummy load. Recheck
+U6 now selects grounded mute or the resistor outputs. D501 protects the
+four harness conductors in the evaluation design. TP510, TP511 and TP512
+expose V_CODEC, CODEC_MUTE_N and ground. The codec and always-on control
+paths remain incomplete. Start with a 32 ohm dummy load. Recheck
 impedance, bias, fault thresholds and acoustic calibration for each headset
 change before human use.
 

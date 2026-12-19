@@ -13,6 +13,7 @@ AON = "V_ALWAYS_ON"
 BOUND = {P, S, K, E, I, B, V, SYS, RUN, AON}
 SHARED = {G, B, AON}
 CAPTURED = {"01": BOUND | SHARED, "02": {G, AON}, "06": {G, B}, "07": {G, "V_AUDIO", "V_RADIO"}}
+CAPTURED["05"] = {G, "V_CODEC", "CODEC_MUTE_N"}
 CONTROLS = {"SW2": ("POWER KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
                     (B, G), 67, 74, 90)}
 
@@ -88,7 +89,7 @@ for i, (net, x, y) in enumerate([
     PARTS[f"TP{101+i}"] = (net, PAD, (net,), x, y, 0)
 
 
-def route(start, goal, blocked, via_blocked, link=False):
+def route(start, goal, blocked, via_blocked, link=False, audio=False):
     """Shortest Manhattan paths on a 0.1 mm grid, penalizing layer changes."""
     from heapq import heappop, heappush
     queue = [(0, 0, start)]
@@ -113,6 +114,8 @@ def route(start, goal, blocked, via_blocked, link=False):
             nxt = a, b, z ^ via
             inside = (506 <= a <= 622 and 500 <= b <= 765) if link else (
                 211 <= a <= 465 and 211 <= b <= (555 if a < 267 else 485))
+            if audio:
+                inside = 476 <= a <= 705 and 224 <= b <= 380
             if not inside or nxt in blocked:
                 continue
             d = g + (60 if via else 1)
@@ -123,11 +126,14 @@ def route(start, goal, blocked, via_blocked, link=False):
     raise ValueError(f"no path {start} to {goal}")
 
 
-def place_power(board, add, pcb, link=False):
+def place_power(board, add, pcb, link=False, audio=False):
     import reva_link
+    import reva_headset
     from math import ceil
     groups, obstacles = {}, []
     parts = reva_link.PARTS if link else SUPERVISOR | PARTS
+    if audio:
+        parts = reva_headset.PARTS
     for ref, (value, footprint, nets, x, y, angle) in parts.items():
         if ref == "U103":
             from generate_ship_path_coupon import make_rpw
@@ -149,7 +155,17 @@ def place_power(board, add, pcb, link=False):
                 obstacles.append((name, (*center[:2], 1), ceil(box.GetWidth()/200000),
                                   ceil(box.GetHeight()/200000)))
             if name:
+                if ref == "U6" and i in (4, 6, 8):
+                    # Ground escapes under the package, with a dedicated return via.
+                    vx = 645 if i == 4 else 655
+                    obstacles.extend([(G, (vx,305,z), 3, 3) for z in (0,1)])
+                    center = (vx,310 if i == 6 else 305,1)
                 groups.setdefault(name, []).append((center, pad))
+                if ref == "U6":
+                    side = 1 if i > 5 else -1
+                    if i in (2, 4, 6, 8, 10):
+                        side *= -1
+                    obstacles.append((name, (center[0]+side*8, center[1], 0), 5, 0))
                 if ref == "U103":
                     dx = -1 if i < 5 else 1 if i > 6 else 0
                     dy = int(dx == 0)
@@ -167,8 +183,16 @@ def place_power(board, add, pcb, link=False):
         order = sorted(groups, key=lambda name: (not name.startswith("OE"), len(groups[name])))
         order.remove(G)
         order.insert(-2, G)
+    if audio:
+        order = ["V_CODEC", "CODEC_MUTE_N", "MIC_RETURN", "EAR_P", "MIC_P", "EAR_N", G, "MUTE_IN_P", "MUTE_IN_N",
+                 "DAC_P", "DAC_N", "BIAS_SRC"]
+        obstacles.append((None, (685,235,0), 15,15))
+        for x in range(475, 631):
+            obstacles.append((None, (x, 330+max(0,x-470), 1), 2, 2))
     for name in order:
         path_name = reva_link.net_path(name) if link else net_path(name)
+        if audio:
+            path_name = reva_headset.net_path(name)
         net = board.FindNet(path_name)
         if not net:
             net = pcb.NETINFO_ITEM(board, path_name)
@@ -186,12 +210,34 @@ def place_power(board, add, pcb, link=False):
         points = []
         for center, pad in groups[name]:
             pad.SetNet(net)
+            if center[2]:
+                x, y, _ = center
+                target = pcb.VECTOR2I(x*100000, 30500000)
+                elbow = pcb.VECTOR2I(target.x, pad.GetPosition().y)
+                for a, b in [(pad.GetPosition(), elbow), (elbow, target)]:
+                    if a == b:
+                        continue
+                    stub = pcb.PCB_TRACK(board)
+                    stub.SetStart(a)
+                    stub.SetEnd(b)
+                    stub.SetWidth(200000)
+                    stub.SetLayer(pcb.F_Cu)
+                    stub.SetNet(net)
+                    board.Add(stub)
+                if y == 310:  # Pin 6 shares the pin 8 via.
+                    continue
+                via = pcb.PCB_VIA(board)
+                via.SetPosition(target)
+                via.SetWidth(600000)
+                via.SetDrill(300000)
+                via.SetNet(net)
+                board.Add(via)
             points.append(center)
         done = [points.pop()]
         while points:
             _, start, goal = min((abs(a[0]-b[0])+abs(a[1]-b[1]), a, b)
                                  for a in done for b in points)
-            path = route(start, goal, blocked, no_via, link)
+            path = route(start, goal, blocked, no_via, link, audio)
             done.append(goal)
             points.remove(goal)
             corners = [start]
@@ -217,7 +263,21 @@ def place_power(board, add, pcb, link=False):
                     item.SetWidth(pcb.FromMM(width))
                 item.SetNet(net)
                 board.Add(item)
-    if not link:
+    if audio:
+        via = pcb.PCB_VIA(board)
+        via.SetPosition(pcb.VECTOR2I_MM(60,21.6))
+        via.SetWidth(600000)
+        via.SetDrill(300000)
+        via.SetNet(board.FindNet("/GND"))
+        board.Add(via)
+        track = pcb.PCB_TRACK(board)
+        track.SetStart(via.GetPosition())
+        track.SetEnd(board.FindFootprintByReference("TP512").FindPadByNumber("1").GetPosition())
+        track.SetLayer(pcb.F_Cu)
+        track.SetWidth(300000)
+        track.SetNet(via.GetNet())
+        board.Add(track)
+    elif not link:
         route_button(board, pcb)
         place_power(board, add, pcb, True)
         start = board.FindFootprintByReference("R115").FindPadByNumber("2").GetPosition()

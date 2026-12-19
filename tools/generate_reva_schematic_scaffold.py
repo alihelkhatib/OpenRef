@@ -103,7 +103,7 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
                 shape = "input"
             interfaces[sheet_id][path["net"]] = shape
 
-    for sheet_id in ("01", "02", "06", "07"):
+    for sheet_id in ("01", "02", "05", "06", "07"):
         interfaces[sheet_id]["GND"] = "bidirectional"
 
     return {

@@ -11,13 +11,34 @@ PARTS = {
     "TP505": ("BIAS_SRC", PAD, ("BIAS_SRC",), 49, 34, 0),
 }
 for i, net in enumerate(PORT):
-    PARTS[f"TP{501+i}"] = (net, PAD, (net,), 49 + 2.54*i, 27, 0)
+    PARTS[f"TP{501+i}"] = (net, PAD, (net,), 49 + 2.54*i, 29, 0)
 for i, side in enumerate(("P", "N")):
     a, b = "DAC_" + side, "MUTE_IN_" + side
     y = 34 + 2.5*i
     PARTS[f"R{502+i}"] = ("47R", RES, (a, b), 61, y, 0)
     PARTS[f"TP{506+2*i}"] = (a, PAD, (a,), 58, y, 0)
     PARTS[f"TP{507+2*i}"] = (b, PAD, (b,), 64, y, 0)
+
+
+G = "GND"
+VC = "V_CODEC"
+M = "CODEC_MUTE_N"
+PARTS.update({
+    "D501": ("TPD4E02B04DQAR", "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
+             ("MIC_P", "MIC_RETURN", G, "EAR_P", "EAR_N", "EAR_N", "EAR_P", G, "MIC_RETURN", "MIC_P"),
+             53, 26.5, 90),
+    "U6": ("TS5A22364DGSR", "Package_SO:MSOP-10_3x3mm_P0.5mm",
+           (VC, "MUTE_IN_P", "EAR_P", G, M, G, M, G, "EAR_N", "MUTE_IN_N"), 65, 30, 0),
+    "C501": ("100n", "Capacitor_SMD:C_0402_1005Metric", (VC, G), 62, 27, 180),
+    "R504": ("47k", RES, (M, G), 68.5, 34, 0),
+    "TP510": (VC, PAD, (VC,), 62, 24, 0),
+    "TP511": (M, PAD, (M,), 60, 31, 0),
+    "TP512": (G, PAD, (G,), 60, 22.75, 0),
+})
+
+
+def net_path(name):
+    return "/GND" if name == G else "/05_codec_headset/" + name
 
 
 def uid(key):
@@ -49,6 +70,8 @@ def schematic(lines, path, parts=PARTS):
             x, y = 101.6 + 76.2*(i%4), 91.44 + 33.02*(i//4)
             if "U4" in parts:
                 y += 15.24*(i//4)
+        if parts is PARTS and i >= 13:
+            y += 12.7 + (i//3-4)*12.7
         lines.append(f'''(symbol (lib_id "OpenRef:Port{len(nets)}") (at {x} {y} 0)
           (unit 1) (in_bom yes) (on_board yes) (uuid {uid(ref)})
           (property "Reference" "{ref}" (at {x} {y-2.54} 0) {font})
@@ -63,26 +86,3 @@ def schematic(lines, path, parts=PARTS):
                 continue
             lines.append(f'(label "{net}" (at {x-5.08:.2f} {y+j*2.54:.2f} 180) '
                          f'(effects (font (size 1 1)) (justify right bottom)) (uuid {uid(ref+net)}))')
-
-
-def place(board, add, pcb):
-    groups = {}
-    for ref, (value, footprint, nets, x, y, angle) in PARTS.items():
-        fp = add(board, ref, value, *footprint.split(":"), x, y, rotation=angle)
-        fp.Reference().SetVisible(False)
-        for i, name in enumerate(nets, 1):
-            groups.setdefault(name, []).append(fp.FindPadByNumber(str(i)))
-    for name, pads in groups.items():
-        net = pcb.NETINFO_ITEM(board, "/05_codec_headset/" + name)
-        board.Add(net)
-        pads.sort(key=lambda p: p.GetPosition().x + p.GetPosition().y)
-        for pad in pads:
-            pad.SetNet(net)
-        for a, b in zip(pads, pads[1:]):
-            track = pcb.PCB_TRACK(board)
-            track.SetStart(a.GetPosition())
-            track.SetEnd(b.GetPosition())
-            track.SetWidth(pcb.FromMM(0.2))
-            track.SetLayer(pcb.F_Cu)
-            track.SetNet(net)
-            board.Add(track)
