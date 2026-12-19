@@ -38,6 +38,38 @@ Board code must drive the electrical safe states before clocks, DMA, or RTOS
 tasks start and must return success only after the requested state is read back
 or otherwise synchronously confirmed.
 
+## Rev-A Board Boundary
+
+`openref_prototype1_reva_board` binds that HAL to the OR-HW-015 Rev-A pin and
+DMA allocation without importing STM32Cube types into portable code. Platform
+startup must provide atomic GPIO configuration with an initial level, GPIO
+write/readback, input sampling, logical voice admission and radio-transmit
+permit, and independent-watchdog operations. Call
+`openref_prototype1_reva_board_init()` before configuring SAI, SPI, DMA, or
+starting an RTOS scheduler, then obtain the generic target HAL with
+`openref_prototype1_reva_make_hal()`.
+
+Initialization asserts `CODEC_RESET_N` and `CODEC_MUTE_REQUEST_N`, releases
+the two active-low processor requests, and drives both audio timing markers
+low. Any configuration, write, or readback failure prevents HAL construction
+and attempts the safe state again. `tools/validate_prototype1_reva_bsp_contract.py`
+keeps the safety GPIO and four fixed GPDMA channel constants synchronized with
+OR-HW-015.
+
+Codec startup is an explicit two-stage promotion. The platform releases reset
+with `openref_prototype1_reva_codec_set_reset_released()`, programs and verifies
+the codec over I2C, then calls
+`openref_prototype1_reva_codec_set_configuration_valid()`. Playback cannot be
+enabled before both stages pass; reasserting reset or invalidating the
+configuration first mutes playback.
+
+OR-HW-015 currently calls `CODEC_RESET_N` an open-drain output but also assigns
+a hardware pulldown at the codec. That combination has no defined high-driving
+owner in the repository. The release operation therefore requires GPIO
+readback and fails closed on a board that cannot reach high. Schematic review
+must identify the domain-safe pullup or change the driving policy before the
+BSP can produce audio on final hardware.
+
 Use `openref_watchdog_driver` as the only path to the target hardware-watchdog
 feed operation. Register every communication-critical task with its portable
 gate, report progress only after real forward work, and call the driver tick

@@ -384,6 +384,10 @@ TESTS = {
         "firmware/system/targets/prototype1/openref_prototype1_target.c",
         "firmware/system/targets/prototype1/openref_prototype1_target_test.c",
     ],
+    "prototype1_reva_board": [
+        "firmware/system/targets/prototype1/openref_prototype1_reva_board.c",
+        "firmware/system/targets/prototype1/openref_prototype1_reva_board_test.c",
+    ],
     "safety_gate_driver": [
         "firmware/system/common/openref_peer_supervisor.c",
         "firmware/system/common/openref_power_supervisor.c",
