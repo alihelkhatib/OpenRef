@@ -1,0 +1,31 @@
+{
+  "document_id": "OR-MEC-001",
+  "revision": 1,
+  "status": "provisional_fit_check_not_tooling_release",
+  "outer_mm": [55.0, 90.0, 25.0],
+  "wall_mm": 1.2,
+  "corner_radius_mm": 4.0,
+  "pcb_mm": [52.0, 86.0, 1.6],
+  "pcb_edge_clearance_mm": 0.3,
+  "battery_proxy_mm": [35.0, 41.0, 9.2],
+  "battery_proxy_source": "part-number-derived planning proxy; purchased-pack measurement required",
+  "pcb_to_battery_gap_mm": 1.5,
+  "headset_exit_diameter_mm": 9.0,
+  "ptt_side": "right_when_viewed_from_front",
+  "ptt_center_from_top_mm": 28.0,
+  "ptt_opening_mm": [16.0, 9.0],
+  "secondary_control_opening_diameter_mm": 5.0,
+  "secondary_control_pitch_mm": 10.0,
+  "clip": {
+    "included": false,
+    "reason": "handedness, belt/clothing range, standoff, retention, and breakaway behavior require physical input"
+  },
+  "release_blockers": [
+    "measured battery lot envelope, lead exit, mass, NTC curve, and retention concept",
+    "mated headset connector and strain-relief geometry",
+    "selected antenna and body-clearance keepout",
+    "clip side, handedness, clothing range, standoff, retention, and breakaway decision",
+    "wet/glove PTT force, travel, guarding, and accidental-activation results",
+    "gasket, fastener, vent, material, drop, and sealing design"
+  ]
+}
