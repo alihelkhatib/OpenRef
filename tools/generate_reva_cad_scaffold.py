@@ -142,6 +142,22 @@ def generate() -> None:
     text(board, "TOP / HEADSET", 40, 21.5, pcbnew.Dwgs_User, 0.8)
     text(board, "BOTTOM / ANTENNA", 38, 104.5, pcbnew.Dwgs_User, 0.8)
 
+    from generate_reva_schematic_scaffold import stable_uuid, PARTS, SUPERVISOR, CONTROLS, LINK
+    from reva_headset import PARTS as headset, uid
+    for sheet, group in (("01", PARTS), ("02", SUPERVISOR), ("05", headset),
+                         ("06", CONTROLS), ("07", LINK)):
+        for ref, (_, library_id, signals, *_) in group.items():
+            fp = board.FindFootprintByReference(ref)
+            fp.SetFPID(pcbnew.LIB_ID(*library_id.split(":")))
+            path = pcbnew.KIID_PATH()
+            for key in (stable_uuid("file/root"), stable_uuid(f"root/sheet/{sheet}"), uid(ref)):
+                path.append(pcbnew.KIID(key))
+            fp.SetPath(path)
+            for pin, signal in enumerate(signals, 1):
+                if signal is None:
+                    nc = pcbnew.NETINFO_ITEM(board, f"unconnected-({ref}-Pad{pin})")
+                    board.Add(nc)
+                    fp.FindPadByNumber(str(pin)).SetNet(nc)
     pcbnew.SaveBoard(str(OUT), board)
 
     manifest = {

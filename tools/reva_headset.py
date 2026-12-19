@@ -79,8 +79,9 @@ def schematic(lines, path, parts=PARTS):
                 y += 15.24*(i//4)
         if parts is PARTS and i >= 13:
             y += 12.7 + (i//3-4)*12.7
+        bom = "no" if ref.startswith("TP") or ref == "J101" else "yes"
         lines.append(f'''(symbol (lib_id "OpenRef:Port{len(nets)}") (at {x} {y} 0)
-          (unit 1) (in_bom yes) (on_board yes) (uuid {uid(ref)})
+          (unit 1) (in_bom {bom}) (on_board yes) (uuid {uid(ref)})
           (property "Reference" "{ref}" (at {x} {y-2.54} 0) {font})
           (property "Value" "{value}" (at {x+10.16} {y} 0) {font})
           (property "Footprint" "{footprint}" (at {x} {y} 0) (effects (font (size 1 1)) hide))''')

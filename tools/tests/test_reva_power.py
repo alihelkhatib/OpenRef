@@ -48,7 +48,7 @@ def test_pack_entry_board():
     for ref, part in (PARTS | SUPERVISOR | reva_link.PARTS).items():
         resolve = reva_link.net_path if ref in reva_link.PARTS else net_path
         for pin, name in enumerate(part[2], 1):
-            expected[ref, pin] = resolve(name) if name else None
+            expected[ref, pin] = resolve(name) if name else f"unconnected-({ref}-Pad{pin})"
     assert actual == expected
 
 
