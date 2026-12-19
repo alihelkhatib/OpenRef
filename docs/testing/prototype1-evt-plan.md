@@ -63,6 +63,46 @@ Each assembly gets a durable unit record based on
 instrument exports follow the
 [repository evidence workflow](../program/repository-workflow.md).
 
+Initialize a received unit with the controlled CLI rather than copying and
+editing the template:
+
+```powershell
+python tools/prototype1_evt.py init-unit `
+  --serial OR-P1A-EVT-001 --pcb-lot PCB-LOT --assembly-lot ASM-LOT `
+  --source-commit COMMIT --fabrication-sha256 SHA256 --bom-revision REV `
+  --output artifacts/local/prototype1/units/OR-P1A-EVT-001.json
+python tools/prototype1_evt.py validate-unit `
+  artifacts/local/prototype1/units/OR-P1A-EVT-001.json `
+  --artifact-root artifacts/local/prototype1/evidence
+```
+
+Populate reviewed evidence and its gate reference, then use `promote-unit`
+with `--artifact-root` to hash-check the files and advance exactly one state.
+Use `quarantine-unit` immediately for unexplained
+outliers; `release-quarantine` records the disposition and resets every gate
+after the selected regression point. Fabrication release uses
+`prototype1-design-release-template.json` and `audit-design-release`.
+
+A gate-closing evidence entry has this controlled shape:
+
+```json
+{
+  "id": "EVT001-PWR-001",
+  "evidence_class": "physical_measurement",
+  "artifact_file": "OR-P1A-EVT-001/power-summary.json",
+  "sha256": "<lowercase SHA-256>",
+  "executed_utc": "2026-12-19T12:00:00Z",
+  "result": "PASS",
+  "reviewed_by": "<reviewer>"
+}
+```
+
+Allowed unit evidence classes are `inspection`, `physical_measurement`, and
+`target_hardware_test`. `planning_assumption`, simulated, and host-only results
+are intentionally rejected. Add the entry ID to the applicable
+`gate_evidence` list and mark that gate `PASS`; the CLI still refuses promotion
+if prerequisites, file hashes, or sequence are invalid.
+
 ## Promotion Rules
 
 1. A unit advances only when every mandatory check for its current phase passes

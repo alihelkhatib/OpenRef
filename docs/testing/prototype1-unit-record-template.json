@@ -41,9 +41,18 @@
     "wearable_and_endurance": "NOT_RUN",
     "field_test_entry": "NOT_RUN"
   },
+  "gate_evidence": {
+    "power_and_ship_path": [],
+    "programming_and_recovery": [],
+    "audio_and_acoustic_safety": [],
+    "six_unit_integration": [],
+    "wearable_and_endurance": [],
+    "field_test_entry": []
+  },
   "test_allocation": null,
   "quarantine": {
     "active": false,
+    "previous_status": null,
     "reason": null,
     "opened_utc": null,
     "closed_utc": null,

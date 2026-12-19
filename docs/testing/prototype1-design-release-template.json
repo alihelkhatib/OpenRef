@@ -1,0 +1,21 @@
+{
+  "schema": "openref-prototype1-design-release-v1",
+  "hardware_revision": "Prototype1-RevA",
+  "source_commit": null,
+  "fabrication_package_sha256": null,
+  "checks": [
+    {"id": "schematic_erc", "status": "NOT_RUN", "evidence": []},
+    {"id": "pcb_drc", "status": "NOT_RUN", "evidence": []},
+    {"id": "connectivity_validation", "status": "NOT_RUN", "evidence": []},
+    {"id": "pin_validation", "status": "NOT_RUN", "evidence": []},
+    {"id": "layout_review", "status": "NOT_RUN", "evidence": []},
+    {"id": "assembly_outputs", "status": "NOT_RUN", "evidence": []},
+    {"id": "safe_power_access", "status": "NOT_RUN", "evidence": []},
+    {"id": "test_access", "status": "NOT_RUN", "evidence": []},
+    {"id": "firmware_reproducibility", "status": "NOT_RUN", "evidence": []},
+    {"id": "independent_review", "status": "NOT_RUN", "evidence": []}
+  ],
+  "open_deviations": [],
+  "approved_by": null,
+  "approved_utc": null
+}
