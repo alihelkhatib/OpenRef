@@ -94,13 +94,19 @@ def generate() -> None:
 
     # Placement/keepout study zones.  These are drawings rather than copper
     # keepouts because their exact dimensions still require physical evidence.
+    mechanical = json.loads((ROOT / "mechanical/prototype1-reva/mockup-parameters.json").read_text())
+    bx, by, _ = mechanical["battery_proxy_mm"]
+    body_height = mechanical["outer_mm"][1]
+    ptt_y = 63 - body_height/2 + mechanical["ptt_center_from_top_mm"]
+    if 63 + by/2 >= 86:
+        raise ValueError("Battery proxy intrudes into RF study area")
     zones = [
         ("HEADSET / ESD", 22, 22, 70, 32),
         ("AUDIO ANALOG", 48, 32, 70, 55),
         ("PROCESSORS / LINK", 22, 43, 58, 78),
         ("POWER", 22, 32, 46, 43),
-        ("CONTROLS", 60, 56, 70, 83),
-        ("BATTERY SHADOW (REAR)", 28, 58, 64, 96),
+        ("CONTROLS", 63, ptt_y-4, 71, 83),
+        ("BATTERY SHADOW (REAR)", 46-bx/2, 63-by/2, 46+bx/2, 63+by/2),
         ("RF / ANTENNA KEEPOUT", 22, 86, 70, 104),
     ]
     for label, x1, y1, x2, y2 in zones:
@@ -115,10 +121,10 @@ def generate() -> None:
         ("U3", "TAC5111IRGER", "Package_DFN_QFN", "Texas_RGE0024C_VQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm", 58, 42, False, 0),
         ("U4", "SN74AXC4T245PWR", "Package_SO", "TSSOP-16_4.4x5mm_P0.65mm", 54, 62, False, 90),
         ("U5", "SN74AXC4T245PWR", "Package_SO", "TSSOP-16_4.4x5mm_P0.65mm", 54, 70, False, 90),
-        ("U6", "TS5A22364DGSR", "Package_SO", "MSOP-10_3x3mm_P0.5mm", 64, 42, False, 0),
+        ("U6", "TS5A22364DGSR", "Package_SO", "MSOP-10_3x3mm_P0.5mm", 67.8, 39, False, 0),
         ("U7", "TPS63900DSKR RADIO", "Package_SON", "WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm", 28, 37, False, 0),
         ("U9", "TPS63900DSKR CODEC", "Package_SON", "WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm", 42, 37, False, 0),
-        ("SW1", "PTT KSC222JLFS", "Button_Switch_SMD", "SW_Push_1P1T_NO_CK_KSC6xxJ", 67, 63, False, 90),
+        ("SW1", "PTT KSC222JLFS", "Button_Switch_SMD", "SW_Push_1P1T_NO_CK_KSC6xxJ", 67, ptt_y, False, 90),
         ("SW2", "POWER KSC222JLFS", "Button_Switch_SMD", "SW_Push_1P1T_NO_CK_KSC6xxJ", 67, 74, False, 90),
     ]
     for ref, value, lib, name, x, y, custom, rotation in parts:

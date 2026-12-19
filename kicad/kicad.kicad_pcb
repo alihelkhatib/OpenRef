@@ -732,7 +732,7 @@
 	(footprint "MSOP-10_3x3mm_P0.5mm"
 		(layer "F.Cu")
 		(uuid "0c5e854a-01f7-4378-b45c-463e9563ab5a")
-		(at 64 42)
+		(at 67.8 39)
 		(descr "MSOP, 10 Pin (JEDEC MO-187 variation BA, 0.85mm body thickness, https://www.jedec.org/system/files/docs/mo-187F.pdf)")
 		(tags "MSOP SO TSSOP-10_3x3mm_P0.5mm")
 		(property "Reference" "U6"
@@ -1992,7 +1992,7 @@
 	(footprint "SW_Push_1P1T_NO_CK_KSC6xxJ"
 		(layer "F.Cu")
 		(uuid "166df046-510f-4a1c-a49c-117132e5d96d")
-		(at 67 63 90)
+		(at 67 46 90)
 		(descr "Tactile switch, 6.2x6.25 mm, H7.68 mm, J leads, https://www.ckswitches.com/media/1972/ksc6.pdf")
 		(tags "CK C&K SPST")
 		(property "Reference" "SW1"
@@ -17496,8 +17496,8 @@
 		(uuid "eb2e6a99-032c-413e-ae15-6e4636c18aa4")
 	)
 	(gr_line
-		(start 28 58)
-		(end 64 58)
+		(start 28.5 42.5)
+		(end 63.5 42.5)
 		(stroke
 			(width 0.2)
 			(type default)
@@ -17506,8 +17506,8 @@
 		(uuid "f01eb84c-b824-4936-a6d0-ef65133ac3bb")
 	)
 	(gr_line
-		(start 28 96)
-		(end 28 58)
+		(start 28.5 83.5)
+		(end 28.5 42.5)
 		(stroke
 			(width 0.2)
 			(type default)
@@ -17576,8 +17576,8 @@
 		(uuid "8e64a7a9-008e-4a80-ad5a-39f18a8d00d9")
 	)
 	(gr_line
-		(start 60 56)
-		(end 70 56)
+		(start 63 42)
+		(end 71 42)
 		(stroke
 			(width 0.2)
 			(type default)
@@ -17586,8 +17586,8 @@
 		(uuid "5e493f03-a76e-4db0-aa2c-d6b19c3ca481")
 	)
 	(gr_line
-		(start 60 83)
-		(end 60 56)
+		(start 63 83)
+		(end 63 42)
 		(stroke
 			(width 0.2)
 			(type default)
@@ -17596,8 +17596,8 @@
 		(uuid "0f59d24c-f5fb-4817-bdf8-9c2ccb39245c")
 	)
 	(gr_line
-		(start 64 58)
-		(end 64 96)
+		(start 63.5 42.5)
+		(end 63.5 83.5)
 		(stroke
 			(width 0.2)
 			(type default)
@@ -17606,8 +17606,8 @@
 		(uuid "16eb4f38-2124-4475-9db6-30359495861d")
 	)
 	(gr_line
-		(start 64 96)
-		(end 28 96)
+		(start 63.5 83.5)
+		(end 28.5 83.5)
 		(stroke
 			(width 0.2)
 			(type default)
@@ -17656,26 +17656,6 @@
 		(uuid "ea4b3cd4-7221-45b0-8afa-c3dc83ab6343")
 	)
 	(gr_line
-		(start 70 56)
-		(end 70 83)
-		(stroke
-			(width 0.2)
-			(type default)
-		)
-		(layer "Dwgs.User")
-		(uuid "628f8b0a-38aa-4ee7-853e-c2be8c035419")
-	)
-	(gr_line
-		(start 70 83)
-		(end 60 83)
-		(stroke
-			(width 0.2)
-			(type default)
-		)
-		(layer "Dwgs.User")
-		(uuid "645539a9-03a5-42d5-84c6-10bfe1976efd")
-	)
-	(gr_line
 		(start 70 86)
 		(end 70 104)
 		(stroke
@@ -17694,6 +17674,26 @@
 		)
 		(layer "Dwgs.User")
 		(uuid "cca0b05b-a4cc-46ab-bff8-fec7e9599a4e")
+	)
+	(gr_line
+		(start 71 42)
+		(end 71 83)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "628f8b0a-38aa-4ee7-853e-c2be8c035419")
+	)
+	(gr_line
+		(start 71 83)
+		(end 63 83)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "645539a9-03a5-42d5-84c6-10bfe1976efd")
 	)
 	(gr_line
 		(start 20 20)
@@ -17791,7 +17791,7 @@
 		)
 	)
 	(gr_text "BATTERY SHADOW (REAR)"
-		(at 29 59.5 0)
+		(at 29.5 44 0)
 		(layer "Dwgs.User")
 		(uuid "9c5d11be-fd71-434b-b1aa-55064bbcc40e")
 		(effects
@@ -17813,7 +17813,7 @@
 		)
 	)
 	(gr_text "CONTROLS"
-		(at 61 57.5 0)
+		(at 64 43.5 0)
 		(layer "Dwgs.User")
 		(uuid "4dbb8974-20b9-4b44-a0ae-70d327bfbe9a")
 		(effects

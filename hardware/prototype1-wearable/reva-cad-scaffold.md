@@ -73,6 +73,13 @@ and must remain distinguishable from repository bench evidence.
 - four provisional M2 mechanical holes preserve enclosure/fixture options.
 
 The rear battery outline and antenna region are drawings, not final keepouts.
+The board generator reads the handling model's centered 35 x 41 mm battery
+proxy and 28 mm PTT offset. The proxy ends at board drawing Y=83.5 mm,
+leaving 2.5 mm to the RF study area at Y=86 mm. This allowance excludes
+lead bends, the connector, retention and pack tolerance. Obtain the lot
+drawing or measure the protected pack before fixing the harness route.
+SW1 is a top-actuated envelope. Side actuation still needs a plunger
+mechanism or a revised switch. U6 moved clear of its courtyard.
 They require physical pack and body-worn evidence before the board edge or
 antenna implementation freezes.
 
