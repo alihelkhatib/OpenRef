@@ -12,7 +12,7 @@ RUN = "VSYS_SWITCHED"
 AON = "V_ALWAYS_ON"
 BOUND = {P, S, K, E, I, B, V, SYS, RUN, AON}
 SHARED = {G, B, AON}
-CAPTURED = {"01": BOUND | SHARED, "02": {G, AON}, "06": {G, B}}
+CAPTURED = {"01": BOUND | SHARED, "02": {G, AON}, "06": {G, B}, "07": {G, "V_AUDIO", "V_RADIO"}}
 CONTROLS = {"SW2": ("POWER KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
                     (B, G), 67, 74, 90)}
 
@@ -85,7 +85,7 @@ for i, (net, x, y) in enumerate([
     PARTS[f"TP{101+i}"] = (net, PAD, (net,), x, y, 0)
 
 
-def route(start, goal, blocked, via_blocked):
+def route(start, goal, blocked, via_blocked, link=False):
     """Shortest Manhattan paths on a 0.1 mm grid, penalizing layer changes."""
     from heapq import heappop, heappush
     queue = [(0, 0, start)]
@@ -108,7 +108,9 @@ def route(start, goal, blocked, via_blocked):
                 continue
             a, b = x+dx, y+dy
             nxt = a, b, z ^ via
-            if not (211 <= a <= 465 and 211 <= b <= (555 if a < 267 else 485)) or nxt in blocked:
+            inside = (506 <= a <= 622 and 500 <= b <= 765) if link else (
+                211 <= a <= 465 and 211 <= b <= (555 if a < 267 else 485))
+            if not inside or nxt in blocked:
                 continue
             d = g + (60 if via else 1)
             if d < cost.get(nxt, 100000):
@@ -118,10 +120,12 @@ def route(start, goal, blocked, via_blocked):
     raise ValueError(f"no path {start} to {goal}")
 
 
-def place_power(board, add, pcb):
+def place_power(board, add, pcb, link=False):
+    import reva_link
     from math import ceil
     groups, obstacles = {}, []
-    for ref, (value, footprint, nets, x, y, angle) in (SUPERVISOR | PARTS).items():
+    parts = reva_link.PARTS if link else SUPERVISOR | PARTS
+    for ref, (value, footprint, nets, x, y, angle) in parts.items():
         if ref == "U103":
             from generate_ship_path_coupon import make_rpw
             fp = make_rpw(board)
@@ -151,10 +155,18 @@ def place_power(board, add, pcb):
     obstacles.append((None, (235,235,0), 15, 15))
     obstacles.extend([(None, (280,370,0), 19,19), (None,(420,370,0),19,19),
                       (None,(445,330,1),15,5), (None,(440,330,0),4,4)])
-    for name in [V, E, I, "UVLO", "OVLO", "ILM", "ITIMER", "DVDT", "AUXOFF_N", "FLT_N",
-                 "SYSTEM_EN", RUN, "RUN_RAW", "UV_OK", AON, SYS, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]:
-        net = pcb.NETINFO_ITEM(board, net_path(name))
-        board.Add(net)
+    order = [V, E, I, "UVLO", "OVLO", "ILM", "ITIMER", "DVDT", "AUXOFF_N", "FLT_N",
+             "SYSTEM_EN", RUN, "RUN_RAW", "UV_OK", AON, SYS, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]
+    if link:
+        order = sorted(groups, key=lambda name: (not name.startswith("OE"), len(groups[name])))
+        order.remove(G)
+        order.insert(-2, G)
+    for name in order:
+        path_name = reva_link.net_path(name) if link else net_path(name)
+        net = board.FindNet(path_name)
+        if not net:
+            net = pcb.NETINFO_ITEM(board, path_name)
+            board.Add(net)
         width = 0.3 if name in (V, P, S, G, SYS, RUN, "RUN_RAW", AON) else 0.2
         blocked, no_via = set(), set()
         for other, (x,y,z), w,h in obstacles:
@@ -173,7 +185,7 @@ def place_power(board, add, pcb):
         while points:
             _, start, goal = min((abs(a[0]-b[0])+abs(a[1]-b[1]), a, b)
                                  for a in done for b in points)
-            path = route(start, goal, blocked, no_via)
+            path = route(start, goal, blocked, no_via, link)
             done.append(goal)
             points.remove(goal)
             corners = [start]
@@ -199,7 +211,27 @@ def place_power(board, add, pcb):
                     item.SetWidth(pcb.FromMM(width))
                 item.SetNet(net)
                 board.Add(item)
-    route_button(board, pcb)
+    if not link:
+        route_button(board, pcb)
+        place_power(board, add, pcb, True)
+        start = board.FindFootprintByReference("R115").FindPadByNumber("2").GetPosition()
+        points = [start, pcb.VECTOR2I(start.x, 49300000), pcb.VECTOR2I_MM(49,49.3),
+                  pcb.VECTOR2I_MM(55.5,49.3), pcb.VECTOR2I_MM(55.5,52)]
+        for point in (points[2], points[-1]):
+            via = pcb.PCB_VIA(board)
+            via.SetPosition(point)
+            via.SetWidth(600000)
+            via.SetDrill(300000)
+            via.SetNet(board.FindNet("/GND"))
+            board.Add(via)
+        for index, (a, b) in enumerate(zip(points, points[1:])):
+            track = pcb.PCB_TRACK(board)
+            track.SetStart(a)
+            track.SetEnd(b)
+            track.SetWidth(300000)
+            track.SetLayer(pcb.F_Cu if index < 2 else pcb.B_Cu)
+            track.SetNet(board.FindNet("/GND"))
+            board.Add(track)
 
 
 def route_button(board, pcb):

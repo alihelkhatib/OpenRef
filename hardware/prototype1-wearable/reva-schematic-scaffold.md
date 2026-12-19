@@ -23,7 +23,15 @@ MR and CT are open for the initial minimum-delay study. R201 pulls UV_OK
 up to the always-on supply. Monitor TP201 and verify threshold, startup,
 delay and load sag before connecting safety logic. UV_OK alone does not
 implement a shutdown latch. SYSTEM_EN remains pulled low.
-KiCad ERC reports 38 `label_dangling` errors. Those errors are the executable
+Sheet 07 uses the [SN74AXC4T245 PW pin map](https://www.ti.com/lit/ds/symlink/sn74axc4t245.pdf).
+U4 drives radio B to audio A. U5 drives audio A to radio B with the
+unused input grounded and its output open. R701 and R702 pull both OE
+groups high on their respective parts. TP720 and TP721 monitor these
+disabled defaults. C701–704 bypass both supplies. TP701–708 expose U4
+and TP709–711 plus TP713–715 expose U5. Processor pads, source termination,
+domain-local idle pulls and enable sequencing remain open. Preserve the
+distinct A/B nets when replacing the root processor-link placeholders.
+KiCad ERC reports 36 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 

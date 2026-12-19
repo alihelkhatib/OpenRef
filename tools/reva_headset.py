@@ -27,7 +27,7 @@ def uid(key):
 def symbols():
     font = '(effects (font (size 1 1)))'
     library = []
-    for count in (1, 2, 3, 4, 5, 6, 8, 10):
+    for count in (1, 2, 3, 4, 5, 6, 8, 10, 16):
         name = f"Port{count}"
         pins = " ".join(
             f'(pin passive line (at -5.08 {-i*2.54} 0) (length 2.54) '
@@ -47,6 +47,8 @@ def schematic(lines, path, parts=PARTS):
         x, y = 76.2 + 50.8*(i%3), 63.5 + 20.32*(i//3)
         if parts is not PARTS:
             x, y = 101.6 + 76.2*(i%4), 91.44 + 33.02*(i//4)
+            if "U4" in parts:
+                y += 15.24*(i//4)
         lines.append(f'''(symbol (lib_id "OpenRef:Port{len(nets)}") (at {x} {y} 0)
           (unit 1) (in_bom yes) (on_board yes) (uuid {uid(ref)})
           (property "Reference" "{ref}" (at {x} {y-2.54} 0) {font})

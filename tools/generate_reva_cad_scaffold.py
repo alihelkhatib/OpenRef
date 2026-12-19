@@ -110,7 +110,7 @@ def generate() -> None:
     # Selected package envelopes.  Values are evaluation selections from
     # OR-HW-014; placement remains provisional until schematic review.
     parts = [
-        ("U1", "STM32H563ZIT6", "Package_QFP", "LQFP-144_20x20mm_P0.5mm", 39, 62, False, 0),
+        ("U1", "STM32H563ZIT6", "Package_QFP", "LQFP-144_20x20mm_P0.5mm", 38.25, 62, False, 0),
         ("U2", "FGM230SB27HGN3", "OpenRef-FGM230SB", "FGM230SB27HGN3", 35, 94, True, 0),
         ("U3", "TAC5111IRGER", "Package_DFN_QFN", "Texas_RGE0024C_VQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm", 58, 42, False, 0),
         ("U4", "SN74AXC4T245PWR", "Package_SO", "TSSOP-16_4.4x5mm_P0.65mm", 54, 62, False, 90),
@@ -122,9 +122,8 @@ def generate() -> None:
         ("SW2", "POWER KSC222JLFS", "Button_Switch_SMD", "SW_Push_1P1T_NO_CK_KSC6xxJ", 67, 74, False, 90),
     ]
     for ref, value, lib, name, x, y, custom, rotation in parts:
-        fp = add_footprint(board, ref, value, lib, name, x, y, custom=custom, rotation=rotation)
-        if ref in {"U4", "U5"}:
-            fp.Reference().SetVisible(False)
+        if ref not in {"U4", "U5"}:
+            add_footprint(board, ref, value, lib, name, x, y, custom=custom, rotation=rotation)
 
     for reference, x, y in [("H1", 23.5, 23.5), ("H2", 68.5, 23.5), ("H3", 23.5, 102.5), ("H4", 68.5, 102.5)]:
         fp = add_footprint(board, reference, "M2 PROVISIONAL", "MountingHole", "MountingHole_2.2mm_M2", x, y)

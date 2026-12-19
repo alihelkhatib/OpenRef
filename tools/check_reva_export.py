@@ -4,14 +4,18 @@ import xml.etree.ElementTree as ET
 
 from reva_power import CONTROLS, PARTS, SUPERVISOR, net_path
 from reva_headset import PARTS as AUDIO
+import reva_link
 
 
 def check(path):
     expected = {}
-    for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO).items():
+    for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO | reva_link.PARTS).items():
         for pin, name in enumerate(part[2], 1):
             if name:
-                expected[ref, str(pin)] = "/05_codec_headset/" + name if ref in AUDIO else net_path(name)
+                if ref in reva_link.PARTS:
+                    expected[ref, str(pin)] = reva_link.net_path(name)
+                else:
+                    expected[ref, str(pin)] = "/05_codec_headset/" + name if ref in AUDIO else net_path(name)
     actual = {}
     for net in ET.parse(path).findall(".//nets/net"):
         for node in net.findall("node"):

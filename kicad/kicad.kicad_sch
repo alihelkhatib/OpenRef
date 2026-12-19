@@ -266,6 +266,16 @@
 		)
 		(uuid "b0aafe55-4f8d-5913-9c3f-62d69164a49e")
 	)
+	(label "GND"
+		(at 229.87 205.74 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "e4e4d1ea-27df-5dcd-9929-ff0ecde51d74")
+	)
 	(sheet
 		(at 140.97 109.22)
 		(size 88.9 69.85)
@@ -377,6 +387,15 @@
 			(at 140.97 268.61 0)
 			(show_name no)
 			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "GND" bidirectional
+			(at 229.87 205.74 0)
+			(uuid "3fdd1563-700b-54e8-a78f-a02281ead348")
 			(effects
 				(font
 					(size 1.27 1.27)

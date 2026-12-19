@@ -3,6 +3,7 @@ from pathlib import Path
 import re
 
 from tools.reva_power import PARTS, SUPERVISOR, net_path
+from tools import reva_link
 
 ROOT = Path(__file__).parents[2]
 
@@ -33,10 +34,24 @@ def test_pack_entry_board():
         if ref == "SW2":
             assert fp.count('(net "/POWER_BUTTON_N")') == 2
             assert fp.count('(net "/GND")') == 2
-        if ref in PARTS or ref in SUPERVISOR:
+        if ref in PARTS or ref in SUPERVISOR or ref in reva_link.PARTS:
             for pad in fp.split('\n\t\t(pad "')[1:]:
                 number = int(pad.split('"')[0])
                 match = re.search(r'\(net "([^"]+)"', pad.split('\n\t\t)')[0])
                 actual[ref, number] = match[1] if match else None
-    assert actual == {(r, i): net_path(n) if n else None
-                      for r, a in (PARTS | SUPERVISOR).items() for i, n in enumerate(a[2], 1)}
+    expected = {}
+    for ref, part in (PARTS | SUPERVISOR | reva_link.PARTS).items():
+        resolve = reva_link.net_path if ref in reva_link.PARTS else net_path
+        for pin, name in enumerate(part[2], 1):
+            expected[ref, pin] = resolve(name) if name else None
+    assert actual == expected
+
+
+def test_translator_straps():
+    for ref, direction in [("U4", "GND"), ("U5", "V_AUDIO")]:
+        nets = reva_link.PARTS[ref][2]
+        assert nets[0] == "V_AUDIO" and nets[-1] == "V_RADIO"
+        assert nets[1:3] == (direction, direction)
+        assert nets[7:9] == ("GND", "GND")
+        assert nets[13] == nets[14] == f"OE{ref[1]}_N"
+        assert ("V_AUDIO", nets[13]) in [p[2] for p in reva_link.PARTS.values() if p[0] == "47k"]

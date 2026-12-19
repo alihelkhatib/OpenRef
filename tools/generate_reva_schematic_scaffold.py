@@ -103,7 +103,7 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
                 shape = "input"
             interfaces[sheet_id][path["net"]] = shape
 
-    for sheet_id in ("01", "02", "06"):
+    for sheet_id in ("01", "02", "06", "07"):
         interfaces[sheet_id]["GND"] = "bidirectional"
 
     return {
@@ -116,8 +116,10 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
 
 
 if __package__:
+    from .reva_link import PARTS as LINK
     from .reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR
 else:
+    from reva_link import PARTS as LINK
     from reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR
 
 
@@ -125,7 +127,7 @@ def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[s
     sheet_id = sheet["id"]
     file_uuid = stable_uuid(f"file/sheet/{sheet_id}")
     lines = header(file_uuid, f"OpenRef Rev-A {sheet_id} {sheet['name']}", str(int(sheet_id) + 1))
-    if sheet_id in ("01", "02", "05", "06"):
+    if sheet_id in ("01", "02", "05", "06", "07"):
         if __package__:
             from .reva_headset import schematic
         else:
@@ -134,7 +136,7 @@ def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[s
         if sheet_id == "05":
             schematic(lines, path)
         else:
-            schematic(lines, path, {"01": PARTS, "02": SUPERVISOR, "06": CONTROLS}[sheet_id])
+            schematic(lines, path, {"01": PARTS, "02": SUPERVISOR, "06": CONTROLS, "07": LINK}[sheet_id])
     for index, pin in enumerate(pins):
         y = 25.4 + index * 5.08
         label_uuid = stable_uuid(f"sheet/{sheet_id}/label/{pin['name']}")

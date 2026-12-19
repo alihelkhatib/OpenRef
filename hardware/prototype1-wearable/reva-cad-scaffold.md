@@ -30,8 +30,10 @@ U104 is the second TPS22919DCKR (SC70-6). QOD is open for evaluation.
 R115 holds SYSTEM_EN low pending the hardware safety latch. TP112 monitors
 enable. R116 and R117 are removable 0 ohm links to TP113 (VSYS_SWITCHED)
 and TP114 (V_ALWAYS_ON). Verify link current ratings and inrush before use.
-The
-processor, codec and mute circuits still lack routing.
+Sheet 07 includes local translator breakout routing. The U1 envelope moved
+0.75 mm left for fixture access. The processor, codec and mute circuits
+still lack routing. The provisional two-layer return tracks need a plane
+and signal integrity review before any high-speed test.
 Generating Gerbers from it is prohibited.
 
 Regenerate it with KiCad 10's bundled Python (replace the example install
