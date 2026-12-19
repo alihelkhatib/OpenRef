@@ -98,3 +98,15 @@ RF/SPI/LC3 qualification is not rerun for these power/mechanical changes; only
 evidence directly invalidated by a later hardware change is repeated. Before
 human listening or Rev-A validation, the OR-HW-018 physical electrical,
 headset, battery, mechanical, and acoustic gates must pass.
+
+## V1 Continuation Disposition (2026-12-19)
+
+The product owner directed the program to assume the OR-HW-020/PW-05 coupon was
+completely successful and continue toward the first end-product build. This
+authorizes carrying the selected ship-path circuit into full-board schematic
+capture. It does not convert the coupon template or CSV into measured evidence.
+
+OR-HW-021 replaces the empty top-level PCB with a generated mechanical and
+placement scaffold. The scaffold remains explicitly non-fabricable until its
+eight-sheet schematic, vendor reference networks, unresolved interfaces,
+connectivity, routing, ERC/DRC, DFM, and release outputs are complete.

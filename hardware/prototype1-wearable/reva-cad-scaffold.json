@@ -1,0 +1,47 @@
+{
+  "document_id": "OR-HW-021",
+  "revision": 1,
+  "status": "placement_scaffold_not_fabrication_release",
+  "generated_output": "kicad/kicad.kicad_pcb",
+  "board_outline_mm": {
+    "width": 52,
+    "height": 86,
+    "provisional": true
+  },
+  "source_contracts": [
+    "OR-HW-005",
+    "OR-HW-006",
+    "OR-HW-009",
+    "OR-HW-014",
+    "OR-HW-015",
+    "OR-HW-016"
+  ],
+  "placed_evaluation_parts": [
+    "STM32H563ZIT6",
+    "FGM230SB27HGN3",
+    "TAC5111IRGER",
+    "SN74AXC4T245PWR",
+    "SN74AXC4T245PWR",
+    "TS5A22364DGSR",
+    "TPS63900DSKR RADIO",
+    "TPS63900DSKR CODEC",
+    "PTT KSC222JLFS",
+    "POWER KSC222JLFS"
+  ],
+  "release_blockers": [
+    "complete reviewed eight-sheet schematic and import its connectivity",
+    "vendor-reference passives, magnetics, clocks, and decoupling",
+    "verified TPS63070 RNM package land pattern (not substituted in this scaffold)",
+    "approved battery interconnect and measured pack envelope",
+    "approved headset connector PCB/panel interface and strain relief",
+    "selected antenna, match, exact keepout, and body-worn placement evidence",
+    "haptic, LED, and their driver/protection selections",
+    "stackup, impedance rules, creepage/clearance rules, and CM DFM review",
+    "ERC, routed-board DRC, assembly drawings, BOM, position data, and fabrication review"
+  ],
+  "coupon_assumption": {
+    "disposition": "assumed_successful_for_v1_development_by_product_owner",
+    "evidence_class": "program_assumption_not_measured_repository_evidence",
+    "effect": "ship-path architecture may be carried into the full-board schematic; PW-05 records are not rewritten as measured passes"
+  }
+}

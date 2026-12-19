@@ -17,13 +17,16 @@ protected 1-cell battery. Architecture inputs are:
 - `hardware/prototype1-wearable/reva-audio-power-design-inputs.md`;
 - `hardware/prototype1-wearable/reva-audio-power-validation-plan.md`;
 - `hardware/prototype1-wearable/reva-prototype-build-package.md`;
+- `hardware/prototype1-wearable/reva-cad-scaffold.md`;
 - `hardware/prototype1-wearable/ship-path-coupon/README.md`;
 - `firmware/prototype0/fg23/20260814-openref-80-byte-network-result.md`.
 
 Audio/power schematic and provisional placement may proceed under DEC-010 and
-OR-HW-009 revision 2. Fabrication still requires physical part dimensions,
-reference-design passives, ERC/DFM review, and the explicitly named pre-build
-inputs in OR-HW-019.
+OR-HW-009 revision 2. OR-HW-021 and the top-level `kicad/` project now provide
+the generated Rev-A board outline, zones, and selected-package placement
+scaffold. Fabrication still requires completed schematic connectivity, physical
+part dimensions, reference-design passives, ERC/DFM review, and the explicitly
+named pre-build inputs in OR-HW-019.
 
 The legacy readiness inputs have a machine-checkable intake template at
 `readiness-inputs-template.json`. Create a dated copy, replace an item's

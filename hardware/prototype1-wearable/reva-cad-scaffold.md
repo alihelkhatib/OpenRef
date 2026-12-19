@@ -1,0 +1,77 @@
+# Prototype 1 Rev-A CAD Scaffold
+
+**Document ID:** OR-HW-021  
+**Revision:** 1  
+**Status:** Placement study; not a fabrication release  
+**Date:** 2026-12-19
+
+## Purpose
+
+The top-level `kicad/` project now contains the first physical Rev-A board
+scaffold rather than an empty PCB. It establishes a provisional 52 x 86 mm
+board inside the 55 x 90 mm enclosure envelope, marks the required placement
+zones, and places the selected radio module, audio processor, codec, domain
+isolators, primary regulators, and control-switch package envelopes.
+
+The scaffold is deliberately unrouted and its footprints have no schematic
+connectivity. It is an executable placement input, not orderable hardware.
+Generating Gerbers from it is prohibited.
+
+Regenerate it with KiCad 10's bundled Python (replace the example install
+path for the local machine):
+
+```powershell
+C:\Program Files\KiCad\10.0\bin\python.exe tools\generate_reva_cad_scaffold.py
+```
+
+Verify that the generated board and its release guardrails remain coherent:
+
+```powershell
+python tools\validate_reva_cad_scaffold.py
+H:\KiCad\bin\kicad-cli.exe pcb drc kicad\kicad.kicad_pcb
+```
+
+The machine-readable release state and blocker list are in
+`reva-cad-scaffold.json`.
+
+## Coupon Disposition
+
+For continuation into v1 development, the product owner has directed the team
+to assume the OR-HW-020 ship-path coupon was completely successful. This is
+program authority to carry the selected ship architecture into the full-board
+schematic. It is not a measured PW-05 result, does not alter the coupon CSV,
+and must remain distinguishable from repository bench evidence.
+
+## Placement Rules Encoded
+
+- headset entry and ESD are at the top edge;
+- codec and analog audio occupy a top-side quiet zone;
+- STM32H563 and both domain isolators are central;
+- FGM230 is adjacent to the lower RF/antenna region;
+- the antenna region is separated from the rear battery shadow and switching
+  power;
+- PTT and power switch envelopes are on the outboard long edge;
+- four provisional M2 mechanical holes preserve enclosure/fixture options.
+
+The rear battery outline and antenna region are drawings, not final keepouts.
+They require physical pack and body-worn evidence before the board edge or
+antenna implementation freezes.
+
+## Fabrication Release Gate
+
+Before this PCB can become an orderable Rev-A board:
+
+1. capture and review all eight OR-HW-005 schematic sheets, including the
+   vendor reference passives, clocks, magnetics, decoupling, safe-state pulls,
+   and tuning footprints;
+2. import schematic connectivity and assign every approved footprint;
+3. close or explicitly disposition the battery interconnect, headset
+   panel/PCB interface, antenna/match, haptic, and LED-driver selections;
+4. obtain a CM-reviewed stackup and encode impedance/net-class rules;
+5. route the board and pass ERC/DRC plus independent schematic, layout, DFM,
+   assembly, and safety reviews;
+6. release revisioned BOM, centroid, drawings, Gerbers, drills, source archive,
+   and checksums only after those reviews.
+
+The immediate continuation is schematic capture sheet-by-sheet, starting with
+the now-authorized pack-entry/ship path and then power sequencing.
