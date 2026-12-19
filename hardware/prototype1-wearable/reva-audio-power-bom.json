@@ -49,7 +49,7 @@
     },
     {
       "function": "microphone_bias_current_limit",
-      "primary_mpn": "ERJ-2RKF2201X",
+      "primary_mpn": "ERJ-2RKF2211X",
       "manufacturer": "Panasonic",
       "package": "0402",
       "status_observed": "commodity 2.21 kohm 1% resistor; verify purchasing availability before release",
@@ -57,7 +57,7 @@
       "electrical_limit": "Nominal hard-short current is approximately 1.13 mA at 2.5 V, before codec current-limit behavior",
       "estimated_load": "0-1.13 mA fault-dependent",
       "thermal_note": "Worst-case resistor dissipation is approximately 2.8 mW at 2.5 V short.",
-      "source": "https://industrial.panasonic.com/ww/products/pt/thick-film-chip-resistors/models/ERJ2RKF2201X",
+      "source": "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF2211X",
       "alternate": "Any qualified 2.21 kohm 1% 0402 resistor with equal voltage, pulse, and temperature ratings",
       "risk": "Open, normal, short, and wet-fault thresholds require the selected headset microphone and cable."
     },

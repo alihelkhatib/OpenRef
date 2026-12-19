@@ -24,7 +24,7 @@ The interface shall:
 
 - `TAC5111IRGER` mono codec, with `TAC5112IRGER` as a reviewed functional
   alternate rather than a drop-in qualification;
-- 2.5 V microphone bias through `ERJ-2RKF2201X` (2.21 kohm, 1%);
+- 2.5 V microphone bias through `ERJ-2RKF2211X` (2.21 kohm, 1%);
 - `TS5A22364DGSR` independent fail-safe output mute;
 - `ERJ-2RKF47R0X` in each differential output leg as the initial physical
   electrical ceiling;

@@ -19,7 +19,7 @@
     {"id": "AUDIO_PROCESSOR", "sheet": "04", "role": "LC3, mixing and audio I/O processor", "selection": "evaluation_selected_not_qualified", "mpn": "STM32H563ZIT6"},
     {"id": "AUDIO_DEBUG", "sheet": "04", "role": "fixture SWD, reset and diagnostic UART", "selection": "interface_selected"},
     {"id": "CODEC", "sheet": "05", "role": "microphone ADC and limited monaural earpiece DAC", "selection": "evaluation_selected_not_qualified", "mpn": "TAC5111IRGER"},
-    {"id": "MIC_BIAS_SENSE", "sheet": "05", "role": "current-limited microphone bias and open/short sensing", "selection": "evaluation_selected_not_qualified", "mpn": "ERJ-2RKF2201X"},
+    {"id": "MIC_BIAS_SENSE", "sheet": "05", "role": "current-limited microphone bias and open/short sensing", "selection": "evaluation_selected_not_qualified", "mpn": "ERJ-2RKF2211X"},
     {"id": "OUTPUT_LIMIT_MUTE", "sheet": "05", "role": "hardware gain ceiling and independent playback mute", "selection": "evaluation_selected_not_qualified", "mpns": ["TS5A22364DGSR", "ERJ-2RKF47R0X"]},
     {"id": "HEADSET_PROTECTION", "sheet": "05", "role": "connector ESD, RF filtering and output series impedance", "selection": "evaluation_selected_not_qualified", "mpn": "TPD4E02B04DQAR"},
     {"id": "HEADSET", "sheet": "05", "role": "replaceable analog microphone and earpiece connector", "selection": "evaluation_selected_not_qualified", "mpn": "M5-04PFFP-SF7001", "mechanical_approval": "pending"},

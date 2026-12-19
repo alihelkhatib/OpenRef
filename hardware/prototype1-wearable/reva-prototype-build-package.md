@@ -41,7 +41,7 @@ product-frozen by this list.
 | 1 | `TS5A22364DGSR` | fail-safe differential audio mute | Rev-A evaluation selection |
 | 1 | `TPD4E02B04DQAR` | headset-entry ESD | Rev-A evaluation selection |
 | 2 | `ERJ-2RKF47R0X` | fixed earpiece series ceiling | fixture value; tuning down forbidden without retest |
-| 1 | `ERJ-2RKF2201X` | 2.21 kohm microphone-bias current limit | fixture value |
+| 1 | `ERJ-2RKF2211X` | 2.21 kohm microphone-bias current limit | fixture value |
 | 1 | `M5-04PFFP-SF7001` | top-exit headset receptacle | provisional only |
 | 1 | `M5-04BMMM-SL7F01` | mating pigtail for fixture/headset adapter | provisional only |
 | 1 | `DMP2035U-7` | zero-static-current reverse-polarity stage | new required ship path |
