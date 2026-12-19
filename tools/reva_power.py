@@ -31,6 +31,9 @@ SUPERVISOR = {
 }
 SOT = "Package_TO_SOT_SMD:SOT-23"
 PARTS = {
+    "J101": ("PACK_PIGTAIL", "Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm",
+             (V, G, "PACK_NTC"), 21.75, 34.5, -90),
+    "TP115": ("PACK_NTC", PAD, ("PACK_NTC",), 25, 43.5, 0),
     "U104": ("TPS22919DCKR", "Package_TO_SOT_SMD:SOT-363_SC-70-6",
              (SYS, G, "SYSTEM_EN", None, None, "RUN_RAW"), 41.5, 45, 0),
     "R115": ("100k", "Resistor_SMD:R_0603_1608Metric", ("SYSTEM_EN", G), 40, 47.5, 0),
@@ -142,6 +145,9 @@ def place_power(board, add, pcb, link=False):
             center = (pos.x+50000)//100000, (pos.y+50000)//100000, 0
             box = pad.GetBoundingBox()
             obstacles.append((name, center, ceil(box.GetWidth()/200000), ceil(box.GetHeight()/200000)))
+            if pad.GetAttribute() == pcb.PAD_ATTRIB_PTH:
+                obstacles.append((name, (*center[:2], 1), ceil(box.GetWidth()/200000),
+                                  ceil(box.GetHeight()/200000)))
             if name:
                 groups.setdefault(name, []).append((center, pad))
                 if ref == "U103":
@@ -155,7 +161,7 @@ def place_power(board, add, pcb, link=False):
     obstacles.append((None, (235,235,0), 15, 15))
     obstacles.extend([(None, (280,370,0), 19,19), (None,(420,370,0),19,19),
                       (None,(445,330,1),15,5), (None,(440,330,0),4,4)])
-    order = [V, E, I, "UVLO", "OVLO", "ILM", "ITIMER", "DVDT", "AUXOFF_N", "FLT_N",
+    order = ["PACK_NTC", V, E, I, "UVLO", "OVLO", "ILM", "ITIMER", "DVDT", "AUXOFF_N", "FLT_N",
              "SYSTEM_EN", RUN, "RUN_RAW", "UV_OK", AON, SYS, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]
     if link:
         order = sorted(groups, key=lambda name: (not name.startswith("OE"), len(groups[name])))

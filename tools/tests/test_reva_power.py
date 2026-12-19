@@ -8,6 +8,11 @@ from tools import reva_link
 ROOT = Path(__file__).parents[2]
 
 
+def test_pack_harness():
+    assert PARTS["J101"][2] == ("VBAT_PROTECTED", "GND", "PACK_NTC")
+    assert {r for r, part in PARTS.items() if "PACK_NTC" in part[2]} == {"J101", "TP115"}
+
+
 def test_coupon_pin_map_and_values():
     tree = ast.parse((ROOT / "tools/generate_ship_path_coupon.py").read_text(encoding="utf-8"))
     coupon = next(ast.literal_eval(node.value) for node in tree.body
@@ -18,7 +23,7 @@ def test_coupon_pin_map_and_values():
                  Q1_GATE="Q_GATE", VSYS="VSYS_BLOCKED")
     for ref, value, _, pins in coupon:
         key = ref[0] + str(100 + int(ref[1:])) if ref[1:].isdigit() else ""
-        if key not in PARTS:
+        if key not in PARTS or key == "J101":  # Replaces two-terminal coupon input.
             continue
         actual, _, nets, *_ = PARTS[key]
         assert actual == value.removesuffix("#TRMPBF").removesuffix("F")

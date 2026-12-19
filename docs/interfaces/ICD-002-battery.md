@@ -24,6 +24,20 @@ and current/voltage/temperature monitor. Normal charging is external to the
 wearable. `KBT-883545PL` is only a potential alternate after a protected
 three-wire NTC configuration and cell documentation are reviewed.
 
+### Rev A removable harness
+
+J101 uses three soldered flying leads on the left edge. In order from the
+headset end, pad 1 is VBAT_PROTECTED, pad 2 is GND and pad 3 is PACK_NTC.
+Use a keyed inline disconnect with recessed pack-side contacts and anchor
+the device harness to the enclosure. Keep the cable away from the RF end.
+The footprint assumes 0.25 mm² wire with 1.7 mm insulation diameter.
+Verify wire fit, bend radius, current rating and pack-side pin order on
+receipt. The adapter can change without changing the board pad order.
+
+TP115 exposes the isolated NTC lead. Verify its return and curve before
+connecting a monitor. Temperature supervision remains unavailable. Keep
+bring-up on a current-limited simulator pending pack and protection review.
+
 The wired pack does not qualify the production removable interface. Pack
 placement, sealed latch, polarized contacts, exposed-contact fault safety,
 drop retention, purchased-lot NTC curve, capacity, cold/aged behavior,
