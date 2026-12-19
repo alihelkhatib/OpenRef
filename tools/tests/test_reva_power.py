@@ -2,7 +2,7 @@ import ast
 from pathlib import Path
 import re
 
-from tools.reva_power import PARTS, net_path
+from tools.reva_power import PARTS, SUPERVISOR, net_path
 
 ROOT = Path(__file__).parents[2]
 
@@ -33,10 +33,10 @@ def test_pack_entry_board():
         if ref == "SW2":
             assert fp.count('(net "/POWER_BUTTON_N")') == 2
             assert fp.count('(net "/GND")') == 2
-        if ref in PARTS:
+        if ref in PARTS or ref in SUPERVISOR:
             for pad in fp.split('\n\t\t(pad "')[1:]:
                 number = int(pad.split('"')[0])
                 match = re.search(r'\(net "([^"]+)"', pad.split('\n\t\t)')[0])
                 actual[ref, number] = match[1] if match else None
     assert actual == {(r, i): net_path(n) if n else None
-                      for r, a in PARTS.items() for i, n in enumerate(a[2], 1)}
+                      for r, a in (PARTS | SUPERVISOR).items() for i, n in enumerate(a[2], 1)}

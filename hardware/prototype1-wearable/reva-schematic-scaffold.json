@@ -79,6 +79,10 @@
           "shape": "output"
         },
         {
+          "name": "GND",
+          "shape": "bidirectional"
+        },
+        {
           "name": "RADIO_EN",
           "shape": "output"
         },
@@ -278,7 +282,7 @@
       "interfaces": []
     }
   ],
-  "open_boundary_count": 39,
+  "open_boundary_count": 38,
   "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
   "release_blockers": [
     "replace every explicit child-sheet open boundary with reviewed component-level circuitry",

@@ -17,7 +17,13 @@ Sheet 05 includes the harness and passive test sections from
 `tools/reva_power.py`. Sheet 06 SW2 now connects to the sheet 01 button
 filter through POWER_BUTTON_N and GND on the root sheet. The existing
 KSC6xxJ switch envelope needs verification against the intended KSC222JLFS.
-KiCad ERC reports 39 `label_dangling` errors. Those errors are the executable
+Sheet 02 receives V_ALWAYS_ON and GND. U201 uses the
+[TPS3840 DBV pinout](https://www.ti.com/lit/ds/symlink/tps3840.pdf).
+MR and CT are open for the initial minimum-delay study. R201 pulls UV_OK
+up to the always-on supply. Monitor TP201 and verify threshold, startup,
+delay and load sag before connecting safety logic. UV_OK alone does not
+implement a shutdown latch. SYSTEM_EN remains pulled low.
+KiCad ERC reports 38 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 
@@ -37,6 +43,11 @@ H:\KiCad\bin\kicad-cli.exe sch erc --severity-all -o artifacts\local\reva-schema
 Replace the KiCad executable path for the local installation. Generated UUIDs
 are stable, so identical contracts produce byte-identical schematic sources
 after normalization with the same KiCad version.
+
+Export the schematic with `kicad-cli sch export netlist --format kicadxml -o artifacts/local/p.xml kicad/kicad.kicad_sch`.
+Run `python tools/check_reva_export.py artifacts/local/p.xml` and the PCB
+pad tests together to check the captured pins against the shared pin map.
+Unpopulated placement envelopes remain outside this comparison.
 
 ## Capture Sequence
 

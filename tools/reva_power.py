@@ -11,15 +11,24 @@ SYS = "VSYS_BLOCKED"
 RUN = "VSYS_SWITCHED"
 AON = "V_ALWAYS_ON"
 BOUND = {P, S, K, E, I, B, V, SYS, RUN, AON}
-SHARED = {G, B}
-CAPTURED = {"01": BOUND | SHARED, "06": SHARED}
+SHARED = {G, B, AON}
+CAPTURED = {"01": BOUND | SHARED, "02": {G, AON}, "06": {G, B}}
 CONTROLS = {"SW2": ("POWER KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
                     (B, G), 67, 74, 90)}
 
 
 def net_path(name):
+    if name == "UV_OK":
+        return "/02_power_sequence/UV_OK"
     return ("/" if name in SHARED else "/01_pack_entry/") + name
 PAD = "TestPoint:TestPoint_Pad_D1.0mm"
+SUPERVISOR = {
+    "U201": ("TPS3840DL30DBVR", "Package_TO_SOT_SMD:SOT-23-5",
+             ("UV_OK", AON, G, None, None), 24, 52, 0),
+    "C201": ("100n", "Capacitor_SMD:C_0603_1608Metric", (AON, G), 23, 55.25, 0),
+    "R201": ("100k", "Resistor_SMD:R_0603_1608Metric", ("UV_OK", AON), 24, 49.25, 0),
+    "TP201": ("UV_OK", PAD, ("UV_OK",), 21.5, 47, 0),
+}
 SOT = "Package_TO_SOT_SMD:SOT-23"
 PARTS = {
     "U104": ("TPS22919DCKR", "Package_TO_SOT_SMD:SOT-363_SC-70-6",
@@ -99,7 +108,7 @@ def route(start, goal, blocked, via_blocked):
                 continue
             a, b = x+dx, y+dy
             nxt = a, b, z ^ via
-            if not (211 <= a <= 465 and 211 <= b <= 485) or nxt in blocked:
+            if not (211 <= a <= 465 and 211 <= b <= (555 if a < 267 else 485)) or nxt in blocked:
                 continue
             d = g + (60 if via else 1)
             if d < cost.get(nxt, 100000):
@@ -112,7 +121,7 @@ def route(start, goal, blocked, via_blocked):
 def place_power(board, add, pcb):
     from math import ceil
     groups, obstacles = {}, []
-    for ref, (value, footprint, nets, x, y, angle) in PARTS.items():
+    for ref, (value, footprint, nets, x, y, angle) in (SUPERVISOR | PARTS).items():
         if ref == "U103":
             from generate_ship_path_coupon import make_rpw
             fp = make_rpw(board)
@@ -143,7 +152,7 @@ def place_power(board, add, pcb):
     obstacles.extend([(None, (280,370,0), 19,19), (None,(420,370,0),19,19),
                       (None,(445,330,1),15,5), (None,(440,330,0),4,4)])
     for name in [V, E, I, "UVLO", "OVLO", "ILM", "ITIMER", "DVDT", "AUXOFF_N", "FLT_N",
-                 "SYSTEM_EN", RUN, "RUN_RAW", AON, SYS, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]:
+                 "SYSTEM_EN", RUN, "RUN_RAW", "UV_OK", AON, SYS, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]:
         net = pcb.NETINFO_ITEM(board, net_path(name))
         board.Add(net)
         width = 0.3 if name in (V, P, S, G, SYS, RUN, "RUN_RAW", AON) else 0.2
