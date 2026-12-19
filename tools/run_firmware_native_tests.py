@@ -372,6 +372,18 @@ TESTS = {
         "firmware/system/common/openref_system_runtime.c",
         "firmware/system/common/openref_volume_manager.c",
     ],
+    "prototype1_target": [
+        "firmware/system/common/openref_peer_supervisor.c",
+        "firmware/system/common/openref_power_supervisor.c",
+        "firmware/system/common/openref_safety_arbiter.c",
+        "firmware/system/common/openref_safety_gate_driver.c",
+        "firmware/system/common/openref_startup_supervisor.c",
+        "firmware/system/common/openref_system_runtime.c",
+        "firmware/system/common/openref_watchdog_driver.c",
+        "firmware/system/common/openref_watchdog_gate.c",
+        "firmware/system/targets/prototype1/openref_prototype1_target.c",
+        "firmware/system/targets/prototype1/openref_prototype1_target_test.c",
+    ],
     "safety_gate_driver": [
         "firmware/system/common/openref_peer_supervisor.c",
         "firmware/system/common/openref_power_supervisor.c",
@@ -434,6 +446,7 @@ def main() -> int:
         "-Ifirmware/audio_processor/targets/mimxrt595_evk/test_support",
         "-Ifirmware/audio_processor/targets/mimxrt595_evk",
         "-Ifirmware/system/common",
+        "-Ifirmware/system/targets/prototype1",
     ]
     failed: list[str] = []
     for name, sources in TESTS.items():

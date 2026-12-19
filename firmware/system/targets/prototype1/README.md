@@ -4,7 +4,13 @@ This directory is the integration boundary for the custom wearable system
 controller. It deliberately contains no vendor startup project until the final
 radio package/module and board support package are selected.
 
-The first target implementation shall:
+`openref_prototype1_target` is the vendor-independent integration shell for
+that first target. It binds the portable startup/safety runtime and watchdog
+driver to a board HAL while keeping STM32Cube and Gecko SDK types outside the
+portable layer. The platform startup code must provide synchronous gate,
+input-sampling, and independent-watchdog callbacks.
+
+The target implementation:
 
 1. initialize all physical voice, playback, and radio gates disabled;
 2. initialize the persistent settings runtime and report configuration validity;
@@ -13,6 +19,24 @@ The first target implementation shall:
 5. implement gate callbacks that synchronously confirm the requested state;
 6. keep the hardware watchdog unfed after a latched actuation failure;
 7. record the failure and require a controlled reset to clear it.
+
+The watchdog gate requires fresh progress from the control, audio, and radio
+tasks. The target reports control progress only after a complete input sample
+and successful safety-runtime cycle. Audio and radio tasks call
+`openref_prototype1_target_report_progress()` only after real forward work.
+An input-sampling failure, gate-actuation failure, stale required task, clock
+rollback, or watchdog backend failure inhibits all later feeds until reset.
+
+The HAL gate callbacks are logical safety boundaries, not direct assumptions
+about a single GPIO:
+
+- playback owns the `CODEC_MUTE_N` / `CODEC_MUTE_REQUEST_N` chain;
+- voice uplink owns capture admission before frames enter the radio path;
+- network control transmit owns the FGM230/FG23 transmit permit.
+
+Board code must drive the electrical safe states before clocks, DMA, or RTOS
+tasks start and must return success only after the requested state is read back
+or otherwise synchronously confirmed.
 
 Use `openref_watchdog_driver` as the only path to the target hardware-watchdog
 feed operation. Register every communication-critical task with its portable
