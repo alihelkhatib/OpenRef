@@ -13,15 +13,16 @@ board inside the 55 x 90 mm enclosure envelope, marks the required placement
 zones, and places the selected radio module, audio processor, codec, domain
 isolators, primary regulators, and control-switch package envelopes.
 
-The scaffold is deliberately unrouted and its footprints have no schematic
-connectivity. It is an executable placement input, not orderable hardware.
+Sheet 05 has local routing for J501, R501–503 and TP501–509. See
+[ICD-001](../../docs/interfaces/ICD-001-headset.md) for the fixture mapping.
+The processor, protection, codec and mute circuits still lack routing.
 Generating Gerbers from it is prohibited.
 
 Regenerate it with KiCad 10's bundled Python (replace the example install
 path for the local machine):
 
 ```powershell
-C:\Program Files\KiCad\10.0\bin\python.exe tools\generate_reva_cad_scaffold.py
+& "C:\Program Files\KiCad\10.0\bin\python.exe" tools\generate_reva_cad_scaffold.py
 ```
 
 Verify that the generated board and its release guardrails remain coherent:

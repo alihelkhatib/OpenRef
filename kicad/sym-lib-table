@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "OpenRef")(type "KiCad")(uri "${KIPRJMOD}/OpenRef.kicad_sym")(options "")(descr "OpenRef Rev A fixture symbols"))
+)

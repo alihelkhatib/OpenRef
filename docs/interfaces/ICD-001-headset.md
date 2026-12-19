@@ -1,6 +1,6 @@
 # OR-ICD-001: Headset Interface
 
-**Revision:** 0.5
+**Revision:** 0.6
 **Status:** Rev-A evaluation electrical baseline; top-exit M5 is explicitly provisional
 
 ## Purpose
@@ -19,6 +19,28 @@ The interface shall:
 - permit replacement of the headset as a wear item;
 - support deterministic accessory compatibility;
 - avoid user-accessible settings that can create unsafe listening levels.
+
+## Rev A bench reference
+
+Use the [EPOS/Sennheiser PC 2 CHAT](https://www.eposaudio.com/globalassets/__pim/products/pc-2-chat/0d87782b-a3a9-4bfd-bd5d-f62efa0614d4_11682_pc-2-chat_fact-sheet_en_original.pdf)
+for initial bench evaluation. Its single 32 ohm earpiece and separate 3.5 mm
+plugs suit the four-wire fixture. Field suitability remains open.
+
+J501 pins 1 through 4 are MIC_P, MIC_RETURN, EAR_P and EAR_N respectively.
+Use two electrically isolated sockets on a removable harness. Keep EAR_N
+floating relative to mic return, chassis and grounded instruments. Reject
+shared-return adapters. Map the actual plug contacts on an unpowered sample
+before wiring. Leave unused contacts isolated. M5 contact numbering remains
+independent of J501 and belongs on the removable harness drawing.
+
+TP501–504 follow J501 order. Leave TP505 disconnected from bias until the
+microphone wiring, allowable bias and current are confirmed. R501 provides
+2.21 kohm in series and may be omitted for unbiased fixture work. TP506/507
+and TP508/509 bracket the two 47 ohm output resistors before the mute stage.
+These sections are electrically separate until codec, mute, input protection
+and ESD circuitry are captured. Start with a 32 ohm dummy load. Recheck
+impedance, bias, fault thresholds and acoustic calibration for each headset
+change before human use.
 
 ## Rev-A Evaluation Selection
 

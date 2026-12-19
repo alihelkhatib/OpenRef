@@ -12,7 +12,8 @@ sheets and exposes every inter-sheet signal and power boundary derivable from
 OR-HW-005 and OR-HW-008. This replaces the empty schematic with a native KiCad
 hierarchy that can be populated sheet by sheet.
 
-It is deliberately not a circuit schematic. Each of its 50 child-sheet
+Sheet 05 includes the harness and passive test sections from
+`tools/reva_headset.py`. The active circuits remain open. Each of the 50 child-sheet
 boundaries terminates at an explicit no-connect marker. KiCad ERC therefore
 reports exactly 50 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an

@@ -116,6 +116,12 @@ def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[s
     sheet_id = sheet["id"]
     file_uuid = stable_uuid(f"file/sheet/{sheet_id}")
     lines = header(file_uuid, f"OpenRef Rev-A {sheet_id} {sheet['name']}", str(int(sheet_id) + 1))
+    if sheet_id == "05":
+        if __package__:
+            from .reva_headset import schematic
+        else:
+            from reva_headset import schematic
+        schematic(lines, f"/{root_uuid}/{sheet_uuid}")
     for index, pin in enumerate(pins):
         y = 25.4 + index * 5.08
         label_uuid = stable_uuid(f"sheet/{sheet_id}/label/{pin['name']}")
@@ -220,6 +226,13 @@ def render_root(contract: dict, interfaces: dict[str, list[dict[str, str]]]) -> 
 
 
 def generate(kicad_cli: str | None = None) -> None:
+    if __package__:
+        from .reva_headset import symbols
+    else:
+        from reva_headset import symbols
+    SCHEMATIC.with_name("OpenRef.kicad_sym").write_text(
+        "(kicad_symbol_lib (version 20231120) (generator openref)\n"
+        + symbols().replace("OpenRef:", "") + ")\n", encoding="utf-8")
     contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
     connectivity = json.loads(CONNECTIVITY.read_text(encoding="utf-8"))
     interfaces = build_interfaces(contract, connectivity)

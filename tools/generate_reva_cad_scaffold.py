@@ -130,8 +130,9 @@ def generate() -> None:
         fp = add_footprint(board, reference, "M2 PROVISIONAL", "MountingHole", "MountingHole_2.2mm_M2", x, y)
         fp.Reference().SetVisible(False)
 
-    text(board, "OPENREF PROTOTYPE 1 REV-A PLACEMENT STUDY", 46, 26, size=1.0)
-    text(board, "NOT ROUTED - NOT FOR FABRICATION", 46, 29, size=1.1)
+    from reva_headset import place
+    place(board, add_footprint, pcbnew)
+    text(board, "NOT ROUTED - NOT FOR FABRICATION", 46, 81, size=1.1)
     text(board, "TOP / HEADSET", 40, 21.5, pcbnew.Dwgs_User, 0.8)
     text(board, "BOTTOM / ANTENNA", 38, 104.5, pcbnew.Dwgs_User, 0.8)
 

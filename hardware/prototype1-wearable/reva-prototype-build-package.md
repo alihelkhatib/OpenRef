@@ -56,7 +56,8 @@ product-frozen by this list.
 | 1 | `TPS63070RNMR` | audio-processor 3.3 V rail | Rev-A evaluation selection |
 | 4 | `KSC222JLFS` | PTT, power, volume up, volume down switch candidates | enclosure mechanics provisional |
 | 1 | `PCLP923541PCMNTC` | protected 1S 1500 mAh NTC evaluation pack | physical sample/lot data required |
-| 1 | approved-candidate analog headset | microphone and earpiece load | user-supplied model/sample required |
+| 1 | EPOS/Sennheiser PC 2 CHAT | bench reference headset | sample verification per ICD-001 pending |
+| 1 | J501 harness, 1x04 2.54 mm with two isolated 3.5 mm sockets | removable bench adapter | verify plug contacts and mechanical fit before assembly |
 | 1 | Rev-A PCB plus 1:1 printed enclosure/clip/isolator set | electrical and worn stack-up | derived from OR-HW-009 |
 
 For an actual build order, buy at least three of every low-cost IC/switch and
