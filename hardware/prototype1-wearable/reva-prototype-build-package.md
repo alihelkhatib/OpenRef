@@ -1,7 +1,7 @@
 # Rev-A First Physical Prototype Build Package
 
 **Document ID:** OR-HW-019  
-**Revision:** 0.1  
+**Revision:** 0.2
 **Status:** Buildable engineering baseline; not a production BOM or validated hardware  
 **Date:** 2026-09-15
 
@@ -83,22 +83,27 @@ per-unit design requirement.
    required cable free length. These values close the antenna/body spacing and
    strain-relief geometry; they do not reopen the validated RF protocol.
 
-## First Executable Bench Test
+## Ship-Path Development Disposition
 
-Build the ship-path coupon only: current-limited 3.0/3.7/4.2 V source (then the
-sample pack) -> `DMP2035U-7` -> `LTC2955ITS8-1#TRMPBF` controlling
-`TPS22919DCKR`, with `GRM188R71A684KA61D`, power button, V_SHIP_ON test point,
-and `2N7002K-7` KILL pull-down. Use an electronic load to represent the
-downstream board.
+The product owner directed development to proceed as though the OR-HW-020
+coupon completed PW-05 successfully. The Rev-A schematic may therefore carry
+the `DMP2035U-7` -> `LTC2955ITS8-1#TRMPBF` -> `TPS22919DCKR` topology with
+`GRM188R71A684KA61D`, power button, V_SHIP_ON test point, and `2N7002K-7` KILL
+pull-down.
 
-Pass sequence: button wake produces controlled V_SHIP_ON; hardware hold remains
-on without MCU activity; open-drain KILL turns it off; a held button forces off
-in approximately 3.6 s while KILL is held high to simulate hung firmware; ship
-current is <=25 uA immediately and after 24 hours at each source voltage. This
-is PW-05 and is the next bench gate because it validates the only new power
-architecture before the full PCB is committed.
+This direction is design authority, not measured evidence. The blank coupon
+record remains blank unless real coupon results are archived. On the integrated
+Rev-A board, repeat button wake, hardware hold without MCU activity, open-drain
+KILL, held-button forced off with simulated hung firmware, reverse input,
+brownout, and <=25 uA immediate/24-hour ship current at 3.0, 3.7, and 4.2 V.
 
 The standalone OR-HW-020 coupon package is released at
-`ship-path-coupon/`. It is ready for a three-board fabrication order, but the
-Rev-A ship circuit remains explicitly provisional and must not be copied into
-the full PCB until PW-05 passes on coupons A/B/C at all three voltages.
+`ship-path-coupon/`. It remains the reference fixture package; its existing
+records are not rewritten by the planning assumption.
+
+## Revision History
+
+| Revision | Date | Change |
+|---|---|---|
+| 0.1 | 2026-09-15 | Established the first Rev-A physical build package and PW-05 coupon gate. |
+| 0.2 | 2026-12-19 | Authorized carrying the assumed-successful ship topology into Rev-A while retaining integrated-board verification and evidence controls. |

@@ -1,0 +1,15 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f394d145-129c-5311-bd69-17d706d24e4f")
+	(paper "A2")
+	(title_block
+		(title "OpenRef Rev-A 08 rf_boundary")
+		(date "2026-12-19")
+		(rev "0.1-interface-scaffold")
+		(company "OpenRef")
+		(comment 1 "NOT FOR FABRICATION - unresolved boundaries are explicitly open")
+	)
+	(lib_symbols)
+)

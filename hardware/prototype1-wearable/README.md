@@ -18,15 +18,17 @@ protected 1-cell battery. Architecture inputs are:
 - `hardware/prototype1-wearable/reva-audio-power-validation-plan.md`;
 - `hardware/prototype1-wearable/reva-prototype-build-package.md`;
 - `hardware/prototype1-wearable/reva-cad-scaffold.md`;
+- `hardware/prototype1-wearable/reva-schematic-scaffold.md`;
 - `hardware/prototype1-wearable/ship-path-coupon/README.md`;
 - `firmware/prototype0/fg23/20260814-openref-80-byte-network-result.md`.
 
 Audio/power schematic and provisional placement may proceed under DEC-010 and
 OR-HW-009 revision 2. OR-HW-021 and the top-level `kicad/` project now provide
 the generated Rev-A board outline, zones, and selected-package placement
-scaffold. Fabrication still requires completed schematic connectivity, physical
-part dimensions, reference-design passives, ERC/DFM review, and the explicitly
-named pre-build inputs in OR-HW-019.
+scaffold. OR-HW-022 adds the eight-sheet native KiCad hierarchy and controls
+50 still-open circuit boundaries. Fabrication still requires completed circuit
+connectivity, physical part dimensions, reference-design passives, clean ERC,
+DFM review, and the explicitly named pre-build inputs in OR-HW-019.
 
 The legacy readiness inputs have a machine-checkable intake template at
 `readiness-inputs-template.json`. Create a dated copy, replace an item's
@@ -62,8 +64,9 @@ fails its engineering acceptance criterion.
   and measured ship leakage/sequencing;
 - final connector placement, strain relief, and enclosure interface;
 - enclosure-driven board outline;
-- Rev-A ship-path promotion until the released OR-HW-020 coupon passes PW-05
-  on all three assemblies at 3.0 V, 3.7 V, and 4.2 V.
+- integrated-board ship-path promotion until PW-05-equivalent sequencing,
+  stuck-MCU, forced-off, reverse-input, and leakage tests pass on Rev-A. Coupon
+  success is a development assumption, not repository measurement evidence.
 
 The analog-headset direction, removable protected 1S pack, external charging,
 separate audio processor, processor-link contract, power-domain structure, and

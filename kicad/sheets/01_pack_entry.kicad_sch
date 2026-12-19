@@ -1,0 +1,255 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "4ad5a356-a7c7-555c-a19c-5051c7e3f24d")
+	(paper "A2")
+	(title_block
+		(title "OpenRef Rev-A 01 pack_entry")
+		(date "2026-12-19")
+		(rev "0.1-interface-scaffold")
+		(company "OpenRef")
+		(comment 1 "NOT FOR FABRICATION - unresolved boundaries are explicitly open")
+	)
+	(lib_symbols)
+	(no_connect
+		(at 35.56 55.88)
+		(uuid "19f25255-7055-56be-a1cd-be55678e9ebd")
+	)
+	(no_connect
+		(at 35.56 25.4)
+		(uuid "31b8c8b4-4120-53ae-b9c9-a5ac54645836")
+	)
+	(no_connect
+		(at 35.56 40.64)
+		(uuid "3b452b03-40b6-555e-8f33-de0c94eb3390")
+	)
+	(no_connect
+		(at 35.56 35.56)
+		(uuid "4cd31203-548e-5b25-941c-fdf103725273")
+	)
+	(no_connect
+		(at 35.56 60.96)
+		(uuid "56fc8885-779c-5083-888b-89c2f1dd8ba3")
+	)
+	(no_connect
+		(at 35.56 71.12)
+		(uuid "7772a316-2d01-5d51-b533-4ec9af356237")
+	)
+	(no_connect
+		(at 35.56 50.8)
+		(uuid "949a5879-1c77-5ed6-99de-d313396e5716")
+	)
+	(no_connect
+		(at 35.56 66.04)
+		(uuid "a89ef4be-bbf3-5a64-9d1c-0d734f405f88")
+	)
+	(no_connect
+		(at 35.56 30.48)
+		(uuid "cda4ff46-33c6-55ed-b14f-40c1d5036498")
+	)
+	(no_connect
+		(at 35.56 45.72)
+		(uuid "ce4859fd-a073-5585-aba4-5062d815caaf")
+	)
+	(wire
+		(pts
+			(xy 30.48 50.8) (xy 35.56 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0dd8dd05-2cf1-52e6-b755-4643fa41e02d")
+	)
+	(wire
+		(pts
+			(xy 30.48 30.48) (xy 35.56 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e659b71-f51c-5e80-a4d0-faf18b0beea6")
+	)
+	(wire
+		(pts
+			(xy 30.48 25.4) (xy 35.56 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5028f8b7-ebe0-51b1-8c09-9a9c96d2eb2c")
+	)
+	(wire
+		(pts
+			(xy 30.48 35.56) (xy 35.56 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57cab155-3f93-5622-85f3-843ab130aeda")
+	)
+	(wire
+		(pts
+			(xy 30.48 66.04) (xy 35.56 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a4700f4-4861-5420-a0a5-b2a8afee8355")
+	)
+	(wire
+		(pts
+			(xy 30.48 60.96) (xy 35.56 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79123fa4-0385-51ea-b1f5-e59987b807ba")
+	)
+	(wire
+		(pts
+			(xy 30.48 71.12) (xy 35.56 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c095fc5-77a9-55eb-bd32-83a1ed5f3c2a")
+	)
+	(wire
+		(pts
+			(xy 30.48 55.88) (xy 35.56 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a32e979c-ce75-524f-9481-3105b53feaeb")
+	)
+	(wire
+		(pts
+			(xy 30.48 45.72) (xy 35.56 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1447c35-ff00-5370-bb23-e152f4432db3")
+	)
+	(wire
+		(pts
+			(xy 30.48 40.64) (xy 35.56 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f176a91c-74d4-50a7-b420-e1a2faf90706")
+	)
+	(hierarchical_label "V_ALWAYS_ON"
+		(shape output)
+		(at 30.48 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "03b2dd2f-57ea-5e04-9054-3e0460e8c60f")
+	)
+	(hierarchical_label "SHIP_KILL_N"
+		(shape input)
+		(at 30.48 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "0c8e79fc-5b1f-5e89-9eaa-a7adb5a555f0")
+	)
+	(hierarchical_label "VSYS_BLOCKED"
+		(shape output)
+		(at 30.48 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "1825ede1-54df-5a64-868e-acc2947a3899")
+	)
+	(hierarchical_label "VBAT_PROTECTED"
+		(shape bidirectional)
+		(at 30.48 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4009553a-6cdb-51f3-a07e-fe480c7dac64")
+	)
+	(hierarchical_label "SHIP_ENABLE"
+		(shape bidirectional)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4c7586fb-0d29-5d32-a6b5-a49686e37d26")
+	)
+	(hierarchical_label "SHIP_INT_N"
+		(shape output)
+		(at 30.48 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4cd374bc-c34b-5a4c-b5bc-c86b7b328051")
+	)
+	(hierarchical_label "POWER_BUTTON_N"
+		(shape input)
+		(at 30.48 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "509035ee-45e3-590b-9171-d7f1922c357e")
+	)
+	(hierarchical_label "V_PACK_POLARIZED"
+		(shape bidirectional)
+		(at 30.48 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "8815d688-5c76-5f63-9384-9dbc435a854c")
+	)
+	(hierarchical_label "V_SHIP_ON"
+		(shape bidirectional)
+		(at 30.48 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "ad494521-62c1-5cef-8f77-d62a6d11dac8")
+	)
+	(hierarchical_label "VSYS_SWITCHED"
+		(shape output)
+		(at 30.48 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "cfb59f43-d2ec-5470-9d62-e4ed1db9efbc")
+	)
+)

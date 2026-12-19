@@ -1,0 +1,231 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "665fa732-218b-51cc-80ef-14a803b207e6")
+	(paper "A2")
+	(title_block
+		(title "OpenRef Rev-A 04 audio_processor")
+		(date "2026-12-19")
+		(rev "0.1-interface-scaffold")
+		(company "OpenRef")
+		(comment 1 "NOT FOR FABRICATION - unresolved boundaries are explicitly open")
+	)
+	(lib_symbols)
+	(no_connect
+		(at 35.56 40.64)
+		(uuid "1f237abc-17eb-5290-afc9-3a9f677f5a2e")
+	)
+	(no_connect
+		(at 35.56 35.56)
+		(uuid "23b8a03d-dabd-55fc-9a1a-f3cc4f39f02c")
+	)
+	(no_connect
+		(at 35.56 60.96)
+		(uuid "2b53abf8-3f1a-5e0d-8b98-25dcb6d89912")
+	)
+	(no_connect
+		(at 35.56 50.8)
+		(uuid "2d4e3627-a388-598c-93d6-92e585ef99da")
+	)
+	(no_connect
+		(at 35.56 30.48)
+		(uuid "4b7fcb0e-a619-585a-8d77-2e3093a3c515")
+	)
+	(no_connect
+		(at 35.56 66.04)
+		(uuid "710fcf66-f3f4-5f7e-950a-c2b6806b2a0f")
+	)
+	(no_connect
+		(at 35.56 45.72)
+		(uuid "83c16293-4389-5d77-b07d-462a94f54ba3")
+	)
+	(no_connect
+		(at 35.56 25.4)
+		(uuid "e2937a4a-e68f-5913-a403-abf2edef5f84")
+	)
+	(no_connect
+		(at 35.56 55.88)
+		(uuid "e3662ea7-f472-5f91-9730-acb9545bce7e")
+	)
+	(wire
+		(pts
+			(xy 30.48 30.48) (xy 35.56 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a7c7751-46fb-52db-8a1d-4a22270e2af1")
+	)
+	(wire
+		(pts
+			(xy 30.48 66.04) (xy 35.56 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2680f449-b70f-5af4-9dfa-ddafc55ae777")
+	)
+	(wire
+		(pts
+			(xy 30.48 35.56) (xy 35.56 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "375e5a2b-9d08-56da-ad85-88b3bc7989c4")
+	)
+	(wire
+		(pts
+			(xy 30.48 25.4) (xy 35.56 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45c85a5a-dbb3-5f02-b9fd-3b5b3cfa4141")
+	)
+	(wire
+		(pts
+			(xy 30.48 40.64) (xy 35.56 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b7e153c-fb8c-54c6-abd8-24a20c70e352")
+	)
+	(wire
+		(pts
+			(xy 30.48 60.96) (xy 35.56 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8856f14f-aeb8-5e16-a5c9-be4d82de2c70")
+	)
+	(wire
+		(pts
+			(xy 30.48 50.8) (xy 35.56 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "998dd88b-40a6-5422-bc14-b10e440dc1d7")
+	)
+	(wire
+		(pts
+			(xy 30.48 45.72) (xy 35.56 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b08b7443-a70a-5516-89b9-e307f013152d")
+	)
+	(wire
+		(pts
+			(xy 30.48 55.88) (xy 35.56 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b51f35fa-6579-5356-9f9c-20c9a4b85d2b")
+	)
+	(hierarchical_label "AUD_COPI"
+		(shape input)
+		(at 30.48 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4e5e2e11-820d-5574-a0a0-aca8557a8853")
+	)
+	(hierarchical_label "AUD_CIPO"
+		(shape output)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "5dad73f8-3798-5e70-8af0-9054bc221745")
+	)
+	(hierarchical_label "AUD_CSN"
+		(shape input)
+		(at 30.48 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "6ba76643-fa52-5f1e-aed7-0a335db980f9")
+	)
+	(hierarchical_label "AUD_REQ_N"
+		(shape output)
+		(at 30.48 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "7296de60-5d29-59e9-8498-7e2d47ddb15c")
+	)
+	(hierarchical_label "RADIO_RESET_REQ_N"
+		(shape output)
+		(at 30.48 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "858e6006-2858-579e-aebb-b7e5e6a7df5b")
+	)
+	(hierarchical_label "AUD_RESET_N"
+		(shape input)
+		(at 30.48 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "8665c1c8-cdf9-5d6c-abef-45490e2ccaa5")
+	)
+	(hierarchical_label "AUDIO_EN"
+		(shape input)
+		(at 30.48 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "9519abe2-8108-523e-a09d-7672aaf102f9")
+	)
+	(hierarchical_label "AUD_SCLK"
+		(shape input)
+		(at 30.48 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "98e7f7c4-130a-58aa-a566-2c86c1766099")
+	)
+	(hierarchical_label "V_AUDIO"
+		(shape input)
+		(at 30.48 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "da8290e1-1312-5ee1-bb6a-d3831618bb15")
+	)
+)

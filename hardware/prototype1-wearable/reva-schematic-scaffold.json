@@ -1,0 +1,283 @@
+{
+  "document_id": "OR-HW-022",
+  "revision": 1,
+  "status": "hierarchical_interface_scaffold_not_fabrication_release",
+  "root_schematic": "kicad/kicad.kicad_sch",
+  "source_contracts": {
+    "electrical_interface_contract": {
+      "path": "hardware/prototype1-wearable/electrical-interface-contract.json",
+      "sha256": "b2a0c4a299aa5c1e093c1b263cc454a05aa96c7fecceabbec2efc86e4db88a84"
+    },
+    "schematic_connectivity": {
+      "path": "hardware/prototype1-wearable/schematic-connectivity.json",
+      "sha256": "2ee9073391492ef7a68ba516b0ebbcfff6bd3868bf54c089b9abc9a39064fddb"
+    }
+  },
+  "sheets": [
+    {
+      "id": "01",
+      "name": "pack_entry",
+      "path": "kicad/sheets/01_pack_entry.kicad_sch",
+      "interfaces": [
+        {
+          "name": "POWER_BUTTON_N",
+          "shape": "input"
+        },
+        {
+          "name": "SHIP_ENABLE",
+          "shape": "bidirectional"
+        },
+        {
+          "name": "SHIP_INT_N",
+          "shape": "output"
+        },
+        {
+          "name": "SHIP_KILL_N",
+          "shape": "input"
+        },
+        {
+          "name": "VBAT_PROTECTED",
+          "shape": "bidirectional"
+        },
+        {
+          "name": "VSYS_BLOCKED",
+          "shape": "output"
+        },
+        {
+          "name": "VSYS_SWITCHED",
+          "shape": "output"
+        },
+        {
+          "name": "V_ALWAYS_ON",
+          "shape": "output"
+        },
+        {
+          "name": "V_PACK_POLARIZED",
+          "shape": "bidirectional"
+        },
+        {
+          "name": "V_SHIP_ON",
+          "shape": "bidirectional"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "name": "power_sequence",
+      "path": "kicad/sheets/02_power_sequence.kicad_sch",
+      "interfaces": [
+        {
+          "name": "AUDIO_EN",
+          "shape": "output"
+        },
+        {
+          "name": "CODEC_MUTE_N",
+          "shape": "output"
+        },
+        {
+          "name": "RADIO_EN",
+          "shape": "output"
+        },
+        {
+          "name": "RADIO_RESET_N",
+          "shape": "output"
+        },
+        {
+          "name": "SHIP_INT_N",
+          "shape": "input"
+        },
+        {
+          "name": "SHIP_KILL_N",
+          "shape": "output"
+        },
+        {
+          "name": "VSYS_BLOCKED",
+          "shape": "input"
+        },
+        {
+          "name": "VSYS_SWITCHED",
+          "shape": "input"
+        },
+        {
+          "name": "V_ALWAYS_ON",
+          "shape": "input"
+        },
+        {
+          "name": "V_AUDIO",
+          "shape": "output"
+        },
+        {
+          "name": "V_CODEC",
+          "shape": "output"
+        },
+        {
+          "name": "V_RADIO",
+          "shape": "output"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "name": "radio_processor",
+      "path": "kicad/sheets/03_radio_processor.kicad_sch",
+      "interfaces": [
+        {
+          "name": "AUD_CIPO",
+          "shape": "input"
+        },
+        {
+          "name": "AUD_COPI",
+          "shape": "output"
+        },
+        {
+          "name": "AUD_CSN",
+          "shape": "output"
+        },
+        {
+          "name": "AUD_REQ_N",
+          "shape": "input"
+        },
+        {
+          "name": "AUD_RESET_N",
+          "shape": "output"
+        },
+        {
+          "name": "AUD_SCLK",
+          "shape": "output"
+        },
+        {
+          "name": "HAPTIC_EN",
+          "shape": "output"
+        },
+        {
+          "name": "RADIO_EN",
+          "shape": "input"
+        },
+        {
+          "name": "RADIO_RESET_N",
+          "shape": "input"
+        },
+        {
+          "name": "RADIO_RESET_REQ_N",
+          "shape": "input"
+        },
+        {
+          "name": "V_RADIO",
+          "shape": "input"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "name": "audio_processor",
+      "path": "kicad/sheets/04_audio_processor.kicad_sch",
+      "interfaces": [
+        {
+          "name": "AUDIO_EN",
+          "shape": "input"
+        },
+        {
+          "name": "AUD_CIPO",
+          "shape": "output"
+        },
+        {
+          "name": "AUD_COPI",
+          "shape": "input"
+        },
+        {
+          "name": "AUD_CSN",
+          "shape": "input"
+        },
+        {
+          "name": "AUD_REQ_N",
+          "shape": "output"
+        },
+        {
+          "name": "AUD_RESET_N",
+          "shape": "input"
+        },
+        {
+          "name": "AUD_SCLK",
+          "shape": "input"
+        },
+        {
+          "name": "RADIO_RESET_REQ_N",
+          "shape": "output"
+        },
+        {
+          "name": "V_AUDIO",
+          "shape": "input"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "name": "codec_headset",
+      "path": "kicad/sheets/05_codec_headset.kicad_sch",
+      "interfaces": [
+        {
+          "name": "CODEC_MUTE_N",
+          "shape": "input"
+        },
+        {
+          "name": "V_CODEC",
+          "shape": "input"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "name": "controls_status",
+      "path": "kicad/sheets/06_controls_status.kicad_sch",
+      "interfaces": [
+        {
+          "name": "HAPTIC_EN",
+          "shape": "input"
+        },
+        {
+          "name": "POWER_BUTTON_N",
+          "shape": "output"
+        },
+        {
+          "name": "VSYS_SWITCHED",
+          "shape": "input"
+        },
+        {
+          "name": "V_HAPTIC",
+          "shape": "bidirectional"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "name": "processor_link_test",
+      "path": "kicad/sheets/07_processor_link_test.kicad_sch",
+      "interfaces": [
+        {
+          "name": "V_AUDIO",
+          "shape": "input"
+        },
+        {
+          "name": "V_RADIO",
+          "shape": "input"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "name": "rf_boundary",
+      "path": "kicad/sheets/08_rf_boundary.kicad_sch",
+      "interfaces": []
+    }
+  ],
+  "open_boundary_count": 50,
+  "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
+  "release_blockers": [
+    "replace every explicit child-sheet open boundary with reviewed component-level circuitry",
+    "complete vendor reference passives, decoupling, clocks, magnetics, RF matching, and safe-state networks",
+    "resolve battery, headset, antenna, haptic, LED, and mechanical-interface selections",
+    "assign and independently review every symbol, footprint, manufacturer part, and do-not-populate option",
+    "pass clean ERC, connectivity comparison, PCB import, routed-board DRC, DFM, and release review"
+  ],
+  "coupon_assumption": "PW-05 is assumed successful for development; integrated-board ship-path verification remains required."
+}

@@ -1,0 +1,63 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "18f4a1fd-f9ad-58d1-8cae-ecce8677ed0c")
+	(paper "A2")
+	(title_block
+		(title "OpenRef Rev-A 05 codec_headset")
+		(date "2026-12-19")
+		(rev "0.1-interface-scaffold")
+		(company "OpenRef")
+		(comment 1 "NOT FOR FABRICATION - unresolved boundaries are explicitly open")
+	)
+	(lib_symbols)
+	(no_connect
+		(at 35.56 25.4)
+		(uuid "3ba94262-adec-502d-a891-a07e40325bac")
+	)
+	(no_connect
+		(at 35.56 30.48)
+		(uuid "8a48d950-0566-5179-98e8-ecaf43ed7f0c")
+	)
+	(wire
+		(pts
+			(xy 30.48 30.48) (xy 35.56 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ce5be6c-7d3b-51ad-bf46-b4079bebda37")
+	)
+	(wire
+		(pts
+			(xy 30.48 25.4) (xy 35.56 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fcdafe4c-6f69-5f4e-95c2-739f86d3176d")
+	)
+	(hierarchical_label "CODEC_MUTE_N"
+		(shape input)
+		(at 30.48 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "18232e07-0eb6-5988-8d68-cf99efa07a86")
+	)
+	(hierarchical_label "V_CODEC"
+		(shape input)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "3d799516-be08-56a0-bfe1-057762ed95dc")
+	)
+)

@@ -110,3 +110,8 @@ OR-HW-021 replaces the empty top-level PCB with a generated mechanical and
 placement scaffold. The scaffold remains explicitly non-fabricable until its
 eight-sheet schematic, vendor reference networks, unresolved interfaces,
 connectivity, routing, ERC/DRC, DFM, and release outputs are complete.
+
+OR-HW-022 replaces the empty top-level schematic with the controlled
+eight-sheet hierarchy. Its 50 explicit open boundaries are the capture work
+list. They are not ERC waivers: fabrication requires replacing them with
+reviewed circuitry and reaching a clean, independently reviewed ERC result.

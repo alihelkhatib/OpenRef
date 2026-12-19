@@ -1,0 +1,111 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "18c48782-9493-51c2-b1dc-1b5cd939d136")
+	(paper "A2")
+	(title_block
+		(title "OpenRef Rev-A 06 controls_status")
+		(date "2026-12-19")
+		(rev "0.1-interface-scaffold")
+		(company "OpenRef")
+		(comment 1 "NOT FOR FABRICATION - unresolved boundaries are explicitly open")
+	)
+	(lib_symbols)
+	(no_connect
+		(at 35.56 35.56)
+		(uuid "10c841cc-b7d1-57b8-bbdf-60d9078cb490")
+	)
+	(no_connect
+		(at 35.56 30.48)
+		(uuid "2e4a3d91-b1f1-5fbe-828e-c2fa0615fea1")
+	)
+	(no_connect
+		(at 35.56 40.64)
+		(uuid "b622e3ea-3ff1-5441-9e7b-91abf0d4422c")
+	)
+	(no_connect
+		(at 35.56 25.4)
+		(uuid "bdd5eb5b-3c06-5819-841c-47e9463d27da")
+	)
+	(wire
+		(pts
+			(xy 30.48 35.56) (xy 35.56 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "145308dc-fb93-5ca7-86d6-ba52f882ea24")
+	)
+	(wire
+		(pts
+			(xy 30.48 30.48) (xy 35.56 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "382f5371-5809-59cf-af01-cfe12377fa4a")
+	)
+	(wire
+		(pts
+			(xy 30.48 40.64) (xy 35.56 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8114749a-4233-5aa0-894e-4012d37a66ac")
+	)
+	(wire
+		(pts
+			(xy 30.48 25.4) (xy 35.56 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a306236a-706c-566f-a4f8-2a6c2006fca2")
+	)
+	(hierarchical_label "POWER_BUTTON_N"
+		(shape output)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "3d8c1907-fdd1-504e-9ffe-6012f3311ae1")
+	)
+	(hierarchical_label "V_HAPTIC"
+		(shape bidirectional)
+		(at 30.48 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "3e33cd03-c872-582e-8044-9b3df56fae58")
+	)
+	(hierarchical_label "HAPTIC_EN"
+		(shape input)
+		(at 30.48 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "80fc092d-4428-5983-b55f-5ffb53db81a2")
+	)
+	(hierarchical_label "VSYS_SWITCHED"
+		(shape input)
+		(at 30.48 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "dc4d28be-6575-5dfd-8ebc-0527de6e48cd")
+	)
+)

@@ -2,13 +2,965 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid b0d97e67-cbcc-4ebc-a281-7a1c5eeb0a46)
-	(paper "A4")
+	(uuid "033cd83d-6ee3-5306-aa30-cecb72b91fbf")
+	(paper "A2")
+	(title_block
+		(title "OpenRef Prototype 1 Rev-A Interface Scaffold")
+		(date "2026-12-19")
+		(rev "0.1-interface-scaffold")
+		(company "OpenRef")
+		(comment 1 "NOT FOR FABRICATION - unresolved boundaries are explicitly open")
+	)
 	(lib_symbols)
+	(no_connect
+		(at 20.32 226.06)
+		(uuid "0c97a89d-fe78-5212-86f6-666f0c9749a3")
+	)
+	(no_connect
+		(at 109.22 132.08)
+		(uuid "13f7ec87-a15c-59f2-9ed2-f5b8397ce0cf")
+	)
+	(no_connect
+		(at 229.87 121.92)
+		(uuid "180c4b48-12dc-5fe1-ad2f-d9673f607777")
+	)
+	(no_connect
+		(at 109.22 210.82)
+		(uuid "24c17b6e-694d-50e4-9ecd-d80e5a675834")
+	)
+	(no_connect
+		(at 109.22 142.24)
+		(uuid "293c514e-feca-598b-98ee-5db702886214")
+	)
+	(no_connect
+		(at 109.22 33.02)
+		(uuid "29a9b785-dfcd-5a8b-95f2-d2cbc1ae1e1f")
+	)
+	(no_connect
+		(at 109.22 48.26)
+		(uuid "2baf8b43-8624-5478-8edf-78bf8818bed9")
+	)
+	(no_connect
+		(at 109.22 43.18)
+		(uuid "2d82077e-438c-5a46-a8b2-844b9a46c33f")
+	)
+	(no_connect
+		(at 20.32 304.8)
+		(uuid "2f2a229c-87e5-51b1-85a1-44a3bce19570")
+	)
+	(no_connect
+		(at 140.97 121.92)
+		(uuid "34f7467c-680b-5a7b-8f98-dba74797161e")
+	)
+	(no_connect
+		(at 20.32 33.02)
+		(uuid "3817fb8f-da46-56d6-b137-de91b0fab9d1")
+	)
+	(no_connect
+		(at 20.32 309.88)
+		(uuid "39b5397b-e846-542c-8e43-3fcb18e27427")
+	)
+	(no_connect
+		(at 140.97 210.82)
+		(uuid "3c2f5812-d233-556e-aace-08b16efedaa5")
+	)
+	(no_connect
+		(at 140.97 33.02)
+		(uuid "4062e085-99b0-51fd-a19d-34297ca1816b")
+	)
+	(no_connect
+		(at 140.97 116.84)
+		(uuid "4e7f4ea9-479c-5710-87b4-1aa9ae608447")
+	)
+	(no_connect
+		(at 109.22 147.32)
+		(uuid "4f5504b7-f1f1-57d8-9efc-02866d189e1c")
+	)
+	(no_connect
+		(at 20.32 294.64)
+		(uuid "55ce5221-d347-5411-ad7e-a2c8f432f34b")
+	)
+	(no_connect
+		(at 109.22 116.84)
+		(uuid "5fbf6657-0c6f-5fe9-88fd-4a1188a87d13")
+	)
+	(no_connect
+		(at 140.97 205.74)
+		(uuid "61eb1594-9c74-5104-a00e-8a8457e4969f")
+	)
+	(no_connect
+		(at 109.22 137.16)
+		(uuid "656d283b-d67b-5985-bca2-6fe448f73ed1")
+	)
+	(no_connect
+		(at 229.87 116.84)
+		(uuid "65b1475c-10dc-5ac9-9c74-4b4b499ac0e8")
+	)
+	(no_connect
+		(at 20.32 27.94)
+		(uuid "65b9a917-2b34-5923-993a-441dc7243090")
+	)
+	(no_connect
+		(at 109.22 304.8)
+		(uuid "67708e9c-8461-5546-9f49-6126c781b9a2")
+	)
+	(no_connect
+		(at 109.22 294.64)
+		(uuid "7cd34c95-d1c1-51bd-af41-3987c798c20d")
+	)
+	(no_connect
+		(at 20.32 132.08)
+		(uuid "7e08d924-3606-5d51-9dea-36ba76c0e723")
+	)
+	(no_connect
+		(at 20.32 215.9)
+		(uuid "8264cf0b-418e-52f9-b40a-75a771f0ec49")
+	)
+	(no_connect
+		(at 140.97 27.94)
+		(uuid "83616215-baf6-5505-8f5b-a426e1ddbc02")
+	)
+	(no_connect
+		(at 109.22 63.5)
+		(uuid "883307c3-754c-569a-8f23-d9e9875dd20d")
+	)
+	(no_connect
+		(at 109.22 299.72)
+		(uuid "88ba624f-d682-565e-9a10-aed7ba4bfafe")
+	)
+	(no_connect
+		(at 109.22 205.74)
+		(uuid "8b40f2b4-7b5f-5e2e-962a-fec679633d6f")
+	)
+	(no_connect
+		(at 109.22 27.94)
+		(uuid "8dc4f55d-7473-5885-a10c-4bfb19eeaa7f")
+	)
+	(no_connect
+		(at 20.32 127)
+		(uuid "8e7859f7-6cb2-536f-b585-b94aac6b8c15")
+	)
+	(no_connect
+		(at 20.32 121.92)
+		(uuid "97d59e5f-47df-5be2-918d-18601d22515b")
+	)
+	(no_connect
+		(at 109.22 220.98)
+		(uuid "afafe8c0-f384-5fa8-91a5-c1ddd724bd58")
+	)
+	(no_connect
+		(at 109.22 53.34)
+		(uuid "b0aafe55-4f8d-5913-9c3f-62d69164a49e")
+	)
+	(no_connect
+		(at 20.32 231.14)
+		(uuid "b1fc2631-b1f2-5a48-9f74-f0ff62b798b7")
+	)
+	(no_connect
+		(at 109.22 127)
+		(uuid "b346a50f-5d2b-5750-bac8-390b5c873889")
+	)
+	(no_connect
+		(at 109.22 215.9)
+		(uuid "b3723749-071f-5f60-b71b-1bcb6afaf662")
+	)
+	(no_connect
+		(at 20.32 205.74)
+		(uuid "bd2c5321-2fac-5285-a285-330a7a1970cc")
+	)
+	(no_connect
+		(at 20.32 299.72)
+		(uuid "c1fb472b-0722-5664-ac78-56fa60010c03")
+	)
+	(no_connect
+		(at 109.22 226.06)
+		(uuid "c9331565-3201-5015-9b33-4893c264b632")
+	)
+	(no_connect
+		(at 20.32 116.84)
+		(uuid "cdffe353-1c01-5853-8dc7-0894e01f6c6a")
+	)
+	(no_connect
+		(at 109.22 121.92)
+		(uuid "dec73802-a709-5ea7-9255-bf37b2dd6018")
+	)
+	(no_connect
+		(at 109.22 152.4)
+		(uuid "dfee5e8c-9bbc-5e2f-b47c-fa4c88b77f69")
+	)
+	(no_connect
+		(at 20.32 314.96)
+		(uuid "e3698ba5-879b-5315-a729-212c2e75dc46")
+	)
+	(no_connect
+		(at 20.32 210.82)
+		(uuid "eb5c1ba1-0866-5a4a-99db-46309ac3047f")
+	)
+	(no_connect
+		(at 20.32 220.98)
+		(uuid "ed2460a3-3651-53e5-b270-8cad2c00fe14")
+	)
+	(no_connect
+		(at 109.22 38.1)
+		(uuid "f1907fd4-6991-5b1e-822a-50a7379843ab")
+	)
+	(no_connect
+		(at 109.22 58.42)
+		(uuid "f934ad09-697b-526f-b01b-252f338c3c07")
+	)
+	(no_connect
+		(at 20.32 320.04)
+		(uuid "f9ab1e2c-2657-596a-ab4c-79024cdb71dc")
+	)
+	(sheet
+		(at 140.97 109.22)
+		(size 88.9 69.85)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2d2bf8cc-dc52-5c82-9e31-8d9ca00e6363")
+		(property "Sheetname" "06_controls_status"
+			(at 140.97 108.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "sheets/06_controls_status.kicad_sch"
+			(at 140.97 179.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "HAPTIC_EN" input
+			(at 140.97 116.84 180)
+			(uuid "67d2031f-0f69-5d8b-b541-388398870ed2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "POWER_BUTTON_N" output
+			(at 229.87 116.84 0)
+			(uuid "1e99c387-1369-55ba-b6a8-b7250e108f2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "VSYS_SWITCHED" input
+			(at 140.97 121.92 180)
+			(uuid "afb60214-0944-5af5-a20b-a907cf6f6fcf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_HAPTIC" bidirectional
+			(at 229.87 121.92 0)
+			(uuid "3d153efb-e65d-54ac-9a19-f441c9c6550d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances)
+	)
+	(sheet
+		(at 140.97 198.12)
+		(size 88.9 69.85)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "32106a68-06f4-5669-896e-25428cb488fc")
+		(property "Sheetname" "07_processor_link_test"
+			(at 140.97 197.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "sheets/07_processor_link_test.kicad_sch"
+			(at 140.97 268.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_AUDIO" input
+			(at 140.97 205.74 180)
+			(uuid "f876db02-83b3-5ed6-8e73-5f1d3358d7da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_RADIO" input
+			(at 140.97 210.82 180)
+			(uuid "b67bd238-e1ab-55d1-bfac-b1663f984899")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances)
+	)
+	(sheet
+		(at 20.32 287.02)
+		(size 88.9 69.85)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "53f1761a-d049-5032-8c42-7cf2811b4875")
+		(property "Sheetname" "04_audio_processor"
+			(at 20.32 286.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "sheets/04_audio_processor.kicad_sch"
+			(at 20.32 357.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUDIO_EN" input
+			(at 20.32 294.64 180)
+			(uuid "64eb31e7-9126-5db1-ae11-c3f4aa138cd6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_CIPO" output
+			(at 109.22 294.64 0)
+			(uuid "3e0c0165-8e08-528f-948d-11b9e10d77d2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_COPI" input
+			(at 20.32 299.72 180)
+			(uuid "93b9b9bc-105e-581d-ba1d-f508173b0aa0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_CSN" input
+			(at 20.32 304.8 180)
+			(uuid "fb6860b9-db78-518a-8c5f-650574b481ac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_REQ_N" output
+			(at 109.22 299.72 0)
+			(uuid "cdd817d8-2542-5917-b3a4-12c6f3186337")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_RESET_N" input
+			(at 20.32 309.88 180)
+			(uuid "e0f8e7db-8afa-50bf-851d-cc23d1cd5ab3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_SCLK" input
+			(at 20.32 314.96 180)
+			(uuid "8951476a-a675-5c79-b626-7b1a77f06eaf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "RADIO_RESET_REQ_N" output
+			(at 109.22 304.8 0)
+			(uuid "4358a825-5e37-5ba9-bc2c-b06b63617db1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_AUDIO" input
+			(at 20.32 320.04 180)
+			(uuid "aa0760fa-5092-521c-9e5d-af19d54c3da1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances)
+	)
+	(sheet
+		(at 140.97 287.02)
+		(size 88.9 69.85)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5f455df8-dca3-5ec2-8e70-6ea05ac18552")
+		(property "Sheetname" "08_rf_boundary"
+			(at 140.97 286.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "sheets/08_rf_boundary.kicad_sch"
+			(at 140.97 357.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances)
+	)
+	(sheet
+		(at 20.32 109.22)
+		(size 88.9 69.85)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "73129262-725f-55ce-b122-dedef9b4021e")
+		(property "Sheetname" "02_power_sequence"
+			(at 20.32 108.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "sheets/02_power_sequence.kicad_sch"
+			(at 20.32 179.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUDIO_EN" output
+			(at 109.22 116.84 0)
+			(uuid "2e4370a4-e9dc-566a-90e1-85750ea37b2e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "CODEC_MUTE_N" output
+			(at 109.22 121.92 0)
+			(uuid "6b8dbbf1-cb55-5b22-8404-e541fd74a0c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "RADIO_EN" output
+			(at 109.22 127 0)
+			(uuid "b5e04c3b-cf11-5b66-9ab8-eb2c5b300daa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "RADIO_RESET_N" output
+			(at 109.22 132.08 0)
+			(uuid "0c4f8690-f0f6-5cbf-a3be-4af74ce73b0b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SHIP_INT_N" input
+			(at 20.32 116.84 180)
+			(uuid "cfdd3195-8f1a-5c67-ab99-5e98d34be42d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SHIP_KILL_N" output
+			(at 109.22 137.16 0)
+			(uuid "1867ba40-0728-5807-bc02-40c45b87de0d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "VSYS_BLOCKED" input
+			(at 20.32 121.92 180)
+			(uuid "55d0fb1b-bac2-52fd-aca2-20477f8565d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "VSYS_SWITCHED" input
+			(at 20.32 127 180)
+			(uuid "3e9c05b3-32e7-52f5-970a-a76edccdb082")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_ALWAYS_ON" input
+			(at 20.32 132.08 180)
+			(uuid "3c6ba2e6-9d18-5d8b-b3c3-17c1c71f894b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_AUDIO" output
+			(at 109.22 142.24 0)
+			(uuid "6780778e-cbba-535c-813b-315da6a18df5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_CODEC" output
+			(at 109.22 147.32 0)
+			(uuid "c6d8970e-8d3e-5545-8ba2-db95755c4e65")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_RADIO" output
+			(at 109.22 152.4 0)
+			(uuid "1474de98-b5f8-5dc6-8103-5577bfd1d45e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances)
+	)
+	(sheet
+		(at 20.32 198.12)
+		(size 88.9 69.85)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "956eee77-0039-587d-9e16-58a45da6505c")
+		(property "Sheetname" "03_radio_processor"
+			(at 20.32 197.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "sheets/03_radio_processor.kicad_sch"
+			(at 20.32 268.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_CIPO" input
+			(at 20.32 205.74 180)
+			(uuid "5ab0db01-62d2-5437-b65e-a7e0e089cbbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_COPI" output
+			(at 109.22 205.74 0)
+			(uuid "e7737014-5767-5a80-9d4b-189698ca1b07")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_CSN" output
+			(at 109.22 210.82 0)
+			(uuid "097ebb51-e080-57cb-8b8b-f1fc13203dd9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_REQ_N" input
+			(at 20.32 210.82 180)
+			(uuid "7f522c1d-64e1-57c5-b847-9eba4b941aeb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_RESET_N" output
+			(at 109.22 215.9 0)
+			(uuid "e0e62af2-9ce3-57db-8b35-f1bbf16529c0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "AUD_SCLK" output
+			(at 109.22 220.98 0)
+			(uuid "205c522b-98b6-5a89-9510-4d4b14ca3745")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "HAPTIC_EN" output
+			(at 109.22 226.06 0)
+			(uuid "d2f3a89d-afbc-58c2-b8d0-34bc269bd7b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "RADIO_EN" input
+			(at 20.32 215.9 180)
+			(uuid "6b970883-636a-5a11-b1b6-aabecde30fa4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "RADIO_RESET_N" input
+			(at 20.32 220.98 180)
+			(uuid "a8608ec6-6f30-5c83-8602-51bd0b384a6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "RADIO_RESET_REQ_N" input
+			(at 20.32 226.06 180)
+			(uuid "cf35da0d-6bd1-5396-a006-d1b7ba016161")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_RADIO" input
+			(at 20.32 231.14 180)
+			(uuid "1bfe4c92-92ee-530e-a389-7895ee21031e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances)
+	)
+	(sheet
+		(at 20.32 20.32)
+		(size 88.9 69.85)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b05b2492-741c-517d-948a-d9519ddc6af9")
+		(property "Sheetname" "01_pack_entry"
+			(at 20.32 19.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "sheets/01_pack_entry.kicad_sch"
+			(at 20.32 90.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "POWER_BUTTON_N" input
+			(at 20.32 27.94 180)
+			(uuid "37c3c6ea-3f24-5b91-800e-1f432007e30c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SHIP_ENABLE" bidirectional
+			(at 109.22 27.94 0)
+			(uuid "a69dadf7-740b-5a5f-b90e-d83d61895411")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SHIP_INT_N" output
+			(at 109.22 33.02 0)
+			(uuid "4083e373-7fc1-5e61-8b20-ac9c9a25a9e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SHIP_KILL_N" input
+			(at 20.32 33.02 180)
+			(uuid "6c8184cf-5f0c-5f73-af30-665a5713f47b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "VBAT_PROTECTED" bidirectional
+			(at 109.22 38.1 0)
+			(uuid "5a7431a0-5079-5b9c-b744-2b28fd153be9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "VSYS_BLOCKED" output
+			(at 109.22 43.18 0)
+			(uuid "5fd99b65-657c-5d26-b891-107a53040cd3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "VSYS_SWITCHED" output
+			(at 109.22 48.26 0)
+			(uuid "c3793df6-0bf9-549f-b872-bbd81a22077d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_ALWAYS_ON" output
+			(at 109.22 53.34 0)
+			(uuid "394f8b76-70f8-5e4f-bee7-7c231369af85")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_PACK_POLARIZED" bidirectional
+			(at 109.22 58.42 0)
+			(uuid "9c512667-dd15-53b4-bc5e-7a920c731be6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_SHIP_ON" bidirectional
+			(at 109.22 63.5 0)
+			(uuid "cf2cfc0c-d437-51b2-ad39-1421503d8fe2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances)
+	)
+	(sheet
+		(at 140.97 20.32)
+		(size 88.9 69.85)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f7d43d74-d49c-5a8e-b090-51b3baefdc9a")
+		(property "Sheetname" "05_codec_headset"
+			(at 140.97 19.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "sheets/05_codec_headset.kicad_sch"
+			(at 140.97 90.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "CODEC_MUTE_N" input
+			(at 140.97 27.94 180)
+			(uuid "fb4ce523-9d81-5166-b19c-c621bceebe2b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_CODEC" input
+			(at 140.97 33.02 180)
+			(uuid "81bf99a0-02b4-5e1d-b711-3faffb018162")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

@@ -1,0 +1,303 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "0b56fc7c-685c-5118-8df2-eb35c36e7f37")
+	(paper "A2")
+	(title_block
+		(title "OpenRef Rev-A 02 power_sequence")
+		(date "2026-12-19")
+		(rev "0.1-interface-scaffold")
+		(company "OpenRef")
+		(comment 1 "NOT FOR FABRICATION - unresolved boundaries are explicitly open")
+	)
+	(lib_symbols)
+	(no_connect
+		(at 35.56 50.8)
+		(uuid "0fee7dbb-7104-57aa-8d4a-24b40a56b11b")
+	)
+	(no_connect
+		(at 35.56 25.4)
+		(uuid "1659a900-dc01-588c-8a74-6c6ac69af4b2")
+	)
+	(no_connect
+		(at 35.56 40.64)
+		(uuid "3c193ffa-2a60-5f70-a3ba-0a326436dac0")
+	)
+	(no_connect
+		(at 35.56 45.72)
+		(uuid "48615199-999a-55f3-85a8-bb8abe4b80bd")
+	)
+	(no_connect
+		(at 35.56 66.04)
+		(uuid "6e010835-90ed-5b89-abd6-b203363e5b67")
+	)
+	(no_connect
+		(at 35.56 71.12)
+		(uuid "97c43a78-6557-5c84-adc1-a8f59545b97e")
+	)
+	(no_connect
+		(at 35.56 55.88)
+		(uuid "98264003-3cc2-5240-a801-53448637b0c4")
+	)
+	(no_connect
+		(at 35.56 81.28)
+		(uuid "a06720c9-ee49-58fa-820f-97cfe30d2d1e")
+	)
+	(no_connect
+		(at 35.56 30.48)
+		(uuid "c391fe4b-a33f-5155-9a4e-fbfff2d24e78")
+	)
+	(no_connect
+		(at 35.56 35.56)
+		(uuid "d747be25-dad4-501b-ad5a-d6ba6fe60cfc")
+	)
+	(no_connect
+		(at 35.56 60.96)
+		(uuid "e43cb41c-73a5-54f8-bc97-b55469f38e30")
+	)
+	(no_connect
+		(at 35.56 76.2)
+		(uuid "f1b62f24-54a7-5b72-aadc-5d3f0bdc16b2")
+	)
+	(wire
+		(pts
+			(xy 30.48 81.28) (xy 35.56 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d218ec0-0ee1-52a4-b9db-f10f99168eb5")
+	)
+	(wire
+		(pts
+			(xy 30.48 35.56) (xy 35.56 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1dcfdb42-2bb0-59a6-bf01-6e733c13872a")
+	)
+	(wire
+		(pts
+			(xy 30.48 66.04) (xy 35.56 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28ef1dc6-4f22-5f8e-9c63-df76f0cb5059")
+	)
+	(wire
+		(pts
+			(xy 30.48 60.96) (xy 35.56 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84efceb4-7577-5f7f-8702-70ae8cfa7689")
+	)
+	(wire
+		(pts
+			(xy 30.48 76.2) (xy 35.56 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91127021-f43c-5282-bc24-d0a7aeaa236f")
+	)
+	(wire
+		(pts
+			(xy 30.48 71.12) (xy 35.56 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab5bf96d-d1e2-5701-97b2-8b9e625d9ff7")
+	)
+	(wire
+		(pts
+			(xy 30.48 45.72) (xy 35.56 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b872b7ab-3608-530c-b772-cb24bea85c75")
+	)
+	(wire
+		(pts
+			(xy 30.48 25.4) (xy 35.56 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2a0c848-1203-5ff5-83a5-fabc04e493f3")
+	)
+	(wire
+		(pts
+			(xy 30.48 30.48) (xy 35.56 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9d3435d-8279-5663-9699-a64c183f037f")
+	)
+	(wire
+		(pts
+			(xy 30.48 50.8) (xy 35.56 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef9fd58c-2331-549d-acb9-ba8c700d4864")
+	)
+	(wire
+		(pts
+			(xy 30.48 55.88) (xy 35.56 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7918a63-e0bb-5d72-b594-c4c2862c603f")
+	)
+	(wire
+		(pts
+			(xy 30.48 40.64) (xy 35.56 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7c6e58f-4fc1-5e04-8d48-fd982655545a")
+	)
+	(hierarchical_label "V_RADIO"
+		(shape output)
+		(at 30.48 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "090674e5-a508-5c26-9f25-e3d88a35739b")
+	)
+	(hierarchical_label "V_AUDIO"
+		(shape output)
+		(at 30.48 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "098ee249-7c2e-5098-a9c6-38487cc44208")
+	)
+	(hierarchical_label "V_ALWAYS_ON"
+		(shape input)
+		(at 30.48 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "20e00a29-4b34-5acb-86e7-72c4c546fb7e")
+	)
+	(hierarchical_label "VSYS_SWITCHED"
+		(shape input)
+		(at 30.48 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "235d9649-74cc-5edc-9d48-3285c17e1463")
+	)
+	(hierarchical_label "SHIP_KILL_N"
+		(shape output)
+		(at 30.48 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "3fbead00-8568-50b8-b49a-2a2d2f7c4c99")
+	)
+	(hierarchical_label "CODEC_MUTE_N"
+		(shape output)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "54c7f64a-56c4-5473-8eb1-f22f4dfc8b02")
+	)
+	(hierarchical_label "RADIO_EN"
+		(shape output)
+		(at 30.48 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "5576e0af-8c89-5545-a860-15afc6fca533")
+	)
+	(hierarchical_label "VSYS_BLOCKED"
+		(shape input)
+		(at 30.48 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "6a069346-cd41-57d8-98ff-6207f997bb65")
+	)
+	(hierarchical_label "AUDIO_EN"
+		(shape output)
+		(at 30.48 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "6bb73b2f-b58f-5e67-99cd-78f5155b0806")
+	)
+	(hierarchical_label "RADIO_RESET_N"
+		(shape output)
+		(at 30.48 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "981ef1b0-8e5d-58b2-ac6d-17944f5924d8")
+	)
+	(hierarchical_label "SHIP_INT_N"
+		(shape input)
+		(at 30.48 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "c1646c9e-0b71-5616-a6e1-6463c5a84c03")
+	)
+	(hierarchical_label "V_CODEC"
+		(shape output)
+		(at 30.48 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "e1906706-6688-5951-918d-856473938375")
+	)
+)

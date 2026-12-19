@@ -1,0 +1,279 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "014d930a-be21-5a50-b8cd-a57998db97b1")
+	(paper "A2")
+	(title_block
+		(title "OpenRef Rev-A 03 radio_processor")
+		(date "2026-12-19")
+		(rev "0.1-interface-scaffold")
+		(company "OpenRef")
+		(comment 1 "NOT FOR FABRICATION - unresolved boundaries are explicitly open")
+	)
+	(lib_symbols)
+	(no_connect
+		(at 35.56 66.04)
+		(uuid "067d0e46-28cc-500f-b932-88d678932045")
+	)
+	(no_connect
+		(at 35.56 71.12)
+		(uuid "0d1a49c3-70fd-52ae-8737-50cc7f595d87")
+	)
+	(no_connect
+		(at 35.56 25.4)
+		(uuid "0f953570-48b5-5093-b6e9-82ffec48646c")
+	)
+	(no_connect
+		(at 35.56 76.2)
+		(uuid "15ba2c31-7b70-593d-b151-20539f91815e")
+	)
+	(no_connect
+		(at 35.56 35.56)
+		(uuid "20ae9163-9150-5ed8-8850-d379a8146fd6")
+	)
+	(no_connect
+		(at 35.56 60.96)
+		(uuid "3d09df2c-e15f-50a8-ad10-7d364bbd126b")
+	)
+	(no_connect
+		(at 35.56 45.72)
+		(uuid "7b655bee-254e-52cf-9451-ef619928b3d3")
+	)
+	(no_connect
+		(at 35.56 50.8)
+		(uuid "8ec8d82d-fc38-50c2-b6ac-652b210e28cd")
+	)
+	(no_connect
+		(at 35.56 55.88)
+		(uuid "a01e4b4f-9ae0-5b65-9013-3490e06ef312")
+	)
+	(no_connect
+		(at 35.56 40.64)
+		(uuid "bc2cb708-7cdd-5646-8aac-fbb445270005")
+	)
+	(no_connect
+		(at 35.56 30.48)
+		(uuid "cccf6aad-5975-54b8-b5d2-2bdfc833599e")
+	)
+	(wire
+		(pts
+			(xy 30.48 50.8) (xy 35.56 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f7be058-15f2-57c4-8b54-e437161a3355")
+	)
+	(wire
+		(pts
+			(xy 30.48 45.72) (xy 35.56 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e6ff976-f92e-5bf9-860c-0715756dbd25")
+	)
+	(wire
+		(pts
+			(xy 30.48 30.48) (xy 35.56 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75e64e71-90e5-5e9b-8a12-2579dca99a3d")
+	)
+	(wire
+		(pts
+			(xy 30.48 60.96) (xy 35.56 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76d1744b-7d30-5fd4-8191-065b80a083be")
+	)
+	(wire
+		(pts
+			(xy 30.48 76.2) (xy 35.56 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c9bcce1-c142-5e69-8088-0e1b0370f112")
+	)
+	(wire
+		(pts
+			(xy 30.48 35.56) (xy 35.56 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cb70b55-045a-5c50-858b-044b8dccf8fb")
+	)
+	(wire
+		(pts
+			(xy 30.48 71.12) (xy 35.56 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95595f39-d684-57da-9a7c-c26077786425")
+	)
+	(wire
+		(pts
+			(xy 30.48 55.88) (xy 35.56 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a323820-a75d-5122-8f5f-246aae45ce38")
+	)
+	(wire
+		(pts
+			(xy 30.48 25.4) (xy 35.56 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a148521d-3846-5fae-9f4a-3c2e0a173570")
+	)
+	(wire
+		(pts
+			(xy 30.48 40.64) (xy 35.56 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be0ebb02-4893-5b56-a84e-2cfee38f0bc5")
+	)
+	(wire
+		(pts
+			(xy 30.48 66.04) (xy 35.56 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebd6c2d4-901d-5fec-be39-5a98309d1e4e")
+	)
+	(hierarchical_label "RADIO_EN"
+		(shape input)
+		(at 30.48 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "01b1ce8f-4508-5292-92e3-c5f66435433b")
+	)
+	(hierarchical_label "RADIO_RESET_N"
+		(shape input)
+		(at 30.48 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "04a88677-dabd-5867-9847-5e6969a69c27")
+	)
+	(hierarchical_label "HAPTIC_EN"
+		(shape output)
+		(at 30.48 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "19bfcda2-a285-584e-ae1a-3b7f63d7a795")
+	)
+	(hierarchical_label "AUD_CIPO"
+		(shape input)
+		(at 30.48 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "59d471e4-e105-51f7-b6ce-3142009552c7")
+	)
+	(hierarchical_label "AUD_CSN"
+		(shape output)
+		(at 30.48 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "886c6050-6b61-59dc-be0c-40b62a1a80c6")
+	)
+	(hierarchical_label "RADIO_RESET_REQ_N"
+		(shape input)
+		(at 30.48 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "8b1a7b61-ce44-5d2f-bf80-e3d810e88cf7")
+	)
+	(hierarchical_label "V_RADIO"
+		(shape input)
+		(at 30.48 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "c1462b89-7110-5678-9bd2-84150b6bdcd1")
+	)
+	(hierarchical_label "AUD_COPI"
+		(shape output)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "c4366707-5bc7-5a70-8668-ae0986a4d9e6")
+	)
+	(hierarchical_label "AUD_RESET_N"
+		(shape output)
+		(at 30.48 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "cd871319-32e0-5d70-bd17-be4c75143034")
+	)
+	(hierarchical_label "AUD_SCLK"
+		(shape output)
+		(at 30.48 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "d27b709c-ebd8-5e13-a8b8-d238a9f85f0c")
+	)
+	(hierarchical_label "AUD_REQ_N"
+		(shape input)
+		(at 30.48 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "fd941cf4-ca1d-564a-a52f-d9553ac2d850")
+	)
+)
