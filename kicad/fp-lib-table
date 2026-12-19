@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "OpenRef")(type "KiCad")(uri "${KIPRJMOD}/OpenRef.pretty")(options "")(descr "Rev A local land patterns"))
+)

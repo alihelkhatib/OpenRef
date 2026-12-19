@@ -7,7 +7,8 @@ I = "SHIP_INT_N"
 B = "POWER_BUTTON_N"
 V = "VBAT_PROTECTED"
 G = "GND"
-BOUND = {P, S, K, E, I, B, V}
+SYS = "VSYS_BLOCKED"
+BOUND = {P, S, K, E, I, B, V, SYS}
 SHARED = {G, B}
 CAPTURED = {"01": BOUND | SHARED, "06": SHARED}
 CONTROLS = {"SW2": ("POWER KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
@@ -25,6 +26,10 @@ PARTS = {
              (G, K, "TMR", G, "PB_FILT", P, E, I), 34, 30, 0),
     "U102": ("TPS22919DCKR", "Package_TO_SOT_SMD:SOT-363_SC-70-6",
              (P, G, E, None, "QOD", S), 40, 26, 0),
+    "U103": ("TPS259470LRPWR", "OpenRef:TI_RPW0010A_VQFN-HR-10_2x2mm",
+             ("UVLO", "OVLO", "AUXOFF_N", "FLT_N", S, SYS, "DVDT", G, "ILM", "ITIMER"),
+             35, 41, 0),
+    "C109": ("10u", "Capacitor_SMD:C_0805_2012Metric", (SYS, G), 36.5, 44, 0),
 }
 for ref, value, a, b, x, y, angle in [
     ("R101", "100k", "Q_GATE", G, 28, 23, 0),
@@ -38,6 +43,16 @@ for ref, value, a, b, x, y, angle in [
     ("C103", "100n", P, G, 38, 30, -90),
     ("C104", "1u", P, G, 37, 23, 0),
     ("C105", "1u", S, G, 42, 23, 0),
+    ("C106", "1u", S, G, 33, 44, 180),
+    ("C107", "3.3n", "DVDT", G, 39, 42, 0),
+    ("C108", "10n", "ITIMER", G, 37, 38, 0),
+    ("R108", "160k", S, "UVLO", 31.5, 39, 0),
+    ("R109", "120k", "UVLO", G, 33, 36.5, 0),
+    ("R110", "332k", S, "OVLO", 29, 41, 0),
+    ("R111", "110k", "OVLO", G, 25, 41, 180),
+    ("R112", "4.42k", "ILM", G, 39.5, 40, 0),
+    ("R113", "100k", SYS, "FLT_N", 29, 45, 0),
+    ("R114", "100k", SYS, "AUXOFF_N", 29, 43, 0),
 ]:
     lib = "Resistor" if ref.startswith("R") else "Capacitor"
     PARTS[ref] = (value, f"{lib}_SMD:{ref[0]}_0603_1608Metric", (a, b), x, y, angle)
@@ -45,6 +60,7 @@ for ref, value, a, b, x, y, angle in [
 for i, (net, x, y) in enumerate([
     (V, 30.5, 23), (G, 32.5, 23), (P, 32, 27), (E, 40, 28.5), (S, 45, 23),
     (K, 28, 31), (I, 35, 27), ("KILL_GATE", 22, 30), (B, 42, 33),
+    (SYS, 35.5, 46), ("FLT_N", 31.5, 46),
 ]):
     PARTS[f"TP{101+i}"] = (net, PAD, (net,), x, y, 0)
 
@@ -72,7 +88,7 @@ def route(start, goal, blocked, via_blocked):
                 continue
             a, b = x+dx, y+dy
             nxt = a, b, z ^ via
-            if not (211 <= a <= 465 and 211 <= b <= 347) or nxt in blocked:
+            if not (211 <= a <= 465 and 211 <= b <= 485) or nxt in blocked:
                 continue
             d = g + (60 if via else 1)
             if d < cost.get(nxt, 100000):
@@ -86,29 +102,46 @@ def place_power(board, add, pcb):
     from math import ceil
     groups, obstacles = {}, []
     for ref, (value, footprint, nets, x, y, angle) in PARTS.items():
-        fp = add(board, ref, value, *footprint.split(":"), x, y, rotation=angle)
+        if ref == "U103":
+            from generate_ship_path_coupon import make_rpw
+            fp = make_rpw(board)
+            fp.SetReference(ref)
+            fp.SetValue(value)
+            fp.SetPosition(pcb.VECTOR2I_MM(x, y))
+            board.Add(fp)
+        else:
+            fp = add(board, ref, value, *footprint.split(":"), x, y, rotation=angle)
         fp.Reference().SetVisible(False)
         for i, name in enumerate(nets, 1):
             pad = fp.FindPadByNumber(str(i))
             pos = pad.GetPosition()
-            center = round(pos.x/100000), round(pos.y/100000), 0
+            center = (pos.x+50000)//100000, (pos.y+50000)//100000, 0
             box = pad.GetBoundingBox()
             obstacles.append((name, center, ceil(box.GetWidth()/200000), ceil(box.GetHeight()/200000)))
             if name:
                 groups.setdefault(name, []).append((center, pad))
-                if ref.startswith("U"):
+                if ref == "U103":
+                    dx = -1 if i < 5 else 1 if i > 6 else 0
+                    dy = int(dx == 0)
+                    obstacles.append((name, (center[0]+dx*8, center[1]+dy*8, 0),
+                                      abs(dx)*5, dy*5))
+                if ref in ("U101", "U102"):
                     sign = 1 if center[0] > x*10 else -1
                     obstacles.append((name, (center[0]+sign*8, center[1], 0), 5, 1))
     obstacles.append((None, (235,235,0), 15, 15))
-    for name in [V, E, I, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]:
+    obstacles.extend([(None, (280,370,0), 19,19), (None,(420,370,0),19,19),
+                      (None,(445,330,1),15,5), (None,(440,330,0),4,4)])
+    for name in [V, E, I, "UVLO", "OVLO", "ILM", "ITIMER", "DVDT", "AUXOFF_N", "FLT_N",
+                 SYS, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]:
         net = pcb.NETINFO_ITEM(board, net_path(name))
         board.Add(net)
-        width = 0.3 if name in (V, P, S, G) else 0.2
+        width = 0.3 if name in (V, P, S, G, SYS) else 0.2
         blocked, no_via = set(), set()
         for other, (x,y,z), w,h in obstacles:
             for a in range(x-w-5, x+w+6):
                 for b in range(y-h-5, y+h+6):
-                    if not (w == 5 and h == 1):
+                    if not (max(w,h) == 5 and min(w,h) <= 1) and (
+                            other != name or max(w,h) >= 3):
                         no_via.add((a,b))
                     if other != name and abs(a-x)<=w+2 and abs(b-y)<=h+2:
                         blocked.add((a,b,z))

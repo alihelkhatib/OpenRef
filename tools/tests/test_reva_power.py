@@ -14,7 +14,7 @@ def test_coupon_pin_map_and_values():
     names = dict(VBAT="VBAT_PROTECTED", V_SHIP_IN="V_PACK_POLARIZED",
                  V_SHIP_OUT="V_SHIP_ON", V_SHIP_ON_CTRL="SHIP_ENABLE",
                  PB_RAW="POWER_BUTTON_N", INT_N="SHIP_INT_N", KILL="SHIP_KILL_N",
-                 Q1_GATE="Q_GATE")
+                 Q1_GATE="Q_GATE", VSYS="VSYS_BLOCKED")
     for ref, value, _, pins in coupon:
         key = ref[0] + str(100 + int(ref[1:])) if ref[1:].isdigit() else ""
         if key not in PARTS:

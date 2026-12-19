@@ -27,7 +27,7 @@ def uid(key):
 def symbols():
     font = '(effects (font (size 1 1)))'
     library = []
-    for count in (1, 2, 3, 4, 6, 8):
+    for count in (1, 2, 3, 4, 6, 8, 10):
         name = f"Port{count}"
         pins = " ".join(
             f'(pin passive line (at -5.08 {-i*2.54} 0) (length 2.54) '
