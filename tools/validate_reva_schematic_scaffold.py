@@ -30,9 +30,9 @@ except ModuleNotFoundError:  # Direct `python tools/...` execution.
 
 
 if __package__:
-    from .reva_power import BOUND
+    from .reva_power import CAPTURED
 else:
-    from reva_power import BOUND
+    from reva_power import CAPTURED
 
 
 def digest(path: Path) -> str:
@@ -87,7 +87,7 @@ def validate(manifest_path: Path = MANIFEST) -> list[str]:
                 errors.append(f"sheet {sheet_id} lacks hierarchical label {name}")
             if f'(pin "{name}"' not in root_text:
                 errors.append(f"root sheet lacks hierarchical pin {name} for sheet {sheet_id}")
-        remaining = len(expected[sheet_id]) - (len(BOUND) if sheet_id == "01" else 0)
+        remaining = len(expected[sheet_id]) - len(CAPTURED.get(sheet_id, set()))
         if text.count("(no_connect") < remaining:
             errors.append(f"sheet {sheet_id} does not explicitly mark every open boundary")
         open_count += remaining

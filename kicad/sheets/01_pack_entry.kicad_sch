@@ -890,15 +890,15 @@
 		)
 	)
 	(no_connect
-		(at 35.56 55.88)
+		(at 35.56 60.96)
 		(uuid "19f25255-7055-56be-a1cd-be55678e9ebd")
 	)
 	(no_connect
-		(at 35.56 60.96)
+		(at 35.56 66.04)
 		(uuid "56fc8885-779c-5083-888b-89c2f1dd8ba3")
 	)
 	(no_connect
-		(at 35.56 50.8)
+		(at 35.56 55.88)
 		(uuid "949a5879-1c77-5ed6-99de-d313396e5716")
 	)
 	(no_connect
@@ -907,7 +907,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 50.8) (xy 35.56 50.8)
+			(xy 30.48 55.88) (xy 35.56 55.88)
 		)
 		(stroke
 			(width 0)
@@ -917,7 +917,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 30.48) (xy 35.56 30.48)
+			(xy 30.48 35.56) (xy 35.56 35.56)
 		)
 		(stroke
 			(width 0)
@@ -933,11 +933,21 @@
 			(width 0)
 			(type default)
 		)
+		(uuid "42dc5df7-c5ec-597a-841a-c2dd613a6305")
+	)
+	(wire
+		(pts
+			(xy 30.48 30.48) (xy 35.56 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "5028f8b7-ebe0-51b1-8c09-9a9c96d2eb2c")
 	)
 	(wire
 		(pts
-			(xy 30.48 35.56) (xy 35.56 35.56)
+			(xy 30.48 40.64) (xy 35.56 40.64)
 		)
 		(stroke
 			(width 0)
@@ -947,7 +957,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 66.04) (xy 35.56 66.04)
+			(xy 30.48 71.12) (xy 35.56 71.12)
 		)
 		(stroke
 			(width 0)
@@ -957,7 +967,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 60.96) (xy 35.56 60.96)
+			(xy 30.48 66.04) (xy 35.56 66.04)
 		)
 		(stroke
 			(width 0)
@@ -967,7 +977,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 71.12) (xy 35.56 71.12)
+			(xy 30.48 76.2) (xy 35.56 76.2)
 		)
 		(stroke
 			(width 0)
@@ -977,7 +987,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 55.88) (xy 35.56 55.88)
+			(xy 30.48 60.96) (xy 35.56 60.96)
 		)
 		(stroke
 			(width 0)
@@ -987,7 +997,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 45.72) (xy 35.56 45.72)
+			(xy 30.48 50.8) (xy 35.56 50.8)
 		)
 		(stroke
 			(width 0)
@@ -997,7 +1007,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 40.64) (xy 35.56 40.64)
+			(xy 30.48 45.72) (xy 35.56 45.72)
 		)
 		(stroke
 			(width 0)
@@ -1034,6 +1044,16 @@
 			(justify right bottom)
 		)
 		(uuid "0c17426d-9622-56f1-88f5-a2d1e1cb5cd5")
+	)
+	(label "GND"
+		(at 35.56 25.4 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "107084bc-24f5-5eef-abf8-b19f5d0e19a4")
 	)
 	(label "V_PACK_POLARIZED"
 		(at 248.92 104.14 180)
@@ -1096,7 +1116,7 @@
 		(uuid "310b768c-8504-517a-ace5-bb63951af192")
 	)
 	(label "POWER_BUTTON_N"
-		(at 35.56 25.4 0)
+		(at 35.56 30.48 0)
 		(effects
 			(font
 				(size 1 1)
@@ -1116,7 +1136,7 @@
 		(uuid "385f2b2e-1f85-574c-8102-5467c3f11a5d")
 	)
 	(label "SHIP_KILL_N"
-		(at 35.56 40.64 0)
+		(at 35.56 45.72 0)
 		(effects
 			(font
 				(size 1 1)
@@ -1186,7 +1206,7 @@
 		(uuid "49c6d49d-31bf-56ca-9aa3-8e245c48211e")
 	)
 	(label "SHIP_INT_N"
-		(at 35.56 35.56 0)
+		(at 35.56 40.64 0)
 		(effects
 			(font
 				(size 1 1)
@@ -1286,7 +1306,7 @@
 		(uuid "76096f9e-2ed0-55d5-bb06-1a88b1baad23")
 	)
 	(label "V_SHIP_ON"
-		(at 35.56 71.12 0)
+		(at 35.56 76.2 0)
 		(effects
 			(font
 				(size 1 1)
@@ -1416,7 +1436,7 @@
 		(uuid "a743b0b8-c455-5ff9-b988-ee6a088079ed")
 	)
 	(label "V_PACK_POLARIZED"
-		(at 35.56 66.04 0)
+		(at 35.56 71.12 0)
 		(effects
 			(font
 				(size 1 1)
@@ -1496,7 +1516,7 @@
 		(uuid "c91dd52f-69b2-5734-b49c-5ccb9425638f")
 	)
 	(label "SHIP_ENABLE"
-		(at 35.56 30.48 0)
+		(at 35.56 35.56 0)
 		(effects
 			(font
 				(size 1 1)
@@ -1506,7 +1526,7 @@
 		(uuid "cda4ff46-33c6-55ed-b14f-40c1d5036498")
 	)
 	(label "VBAT_PROTECTED"
-		(at 35.56 45.72 0)
+		(at 35.56 50.8 0)
 		(effects
 			(font
 				(size 1 1)
@@ -1577,7 +1597,7 @@
 	)
 	(hierarchical_label "V_ALWAYS_ON"
 		(shape output)
-		(at 30.48 60.96 0)
+		(at 30.48 66.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1587,7 +1607,7 @@
 	)
 	(hierarchical_label "SHIP_KILL_N"
 		(shape input)
-		(at 30.48 40.64 0)
+		(at 30.48 45.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1595,9 +1615,19 @@
 		)
 		(uuid "0c8e79fc-5b1f-5e89-9eaa-a7adb5a555f0")
 	)
+	(hierarchical_label "GND"
+		(shape bidirectional)
+		(at 30.48 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "0f0f30ea-b2cd-5a72-97e9-f7769a8d2216")
+	)
 	(hierarchical_label "VSYS_BLOCKED"
 		(shape output)
-		(at 30.48 50.8 0)
+		(at 30.48 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1607,7 +1637,7 @@
 	)
 	(hierarchical_label "VBAT_PROTECTED"
 		(shape bidirectional)
-		(at 30.48 45.72 0)
+		(at 30.48 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1617,7 +1647,7 @@
 	)
 	(hierarchical_label "SHIP_ENABLE"
 		(shape bidirectional)
-		(at 30.48 30.48 0)
+		(at 30.48 35.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1627,7 +1657,7 @@
 	)
 	(hierarchical_label "SHIP_INT_N"
 		(shape output)
-		(at 30.48 35.56 0)
+		(at 30.48 40.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1637,7 +1667,7 @@
 	)
 	(hierarchical_label "POWER_BUTTON_N"
 		(shape input)
-		(at 30.48 25.4 0)
+		(at 30.48 30.48 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1647,7 +1677,7 @@
 	)
 	(hierarchical_label "V_PACK_POLARIZED"
 		(shape bidirectional)
-		(at 30.48 66.04 0)
+		(at 30.48 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1657,7 +1687,7 @@
 	)
 	(hierarchical_label "V_SHIP_ON"
 		(shape bidirectional)
-		(at 30.48 71.12 0)
+		(at 30.48 76.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1667,7 +1697,7 @@
 	)
 	(hierarchical_label "VSYS_SWITCHED"
 		(shape output)
-		(at 30.48 55.88 0)
+		(at 30.48 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)

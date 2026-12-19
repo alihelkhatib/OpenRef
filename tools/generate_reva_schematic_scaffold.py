@@ -103,6 +103,9 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
                 shape = "input"
             interfaces[sheet_id][path["net"]] = shape
 
+    for sheet_id in ("01", "06"):
+        interfaces[sheet_id]["GND"] = "bidirectional"
+
     return {
         sheet_id: [
             {"name": name, "shape": shape}
@@ -113,28 +116,32 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
 
 
 if __package__:
-    from .reva_power import PARTS, BOUND
+    from .reva_power import PARTS, CAPTURED, CONTROLS, SHARED
 else:
-    from reva_power import PARTS, BOUND
+    from reva_power import PARTS, CAPTURED, CONTROLS, SHARED
 
 
 def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[str, str]]) -> str:
     sheet_id = sheet["id"]
     file_uuid = stable_uuid(f"file/sheet/{sheet_id}")
     lines = header(file_uuid, f"OpenRef Rev-A {sheet_id} {sheet['name']}", str(int(sheet_id) + 1))
-    if sheet_id in ("01", "05"):
+    if sheet_id in ("01", "05", "06"):
         if __package__:
             from .reva_headset import schematic
         else:
             from reva_headset import schematic
-        schematic(lines, f"/{root_uuid}/{sheet_uuid}", *([PARTS] if sheet_id == "01" else []))
+        path = f"/{root_uuid}/{sheet_uuid}"
+        if sheet_id == "05":
+            schematic(lines, path)
+        else:
+            schematic(lines, path, PARTS if sheet_id == "01" else CONTROLS)
     for index, pin in enumerate(pins):
         y = 25.4 + index * 5.08
         label_uuid = stable_uuid(f"sheet/{sheet_id}/label/{pin['name']}")
         wire_uuid = stable_uuid(f"sheet/{sheet_id}/wire/{pin['name']}")
         nc_uuid = stable_uuid(f"sheet/{sheet_id}/open/{pin['name']}")
         endpoint = f"(no_connect (at 35.56 {y:.2f}) (uuid {nc_uuid}))"
-        if sheet_id == "01" and pin["name"] in BOUND:
+        if pin["name"] in CAPTURED.get(sheet_id, set()):
             endpoint = (f'(label "{pin["name"]}" (at 35.56 {y:.2f} 0) '
                         f'(effects (font (size 1 1)) (justify left bottom)) (uuid {nc_uuid}))')
         lines.extend([
@@ -224,7 +231,12 @@ def render_root(contract: dict, interfaces: dict[str, list[dict[str, str]]]) -> 
                 pin_y = y + 7.62 + right_index * 5.08
                 right_index += 1
             nc_uuid = stable_uuid(f"root/sheet/{sheet_id}/open/{pin['name']}")
-            lines.append(f"  (no_connect (at {pin_x:.2f} {pin_y:.2f}) (uuid {nc_uuid}))")
+            if pin["name"] in SHARED:
+                direction = 180 if pin["shape"] == "input" else 0
+                lines.append(f'(label "{pin["name"]}" (at {pin_x:.2f} {pin_y:.2f} {direction}) '
+                             f'(effects (font (size 1 1)) (justify left bottom)) (uuid {nc_uuid}))')
+            else:
+                lines.append(f"  (no_connect (at {pin_x:.2f} {pin_y:.2f}) (uuid {nc_uuid}))")
     lines.extend([
         "  (sheet_instances",
         '    (path "/" (page "1"))',
@@ -287,7 +299,7 @@ def generate(kicad_cli: str | None = None) -> None:
             }
             for sheet in contract["sheets"]
         ],
-        "open_boundary_count": sum(len(pins) for pins in interfaces.values()) - len(BOUND),
+        "open_boundary_count": sum(map(len, interfaces.values())) - sum(map(len, CAPTURED.values())),
         "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
         "release_blockers": [
             "replace every explicit child-sheet open boundary with reviewed component-level circuitry",

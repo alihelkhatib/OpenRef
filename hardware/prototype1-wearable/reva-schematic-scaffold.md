@@ -14,8 +14,10 @@ hierarchy that can be populated sheet by sheet.
 
 Sheet 05 includes the harness and passive test sections from
 `tools/reva_headset.py`. Sheet 01 connects seven local interfaces through
-`tools/reva_power.py`. Root pins still terminate at no-connect markers.
-KiCad ERC reports 43 `label_dangling` errors. Those errors are the executable
+`tools/reva_power.py`. Sheet 06 SW2 now connects to the sheet 01 button
+filter through POWER_BUTTON_N and GND on the root sheet. The existing
+KSC6xxJ switch envelope needs verification against the intended KSC222JLFS.
+KiCad ERC reports 42 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 

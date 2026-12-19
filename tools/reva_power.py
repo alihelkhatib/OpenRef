@@ -8,6 +8,14 @@ B = "POWER_BUTTON_N"
 V = "VBAT_PROTECTED"
 G = "GND"
 BOUND = {P, S, K, E, I, B, V}
+SHARED = {G, B}
+CAPTURED = {"01": BOUND | SHARED, "06": SHARED}
+CONTROLS = {"SW2": ("POWER KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
+                    (B, G), 67, 74, 90)}
+
+
+def net_path(name):
+    return ("/" if name in SHARED else "/01_pack_entry/") + name
 PAD = "TestPoint:TestPoint_Pad_D1.0mm"
 SOT = "Package_TO_SOT_SMD:SOT-23"
 PARTS = {
@@ -93,7 +101,7 @@ def place_power(board, add, pcb):
                     obstacles.append((name, (center[0]+sign*8, center[1], 0), 5, 1))
     obstacles.append((None, (235,235,0), 15, 15))
     for name in [V, E, I, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]:
-        net = pcb.NETINFO_ITEM(board, "/01_pack_entry/" + name)
+        net = pcb.NETINFO_ITEM(board, net_path(name))
         board.Add(net)
         width = 0.3 if name in (V, P, S, G) else 0.2
         blocked, no_via = set(), set()
@@ -138,3 +146,32 @@ def place_power(board, add, pcb):
                     item.SetWidth(pcb.FromMM(width))
                 item.SetNet(net)
                 board.Add(item)
+    route_button(board, pcb)
+
+
+def route_button(board, pcb):
+    switch = board.FindFootprintByReference("SW2")
+    for pad in switch.Pads():
+        name = CONTROLS["SW2"][2][int(pad.GetNumber())-1]
+        pad.SetNet(board.FindNet(net_path(name)))
+    for name, back, front in [
+        (B, [(44,33),(47,33),(63,49),(63,70)], [[(42,33),(44,33)],[(63,70),(64.1,71.1),(65,71.1),(65,76.9)]]),
+        (G, [(41.6,23),(43,21.6),(62,21.6),(69,28.6),(69,69)], [[(69,69),(69,71.1),(69,76.9)]]),
+    ]:
+        net = board.FindNet(net_path(name))
+        for x, y in ([back[0], back[-1]] if name == B else [back[-1]]):
+            via = pcb.PCB_VIA(board)
+            via.SetPosition(pcb.VECTOR2I_MM(x, y))
+            via.SetWidth(600000)
+            via.SetDrill(300000)
+            via.SetNet(net)
+            board.Add(via)
+        for path in [back, *front]:
+            for a,b in zip(path, path[1:]):
+                track = pcb.PCB_TRACK(board)
+                track.SetStart(pcb.VECTOR2I_MM(*a))
+                track.SetEnd(pcb.VECTOR2I_MM(*b))
+                track.SetLayer(pcb.B_Cu if path is back else pcb.F_Cu)
+                track.SetWidth(250000)
+                track.SetNet(net)
+                board.Add(track)

@@ -20,6 +20,10 @@
       "path": "kicad/sheets/01_pack_entry.kicad_sch",
       "interfaces": [
         {
+          "name": "GND",
+          "shape": "bidirectional"
+        },
+        {
           "name": "POWER_BUTTON_N",
           "shape": "input"
         },
@@ -231,6 +235,10 @@
       "path": "kicad/sheets/06_controls_status.kicad_sch",
       "interfaces": [
         {
+          "name": "GND",
+          "shape": "bidirectional"
+        },
+        {
           "name": "HAPTIC_EN",
           "shape": "input"
         },
@@ -270,7 +278,7 @@
       "interfaces": []
     }
   ],
-  "open_boundary_count": 43,
+  "open_boundary_count": 42,
   "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
   "release_blockers": [
     "replace every explicit child-sheet open boundary with reviewed component-level circuitry",
