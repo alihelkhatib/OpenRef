@@ -15,7 +15,14 @@ isolators, primary regulators, and control-switch package envelopes.
 
 Sheet 05 has local routing for J501, R501–503 and TP501–509. See
 [ICD-001](../../docs/interfaces/ICD-001-headset.md) for the fixture mapping.
-The processor, protection, codec and mute circuits still lack routing.
+Sheet 01 carries the coupon reverse FET, LTC2955-1, TPS22919, KILL FET,
+pulls and capacitors as a locally routed two-layer study. TP101 through TP109
+expose battery input, local ground, polarized input, enable, switched output,
+KILL, interrupt, KILL gate and button respectively. U102 pin 4 stays open.
+The controller and FET symbols use passive pin blocks, so ERC cannot check
+pin direction. Ground still needs a return plane and current paths need
+width, via, transient and thermal review before energizing. The eFuse,
+processor, codec and mute circuits still lack routing.
 Generating Gerbers from it is prohibited.
 
 Regenerate it with KiCad 10's bundled Python (replace the example install

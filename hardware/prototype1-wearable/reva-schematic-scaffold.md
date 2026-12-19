@@ -13,9 +13,9 @@ OR-HW-005 and OR-HW-008. This replaces the empty schematic with a native KiCad
 hierarchy that can be populated sheet by sheet.
 
 Sheet 05 includes the harness and passive test sections from
-`tools/reva_headset.py`. The active circuits remain open. Each of the 50 child-sheet
-boundaries terminates at an explicit no-connect marker. KiCad ERC therefore
-reports exactly 50 `label_dangling` errors. Those errors are the executable
+`tools/reva_headset.py`. Sheet 01 connects seven local interfaces through
+`tools/reva_power.py`. Root pins still terminate at no-connect markers.
+KiCad ERC reports 43 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 
@@ -38,8 +38,8 @@ after normalization with the same KiCad version.
 
 ## Capture Sequence
 
-1. Populate sheet 01 with the assumed-successful ship topology and the
-   remaining pack-entry protection. Repeat its safety cases on the integrated
+1. Complete sheet 01 with the downstream eFuse, system switch and pack
+   interconnect. Repeat the assumed-successful coupon cases on the integrated
    board; the planning assumption is not coupon evidence.
 2. Populate sheet 02 with always-on supervision, domain regulators, sequencing,
    current links, and test points.
@@ -56,7 +56,7 @@ power ownership, footprints, and purchasing identity are captured and reviewed.
 
 ## Release Gate
 
-Fabrication remains prohibited until all 50 open boundaries are replaced by
+Fabrication remains prohibited until all open boundaries are replaced by
 reviewed circuitry, ERC has no unexplained violations, all symbols and
 footprints are independently checked, PCB connectivity imports cleanly, and
 the remaining battery, headset, antenna, haptic, LED, stackup, DFM, assembly,

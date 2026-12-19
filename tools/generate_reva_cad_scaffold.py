@@ -132,6 +132,8 @@ def generate() -> None:
 
     from reva_headset import place
     place(board, add_footprint, pcbnew)
+    from reva_power import place_power
+    place_power(board, add_footprint, pcbnew)
     text(board, "NOT ROUTED - NOT FOR FABRICATION", 46, 81, size=1.1)
     text(board, "TOP / HEADSET", 40, 21.5, pcbnew.Dwgs_User, 0.8)
     text(board, "BOTTOM / ANTENNA", 38, 104.5, pcbnew.Dwgs_User, 0.8)

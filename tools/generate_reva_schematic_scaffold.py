@@ -112,23 +112,33 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
     }
 
 
+if __package__:
+    from .reva_power import PARTS, BOUND
+else:
+    from reva_power import PARTS, BOUND
+
+
 def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[str, str]]) -> str:
     sheet_id = sheet["id"]
     file_uuid = stable_uuid(f"file/sheet/{sheet_id}")
     lines = header(file_uuid, f"OpenRef Rev-A {sheet_id} {sheet['name']}", str(int(sheet_id) + 1))
-    if sheet_id == "05":
+    if sheet_id in ("01", "05"):
         if __package__:
             from .reva_headset import schematic
         else:
             from reva_headset import schematic
-        schematic(lines, f"/{root_uuid}/{sheet_uuid}")
+        schematic(lines, f"/{root_uuid}/{sheet_uuid}", *([PARTS] if sheet_id == "01" else []))
     for index, pin in enumerate(pins):
         y = 25.4 + index * 5.08
         label_uuid = stable_uuid(f"sheet/{sheet_id}/label/{pin['name']}")
         wire_uuid = stable_uuid(f"sheet/{sheet_id}/wire/{pin['name']}")
         nc_uuid = stable_uuid(f"sheet/{sheet_id}/open/{pin['name']}")
+        endpoint = f"(no_connect (at 35.56 {y:.2f}) (uuid {nc_uuid}))"
+        if sheet_id == "01" and pin["name"] in BOUND:
+            endpoint = (f'(label "{pin["name"]}" (at 35.56 {y:.2f} 0) '
+                        f'(effects (font (size 1 1)) (justify left bottom)) (uuid {nc_uuid}))')
         lines.extend([
-            f"  (no_connect (at 35.56 {y:.2f}) (uuid {nc_uuid}))",
+            endpoint,
             f"  (wire (pts (xy 30.48 {y:.2f}) (xy 35.56 {y:.2f}))",
             "    (stroke (width 0) (type default))",
             f"    (uuid {wire_uuid})",
@@ -277,7 +287,7 @@ def generate(kicad_cli: str | None = None) -> None:
             }
             for sheet in contract["sheets"]
         ],
-        "open_boundary_count": sum(len(pins) for pins in interfaces.values()),
+        "open_boundary_count": sum(len(pins) for pins in interfaces.values()) - len(BOUND),
         "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
         "release_blockers": [
             "replace every explicit child-sheet open boundary with reviewed component-level circuitry",

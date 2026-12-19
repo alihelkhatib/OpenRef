@@ -27,7 +27,7 @@ def uid(key):
 def symbols():
     font = '(effects (font (size 1 1)))'
     library = []
-    for count in (1, 2, 4):
+    for count in (1, 2, 3, 4, 6, 8):
         name = f"Port{count}"
         pins = " ".join(
             f'(pin passive line (at -5.08 {-i*2.54} 0) (length 2.54) '
@@ -40,11 +40,13 @@ def symbols():
     return " ".join(library)
 
 
-def schematic(lines, path):
+def schematic(lines, path, parts=PARTS):
     font = '(effects (font (size 1 1)))'
     lines[-1] = "(lib_symbols " + symbols() + ")"
-    for i, (ref, (value, footprint, nets, *_)) in enumerate(PARTS.items()):
+    for i, (ref, (value, footprint, nets, *_)) in enumerate(parts.items()):
         x, y = 76.2 + 50.8*(i%3), 63.5 + 20.32*(i//3)
+        if parts is not PARTS:
+            x, y = 101.6 + 76.2*(i%4), 91.44 + 33.02*(i//4)
         lines.append(f'''(symbol (lib_id "OpenRef:Port{len(nets)}") (at {x} {y} 0)
           (unit 1) (in_bom yes) (on_board yes) (uuid {uid(ref)})
           (property "Reference" "{ref}" (at {x} {y-2.54} 0) {font})
@@ -54,6 +56,9 @@ def schematic(lines, path):
             lines.append(f'(pin "{j+1}" (uuid {uid(ref+":"+str(j))}))')
         lines.append(f'(instances (project "kicad" (path "{path}" (reference "{ref}") (unit 1)))))')
         for j, net in enumerate(nets):
+            if net is None:
+                lines.append(f'(no_connect (at {x-5.08:.2f} {y+j*2.54:.2f}) (uuid {uid(ref+"NC")}))')
+                continue
             lines.append(f'(label "{net}" (at {x-5.08:.2f} {y+j*2.54:.2f} 180) '
                          f'(effects (font (size 1 1)) (justify right bottom)) (uuid {uid(ref+net)}))')
 
