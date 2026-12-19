@@ -233,7 +233,7 @@
       "function": "system_load_switch",
       "primary_mpn": "TPS22919DCKR",
       "manufacturer": "Texas Instruments",
-      "package": "SOT-23-5",
+      "package": "SC-70-6",
       "status_observed": "active",
       "interface": "VSYS_BLOCKED to VSYS_SWITCHED; second TPS22919 instance enabled only by always-on safety logic",
       "electrical_limit": "1.6-5.5 V, 1.5 A, 90 milliohm typical, 8 uA typical on-state and 0.002 uA typical shutdown",

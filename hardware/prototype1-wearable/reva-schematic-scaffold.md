@@ -13,11 +13,11 @@ OR-HW-005 and OR-HW-008. This replaces the empty schematic with a native KiCad
 hierarchy that can be populated sheet by sheet.
 
 Sheet 05 includes the harness and passive test sections from
-`tools/reva_headset.py`. Sheet 01 connects eight contract interfaces through
+`tools/reva_headset.py`. Sheet 01 connects ten contract interfaces locally through
 `tools/reva_power.py`. Sheet 06 SW2 now connects to the sheet 01 button
 filter through POWER_BUTTON_N and GND on the root sheet. The existing
 KSC6xxJ switch envelope needs verification against the intended KSC222JLFS.
-KiCad ERC reports 41 `label_dangling` errors. Those errors are the executable
+KiCad ERC reports 39 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 
@@ -40,7 +40,7 @@ after normalization with the same KiCad version.
 
 ## Capture Sequence
 
-1. Complete sheet 01 with the system switch and pack
+1. Complete sheet 01 with the polarized pack
    interconnect. Repeat the assumed-successful coupon cases on the integrated
    board; the planning assumption is not coupon evidence.
 2. Populate sheet 02 with always-on supervision, domain regulators, sequencing,

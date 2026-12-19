@@ -8,7 +8,9 @@ B = "POWER_BUTTON_N"
 V = "VBAT_PROTECTED"
 G = "GND"
 SYS = "VSYS_BLOCKED"
-BOUND = {P, S, K, E, I, B, V, SYS}
+RUN = "VSYS_SWITCHED"
+AON = "V_ALWAYS_ON"
+BOUND = {P, S, K, E, I, B, V, SYS, RUN, AON}
 SHARED = {G, B}
 CAPTURED = {"01": BOUND | SHARED, "06": SHARED}
 CONTROLS = {"SW2": ("POWER KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
@@ -20,6 +22,15 @@ def net_path(name):
 PAD = "TestPoint:TestPoint_Pad_D1.0mm"
 SOT = "Package_TO_SOT_SMD:SOT-23"
 PARTS = {
+    "U104": ("TPS22919DCKR", "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+             (SYS, G, "SYSTEM_EN", None, None, "RUN_RAW"), 41.5, 45, 0),
+    "R115": ("100k", "Resistor_SMD:R_0603_1608Metric", ("SYSTEM_EN", G), 40, 47.5, 0),
+    "R116": ("0R_LINK", "Resistor_SMD:R_0603_1608Metric", ("RUN_RAW", RUN), 44.5, 46, -90),
+    "R117": ("0R_LINK", "Resistor_SMD:R_0603_1608Metric", (SYS, AON), 26.5, 47.5, 180),
+    "C110": ("1u", "Capacitor_SMD:C_0603_1608Metric", ("RUN_RAW", G), 44.5, 42.5, 0),
+    "TP112": ("SYSTEM_EN", PAD, ("SYSTEM_EN",), 37.5, 47.5, 0),
+    "TP113": (RUN, PAD, (RUN,), 46.5, 48, 0),
+    "TP114": (AON, PAD, (AON,), 23.5, 46, 0),
     "Q101": ("DMP2035U-7", SOT, ("Q_GATE", P, V), 29, 26, 0),
     "Q102": ("2N7002K-7", SOT, ("KILL_GATE", G, K), 25, 31, 0),
     "U101": ("LTC2955ITS8-1", "Package_TO_SOT_SMD:TSOT-23-8",
@@ -125,17 +136,17 @@ def place_power(board, add, pcb):
                     dy = int(dx == 0)
                     obstacles.append((name, (center[0]+dx*8, center[1]+dy*8, 0),
                                       abs(dx)*5, dy*5))
-                if ref in ("U101", "U102"):
+                if ref in ("U101", "U102", "U104"):
                     sign = 1 if center[0] > x*10 else -1
                     obstacles.append((name, (center[0]+sign*8, center[1], 0), 5, 1))
     obstacles.append((None, (235,235,0), 15, 15))
     obstacles.extend([(None, (280,370,0), 19,19), (None,(420,370,0),19,19),
                       (None,(445,330,1),15,5), (None,(440,330,0),4,4)])
     for name in [V, E, I, "UVLO", "OVLO", "ILM", "ITIMER", "DVDT", "AUXOFF_N", "FLT_N",
-                 SYS, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]:
+                 "SYSTEM_EN", RUN, "RUN_RAW", AON, SYS, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]:
         net = pcb.NETINFO_ITEM(board, net_path(name))
         board.Add(net)
-        width = 0.3 if name in (V, P, S, G, SYS) else 0.2
+        width = 0.3 if name in (V, P, S, G, SYS, RUN, "RUN_RAW", AON) else 0.2
         blocked, no_via = set(), set()
         for other, (x,y,z), w,h in obstacles:
             for a in range(x-w-5, x+w+6):

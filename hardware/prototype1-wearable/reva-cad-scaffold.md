@@ -24,7 +24,13 @@ pin direction. Ground still needs a return plane and current paths need
 width, via, transient and thermal review before energizing. U103 uses the
 coupon RPW0010A footprint in OpenRef.pretty. TP110 exposes VSYS_BLOCKED
 and TP111 exposes FLT_N. Confirm divider thresholds, fault behavior, ILM
-and startup timing on the integrated board. The
+and startup timing on the integrated board.
+
+U104 is the second TPS22919DCKR (SC70-6). QOD is open for evaluation.
+R115 holds SYSTEM_EN low pending the hardware safety latch. TP112 monitors
+enable. R116 and R117 are removable 0 ohm links to TP113 (VSYS_SWITCHED)
+and TP114 (V_ALWAYS_ON). Verify link current ratings and inrush before use.
+The
 processor, codec and mute circuits still lack routing.
 Generating Gerbers from it is prohibited.
 
