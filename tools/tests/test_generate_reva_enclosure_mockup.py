@@ -14,6 +14,8 @@ def test_repository_mockup_is_valid_and_explicitly_provisional():
     data = parameters()
     assert validate(data) == []
     output = render(data)
+    assert "if ($preview) proxies();" in output
+    assert "outer[2]-wall" in output
     assert "NOT A TOOLING OR ENCLOSURE RELEASE" in output
     assert "cube([52.0,86.0,1.6])" in output
     assert "cube([35.0,41.0,9.2])" in output

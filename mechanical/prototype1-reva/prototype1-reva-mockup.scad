@@ -3,7 +3,7 @@
 $fn = 48;
 outer = [55.0, 90.0, 25.0];
 wall = 1.2;
-radius = 4.0;
+radius = 2.0;
 
 module rounded_box(size, r) {
   hull() for (xx=[r,size[0]-r], yy=[r,size[1]-r])
@@ -12,7 +12,7 @@ module rounded_box(size, r) {
 
 module shell() {
   difference() {
-    rounded_box(outer, radius);
+    rounded_box([outer[0],outer[1],outer[2]-wall], radius);
     translate([wall,wall,wall])
       rounded_box([outer[0]-2*wall,outer[1]-2*wall,outer[2]], radius-wall);
     // Top headset/cable exit.
@@ -42,5 +42,5 @@ module proxies() {
 }
 
 color("orange",0.35) shell();
-proxies();
+if ($preview) proxies();
 color("gray",0.5) translate([outer[0]+10,0,0]) rear_cover();

@@ -4,7 +4,7 @@
   "status": "provisional_fit_check_not_tooling_release",
   "outer_mm": [55.0, 90.0, 25.0],
   "wall_mm": 1.2,
-  "corner_radius_mm": 4.0,
+  "corner_radius_mm": 2.0,
   "pcb_mm": [52.0, 86.0, 1.6],
   "pcb_edge_clearance_mm": 0.3,
   "battery_proxy_mm": [35.0, 41.0, 9.2],

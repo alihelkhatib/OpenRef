@@ -31,7 +31,7 @@ def validate(data: dict) -> list[str]:
             errors.append(f"PCB does not fit inside enclosure on axis {axis}")
     battery = data.get("battery_proxy_mm", [])
     gap = data.get("pcb_to_battery_gap_mm", 0)
-    if len(battery) != 3 or pcb[2] + gap + battery[2] > outer[2] - 2 * wall:
+    if len(battery) != 3 or 0.8 + pcb[2] + gap + battery[2] > outer[2] - 2 * wall:
         errors.append("PCB and battery proxy do not fit in enclosure depth")
     if data.get("clip", {}).get("included") is not False:
         errors.append("clip must remain excluded until physical inputs are recorded")
@@ -69,7 +69,7 @@ module rounded_box(size, r) {{
 
 module shell() {{
   difference() {{
-    rounded_box(outer, radius);
+    rounded_box([outer[0],outer[1],outer[2]-wall], radius);
     translate([wall,wall,wall])
       rounded_box([outer[0]-2*wall,outer[1]-2*wall,outer[2]], radius-wall);
     // Top headset/cable exit.
@@ -99,7 +99,7 @@ module proxies() {{
 }}
 
 color("orange",0.35) shell();
-proxies();
+if ($preview) proxies();
 color("gray",0.5) translate([outer[0]+10,0,0]) rear_cover();
 '''
 
