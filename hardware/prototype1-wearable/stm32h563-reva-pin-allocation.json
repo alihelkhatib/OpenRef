@@ -17,7 +17,7 @@
       "GPDMA1_Channel2": "GPDMA1_REQUEST_SPI1_TX",
       "GPDMA1_Channel3": "GPDMA1_REQUEST_SPI1_RX"
     },
-    "safe_state": "CODEC_RESET_N low and HW_MUTE_N low until rails, clocks, codec configuration, accessory state, and calibrated ceiling are valid"
+    "safe_state": "CODEC_RESET_N is a board power request. Hold mute low through power-up, codec configuration, accessory checks and ceiling verification."
   },
   "pins": [
     {"pin": "PE2", "signal": "SAI1_MCLK_A", "peripheral": "SAI1", "af": 6, "direction": "output", "reset_owner": "hardware pulldown", "required": false},
@@ -35,7 +35,7 @@
     {"pin": "PB8", "signal": "CODEC_I2C_SCL", "peripheral": "I2C1", "af": 4, "direction": "open_drain_bidirectional", "reset_owner": "pullup to V_CODEC; isolation prevents back-power", "required": true},
     {"pin": "PB9", "signal": "CODEC_I2C_SDA", "peripheral": "I2C1", "af": 4, "direction": "open_drain_bidirectional", "reset_owner": "pullup to V_CODEC; isolation prevents back-power", "required": true},
     {"pin": "PB0", "signal": "CODEC_IRQ_N", "peripheral": "GPIO_EXTI", "af": null, "direction": "input", "reset_owner": "pullup to V_AUDIO through domain-safe interface", "required": true},
-    {"pin": "PD0", "signal": "CODEC_RESET_N", "peripheral": "GPIO", "af": null, "direction": "open_drain_output", "reset_owner": "hardware pulldown at codec", "required": true},
+    {"pin": "PD0", "signal": "CODEC_RESET_N", "peripheral": "GPIO", "af": null, "direction": "open_drain_output", "reset_owner": "external power sequencer holds CODEC_EN low until authorized, V_AUDIO pullup on request side only", "required": true},
     {"pin": "PD1", "signal": "CODEC_MUTE_REQUEST_N", "peripheral": "GPIO", "af": null, "direction": "open_drain_output", "reset_owner": "always-on logic dominates low", "required": true},
     {"pin": "PC0", "signal": "MIC_BIAS_SENSE", "peripheral": "ADC1", "af": null, "direction": "analog_input", "reset_owner": "high impedance with series protection", "required": true},
     {"pin": "PB1", "signal": "POWER_FAULT_N", "peripheral": "GPIO_EXTI", "af": null, "direction": "input", "reset_owner": "always-on open-drain fault source", "required": true},

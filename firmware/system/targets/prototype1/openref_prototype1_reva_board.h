@@ -82,6 +82,7 @@ typedef struct {
     openref_reva_logical_gate_fn set_radio_tx_permit;
     openref_watchdog_configure_fn configure_watchdog;
     openref_watchdog_feed_fn feed_watchdog;
+    bool (*codec_power_good)(void *context);
     void *context;
 } openref_prototype1_reva_backend_t;
 

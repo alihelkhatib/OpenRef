@@ -63,12 +63,13 @@ the codec over I2C, then calls
 enabled before both stages pass; reasserting reset or invalidating the
 configuration first mutes playback.
 
-OR-HW-015 currently calls `CODEC_RESET_N` an open-drain output but also assigns
-a hardware pulldown at the codec. That combination has no defined high-driving
-owner in the repository. The release operation therefore requires GPIO
-readback and fails closed on a board that cannot reach high. Schematic review
-must identify the domain-safe pullup or change the driving policy before the
-BSP can produce audio on final hardware.
+The [TAC5111 pin table](https://www.ti.com/lit/ds/symlink/tac5111.pdf)
+has no dedicated reset input. The legacy PD0 name `CODEC_RESET_N` denotes a
+request to the board power sequencer. Releasing PD0 alone cannot authorize
+power. The sequencer must default off even when PD0 floats. Its implementation
+and rail monitoring are pending. Supply `codec_power_good` from independent
+rail feedback. GPIO readback alone cannot confirm either supply. After rail
+loss restart sequencing and verify codec registers again before playback.
 
 Use `openref_watchdog_driver` as the only path to the target hardware-watchdog
 feed operation. Register every communication-critical task with its portable

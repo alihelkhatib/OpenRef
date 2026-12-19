@@ -9,7 +9,8 @@ static bool backend_valid(openref_prototype1_reva_backend_t backend)
         backend.read_gpio != NULL && backend.sample_inputs != NULL &&
         backend.set_voice_admission != NULL &&
         backend.set_radio_tx_permit != NULL &&
-        backend.configure_watchdog != NULL && backend.feed_watchdog != NULL;
+        backend.configure_watchdog != NULL && backend.feed_watchdog != NULL &&
+        backend.codec_power_good != NULL;
 }
 
 static void increment_saturating(uint32_t *value)
@@ -122,8 +123,12 @@ bool openref_prototype1_reva_board_init(
 static bool sample_inputs(void *context, openref_prototype1_inputs_t *inputs)
 {
     openref_prototype1_reva_board_t *board = context;
-    return board->initialized &&
-        board->backend.sample_inputs(board->backend.context, inputs);
+    if (board->codec_configuration_valid &&
+        !board->backend.codec_power_good(board->backend.context)) {
+        attempt_safe_state(board);
+        return false;
+    }
+    return board->initialized && board->backend.sample_inputs(board->backend.context, inputs);
 }
 
 static bool set_voice(void *context, bool enabled)
@@ -144,7 +149,11 @@ static bool set_playback(void *context, bool enabled)
     openref_prototype1_reva_board_t *board = context;
     if (!board->initialized ||
         (enabled && (!board->codec_reset_released ||
-                     !board->codec_configuration_valid))) {
+                     !board->codec_configuration_valid ||
+                     !board->backend.codec_power_good(board->backend.context)))) {
+        if (board->initialized && board->codec_configuration_valid) {
+            attempt_safe_state(board);
+        }
         increment_saturating(&board->actuation_failures);
         return false;
     }
@@ -239,7 +248,8 @@ bool openref_prototype1_reva_codec_set_configuration_valid(
     if (board == NULL || !board->initialized) {
         return false;
     }
-    if (valid && (!board->codec_reset_released || board->playback_enabled)) {
+    if (valid && (!board->codec_reset_released || board->playback_enabled ||
+                  !board->backend.codec_power_good(board->backend.context))) {
         return false;
     }
     if (valid) {

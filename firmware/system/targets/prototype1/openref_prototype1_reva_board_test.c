@@ -13,6 +13,7 @@ typedef struct {
     bool voice_enabled;
     bool network_enabled;
     bool fail_write;
+    bool rail_lost;
     openref_reva_pin_t fail_pin;
 } fixture_t;
 
@@ -84,6 +85,11 @@ static bool feed_watchdog(void *context)
     return true;
 }
 
+static bool codec_power_good(void *context)
+{
+    return !((fixture_t *)context)->rail_lost;
+}
+
 static openref_prototype1_reva_backend_t make_backend(fixture_t *fixture)
 {
     openref_prototype1_reva_backend_t backend = {
@@ -95,6 +101,7 @@ static openref_prototype1_reva_backend_t make_backend(fixture_t *fixture)
         set_network,
         configure_watchdog,
         feed_watchdog,
+        codec_power_good,
         fixture,
     };
     return backend;
@@ -212,6 +219,24 @@ static void test_configuration_invalidation_uses_reset_fallback(void)
 
 int main(void)
 {
+    fixture_t fixture = {0};
+    openref_prototype1_reva_board_t board;
+    openref_prototype1_hal_t hal;
+    openref_prototype1_inputs_t inputs;
+    assert(openref_prototype1_reva_board_init(&board, make_backend(&fixture)));
+    assert(openref_prototype1_reva_make_hal(&board, &hal));
+    assert(openref_prototype1_reva_codec_set_reset_released(&board, true));
+    fixture.rail_lost = true;
+    assert(!openref_prototype1_reva_codec_set_configuration_valid(&board, true));
+    fixture.rail_lost = false;
+    assert(openref_prototype1_reva_codec_set_configuration_valid(&board, true));
+    assert(hal.set_playback(hal.context, true));
+    fixture.rail_lost = true;
+    assert(!hal.sample_inputs(hal.context, &inputs));
+    assert(!board.playback_enabled && !board.codec_configuration_valid);
+    assert(!level(&fixture, OPENREF_REVA_PIN_CODEC_MUTE_REQUEST_N));
+    fixture.rail_lost = false;
+    assert(!hal.set_playback(hal.context, true));
     test_boot_state_and_hal_mapping();
     test_failed_safety_write_prevents_initialization();
     test_gate_readback_failure_is_latched_by_caller();
