@@ -36,6 +36,9 @@ def test_pack_entry_board():
     actual = {}
     for fp in board.split('\n\t(footprint "')[1:]:
         ref = re.search(r'\(property "Reference" "([^"]+)"', fp)[1]
+        if ref == "SW1":
+            assert fp.count('(net "/06_controls_status/PTT_N")') == 2
+            assert fp.count('(net "/GND")') == 2
         if ref == "SW2":
             assert fp.count('(net "/POWER_BUTTON_N")') == 2
             assert fp.count('(net "/GND")') == 2

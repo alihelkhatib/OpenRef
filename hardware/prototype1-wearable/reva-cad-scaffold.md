@@ -76,7 +76,8 @@ and must remain distinguishable from repository bench evidence.
 - FGM230 is adjacent to the lower RF/antenna region;
 - the antenna region is separated from the rear battery shadow and switching
   power;
-- PTT and power switch envelopes are on the outboard long edge;
+- PTT and power switches sit on the outboard long edge. SW1 closes TP601
+  to the ground return. The signal trace ends at TP601 pending GPIO assignment.
 - four provisional M2 mechanical holes preserve enclosure/fixture options.
 
 The rear battery outline and antenna region are drawings, not final keepouts.

@@ -1749,10 +1749,20 @@
 			)
 			(justify right bottom)
 		)
+		(uuid "31abfad5-2e02-52f0-9a83-c213ac7471fa")
+	)
+	(label "GND"
+		(at 248.92 93.98 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
 		(uuid "4a904b2c-6cc5-5424-8fca-5a89cba18962")
 	)
 	(label "POWER_BUTTON_N"
-		(at 96.52 91.44 180)
+		(at 248.92 91.44 180)
 		(effects
 			(font
 				(size 1 1)
@@ -1770,6 +1780,26 @@
 			(justify left bottom)
 		)
 		(uuid "8681727b-aeab-56b8-adab-21257321ee40")
+	)
+	(label "PTT_N"
+		(at 96.52 91.44 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "a737a719-b445-59e3-b5ac-c78c59c2c6ae")
+	)
+	(label "PTT_N"
+		(at 172.72 91.44 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "da5954d1-98d6-5956-a5f6-f7d30af066a7")
 	)
 	(hierarchical_label "POWER_BUTTON_N"
 		(shape output)
@@ -1823,7 +1853,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 101.6 91.44 0)
+		(at 254 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1833,7 +1863,7 @@
 		(dnp no)
 		(uuid "3457fde1-2292-56f1-8c26-ae1b04c5130a")
 		(property "Reference" "SW2"
-			(at 101.6 88.9 0)
+			(at 254 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1843,6 +1873,83 @@
 			)
 		)
 		(property "Value" "POWER KSC222JLFS"
+			(at 264.16 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ"
+			(at 254 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c7a4ad03-5c21-5e4d-8e53-4d8d84c72136")
+		)
+		(pin "2"
+			(uuid "5b4361c3-056f-58c6-b027-1d088057049e")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/2d2bf8cc-dc52-5c82-9e31-8d9ca00e6363"
+					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 101.6 91.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8abcb4a0-5515-5dbe-9ed1-3c3a89c2acd5")
+		(property "Reference" "SW1"
+			(at 101.6 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "PTT KSC222JLFS"
 			(at 111.76 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1884,15 +1991,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "c7a4ad03-5c21-5e4d-8e53-4d8d84c72136")
+			(uuid "2fdd53d1-d640-549d-8906-6b10ae9f1584")
 		)
 		(pin "2"
-			(uuid "5b4361c3-056f-58c6-b027-1d088057049e")
+			(uuid "ee28db77-70ef-5157-902c-592fc055e170")
 		)
 		(instances
 			(project "kicad"
 				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/2d2bf8cc-dc52-5c82-9e31-8d9ca00e6363"
-					(reference "SW2")
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port1")
+		(at 177.8 91.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ff96df57-d637-50a2-afdf-0acc7a66c6b7")
+		(property "Reference" "TP601"
+			(at 177.8 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "PTT_N"
+			(at 187.96 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 177.8 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 177.8 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4b986b87-474a-5ad9-8bf4-929ebcc513eb")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/2d2bf8cc-dc52-5c82-9e31-8d9ca00e6363"
+					(reference "TP601")
 					(unit 1)
 				)
 			)

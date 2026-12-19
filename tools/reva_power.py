@@ -14,11 +14,17 @@ BOUND = {P, S, K, E, I, B, V, SYS, RUN, AON}
 SHARED = {G, B, AON}
 CAPTURED = {"01": BOUND | SHARED, "02": {G, AON}, "06": {G, B}, "07": {G, "V_AUDIO", "V_RADIO"}}
 CAPTURED["05"] = {G, "V_CODEC", "CODEC_MUTE_N"}
-CONTROLS = {"SW2": ("POWER KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
+PTT = "PTT_N"
+CONTROLS = {"SW1": ("PTT KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
+                    (PTT, G), 67, 46, 90),
+            "TP601": (PTT, "TestPoint:TestPoint_Pad_D1.0mm", (PTT,), 62, 46, 0),
+            "SW2": ("POWER KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
                     (B, G), 67, 74, 90)}
 
 
 def net_path(name):
+    if name == PTT:
+        return "/06_controls_status/" + name
     if name == "UV_OK":
         return "/02_power_sequence/UV_OK"
     return ("/" if name in SHARED else "/01_pack_entry/") + name
@@ -278,7 +284,7 @@ def place_power(board, add, pcb, link=False, audio=False):
         track.SetNet(via.GetNet())
         board.Add(track)
     elif not link:
-        route_button(board, pcb)
+        route_button(board, pcb, add)
         place_power(board, add, pcb, True)
         start = board.FindFootprintByReference("R115").FindPadByNumber("2").GetPosition()
         points = [start, pcb.VECTOR2I(start.x, 49300000), pcb.VECTOR2I_MM(49,49.3),
@@ -300,17 +306,23 @@ def place_power(board, add, pcb, link=False, audio=False):
             board.Add(track)
 
 
-def route_button(board, pcb):
-    switch = board.FindFootprintByReference("SW2")
-    for pad in switch.Pads():
-        name = CONTROLS["SW2"][2][int(pad.GetNumber())-1]
-        pad.SetNet(board.FindNet(net_path(name)))
+def route_button(board, pcb, add):
+    board.Add(pcb.NETINFO_ITEM(board, net_path(PTT)))
+    y = pcb.ToMM(board.FindFootprintByReference("SW1").GetPosition().y)
+    value, lib, _, x, *_ = CONTROLS["TP601"]
+    add(board, "TP601", value, *lib.split(":"), x, y).Reference().SetVisible(False)
+    for ref, part in CONTROLS.items():
+        for pad in board.FindFootprintByReference(ref).Pads():
+            name = part[2][int(pad.GetNumber())-1]
+            pad.SetNet(board.FindNet(net_path(name)))
     for name, back, front in [
+        (PTT, [], [[(65,y-2.9),(65,y),(65,y+2.9)],[(x,y),(65,y)]]),
         (B, [(44,33),(47,33),(63,49),(63,70)], [[(42,33),(44,33)],[(63,70),(64.1,71.1),(65,71.1),(65,76.9)]]),
-        (G, [(41.6,23),(43,21.6),(62,21.6),(69,28.6),(69,69)], [[(69,69),(69,71.1),(69,76.9)]]),
+        (G, [(41.6,23),(43,21.6),(62,21.6),(69,28.6),(69,y),(69,69)],
+         [[(69,y-2.9),(69,y),(69,y+2.9)],[(69,69),(69,71.1),(69,76.9)]]),
     ]:
         net = board.FindNet(net_path(name))
-        for x, y in ([back[0], back[-1]] if name == B else [back[-1]]):
+        for x, y in ([back[0], back[-1]] if name == B else back[-2:]):
             via = pcb.PCB_VIA(board)
             via.SetPosition(pcb.VECTOR2I_MM(x, y))
             via.SetWidth(600000)

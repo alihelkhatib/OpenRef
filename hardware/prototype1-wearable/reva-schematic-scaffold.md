@@ -32,6 +32,11 @@ disabled defaults. C701–704 bypass both supplies. TP701–708 expose U4
 and TP709–711 plus TP713–715 expose U5. Processor pads, source termination,
 domain-local idle pulls and enable sequencing remain open. Preserve the
 distinct A/B nets when replacing the root processor-link placeholders.
+Sheet 06 adds SW1 and TP601 on local PTT_N. Check continuity between
+TP601 and TP512 with power removed, open at rest and closed when pressed.
+The processor input, pull-up and debounce remain pending. Keep this contact
+separate from the power button.
+
 On sheet 05, [U6](https://www.ti.com/lit/ds/symlink/ts5a22364.pdf)
 connects both earpiece leads to ground when powered with both controls low.
 R504 holds the shared control low. Check unpowered behavior separately.
