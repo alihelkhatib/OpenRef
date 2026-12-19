@@ -1670,20 +1670,16 @@
 		)
 	)
 	(no_connect
+		(at 96.52 101.6)
+		(uuid "005b612d-2f04-5e37-8cc2-f0787c99dc76")
+	)
+	(no_connect
 		(at 35.56 55.88)
 		(uuid "0fee7dbb-7104-57aa-8d4a-24b40a56b11b")
 	)
 	(no_connect
 		(at 35.56 25.4)
 		(uuid "1659a900-dc01-588c-8a74-6c6ac69af4b2")
-	)
-	(no_connect
-		(at 96.52 99.06)
-		(uuid "16d1ea2f-a675-5720-9b8a-1b9da4184e50")
-	)
-	(no_connect
-		(at 96.52 101.6)
-		(uuid "16d1ea2f-a675-5720-9b8a-1b9da4184e51")
 	)
 	(no_connect
 		(at 35.56 45.72)
@@ -1716,6 +1712,10 @@
 	(no_connect
 		(at 35.56 66.04)
 		(uuid "e43cb41c-73a5-54f8-bc97-b55469f38e30")
+	)
+	(no_connect
+		(at 96.52 99.06)
+		(uuid "e64a132d-fb33-5e8e-a131-486bbe9106c3")
 	)
 	(no_connect
 		(at 35.56 81.28)
@@ -1852,14 +1852,14 @@
 		(uuid "f7c6e58f-4fc1-5e04-8d48-fd982655545a")
 	)
 	(label "UV_OK"
-		(at 96.52 91.44 180)
+		(at 325.12 91.44 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "0b8601c4-446d-5efa-910f-f0d689d7538e")
+		(uuid "11e6464f-f121-5ee8-8c01-b36c17a2554a")
 	)
 	(label "GND"
 		(at 35.56 35.56 0)
@@ -1871,15 +1871,15 @@
 		)
 		(uuid "1e27ef0d-8fc1-5fb6-bf58-35ef31f9605f")
 	)
-	(label "UV_OK"
-		(at 248.92 91.44 180)
+	(label "GND"
+		(at 172.72 93.98 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "3595d0e7-83e0-56f9-9130-8763bd774550")
+		(uuid "4f0e9d2b-e999-5222-83b1-8147ca7bbfec")
 	)
 	(label "V_ALWAYS_ON"
 		(at 35.56 71.12 0)
@@ -1899,47 +1899,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8e8cee45-f2a3-5f42-ad2e-ed5510acda1d")
-	)
-	(label "GND"
-		(at 96.52 96.52 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "9e6c7385-a4bd-5e6c-bd8c-cfaf3a33ff22")
-	)
-	(label "GND"
-		(at 172.72 93.98 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "b0f518cd-e86c-5338-998c-dd59ceed4191")
-	)
-	(label "UV_OK"
-		(at 325.12 91.44 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "bf950573-be45-570b-a1b5-4b9e3e30fb3c")
-	)
-	(label "V_ALWAYS_ON"
-		(at 248.92 93.98 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "e3cbf939-8a2b-5f16-87d5-21b90384247a")
+		(uuid "6ff67c71-8f4e-5a5a-825b-bbb0f3da2b55")
 	)
 	(label "V_ALWAYS_ON"
 		(at 172.72 91.44 180)
@@ -1949,7 +1909,47 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "fd3bfa8f-33eb-548b-8348-94e93379ffdb")
+		(uuid "722daf98-ba78-5139-bed8-6cc42eceab04")
+	)
+	(label "UV_OK"
+		(at 96.52 91.44 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "ab3e7705-d697-57d2-8f31-f8688c4b5180")
+	)
+	(label "V_ALWAYS_ON"
+		(at 248.92 93.98 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b90931dc-ae1d-5360-8b0f-aec091808afc")
+	)
+	(label "UV_OK"
+		(at 248.92 91.44 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "cc54f563-835b-58a4-b0ec-73615aa0df5d")
+	)
+	(label "GND"
+		(at 96.52 96.52 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e699dccb-a219-5dea-9c7e-43171bc47ca1")
 	)
 	(hierarchical_label "V_RADIO"
 		(shape output)

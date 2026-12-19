@@ -34,7 +34,14 @@ PARTS.update({
     "TP510": (VC, PAD, (VC,), 62, 24, 0),
     "TP511": (M, PAD, (M,), 60, 31, 0),
     "TP512": (G, PAD, (G,), 60, 22.75, 0),
+    "R505": ("0R", RES, ("MIC_RETURN", G), 54.5, 31, 0),
 })
+for i, source in enumerate(PORT[:2]):
+    sense = ("IN1P", "IN1M")[i]
+    x = 51 + 2.5*i
+    PARTS[f"C{502+i}"] = ("1u", "Capacitor_SMD:C_0603_1608Metric",
+                          (source, sense), x, 34, -90)
+    PARTS[f"TP{513+i}"] = (sense, PAD, (sense,), x, 37, 0)
 
 
 def net_path(name):
@@ -82,7 +89,7 @@ def schematic(lines, path, parts=PARTS):
         lines.append(f'(instances (project "kicad" (path "{path}" (reference "{ref}") (unit 1)))))')
         for j, net in enumerate(nets):
             if net is None:
-                lines.append(f'(no_connect (at {x-5.08:.2f} {y+j*2.54:.2f}) (uuid {uid(ref+"NC")}))')
+                lines.append(f'(no_connect (at {x-5.08:.2f} {y+j*2.54:.2f}) (uuid {uid(ref+"NC"+str(j))}))')
                 continue
             lines.append(f'(label "{net}" (at {x-5.08:.2f} {y+j*2.54:.2f} 180) '
-                         f'(effects (font (size 1 1)) (justify right bottom)) (uuid {uid(ref+net)}))')
+                         f'(effects (font (size 1 1)) (justify right bottom)) (uuid {uid(ref+net+":"+str(j))}))')

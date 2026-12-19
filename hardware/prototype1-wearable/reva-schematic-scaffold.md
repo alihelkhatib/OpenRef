@@ -12,7 +12,8 @@ sheets and exposes every inter-sheet signal and power boundary derivable from
 OR-HW-005 and OR-HW-008. This replaces the empty schematic with a native KiCad
 hierarchy that can be populated sheet by sheet.
 
-Sheet 05 includes the harness and passive test sections from
+Sheet 05 includes a removable microphone ground link and paired AC coupling
+to IN1P/IN1M test pads. The harness and passive test sections come from
 `tools/reva_headset.py`. Sheet 01 connects ten contract interfaces locally through
 `tools/reva_power.py`. Sheet 06 SW2 now connects to the sheet 01 button
 filter through POWER_BUTTON_N and GND on the root sheet. The existing

@@ -33,7 +33,13 @@ shared-return adapters. Map the actual plug contacts on an unpowered sample
 before wiring. Leave unused contacts isolated. M5 contact numbering remains
 independent of J501 and belongs on the removable harness drawing.
 
-TP501–504 follow J501 order. Leave TP505 disconnected from bias until the
+TP501–504 follow J501 order. R505 ties MIC_RETURN to board ground for
+the passive electret fixture. Remove it before testing a separately referenced
+source and verify its return path. C502/C503 couple MIC_P and MIC_RETURN
+to TP513/514 respectively. These pads stop before U3 and need an external
+input termination for fixture measurements. Verify the provisional 1 µF
+values against the selected input impedance and low-frequency response.
+Leave TP505 disconnected from bias until the
 microphone wiring, allowable bias and current are confirmed. R501 provides
 2.21 kohm in series and may be omitted for unbiased fixture work. TP506/507
 and TP508/509 bracket the two 47 ohm output resistors before the mute stage.

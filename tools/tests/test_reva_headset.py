@@ -18,6 +18,9 @@ def test_fixture_pad_assignments():
     assert [actual["J501", str(i)] for i in range(1, 5)] == [
         net_path(n) for n in ("MIC_P", "MIC_RETURN", "EAR_P", "EAR_N")]
     assert PARTS["R501"][0] == "2k21"
+    assert PARTS["R505"][2] == ("MIC_RETURN", "GND")
+    assert PARTS["C502"][2] == ("MIC_P", "IN1P")
+    assert PARTS["C503"][2] == ("MIC_RETURN", "IN1M")
     assert PARTS["R502"][0] == PARTS["R503"][0] == "47R"
     assert board.count("\n\t(segment") >= 10
 

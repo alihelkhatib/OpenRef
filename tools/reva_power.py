@@ -185,7 +185,7 @@ def place_power(board, add, pcb, link=False, audio=False):
         order.insert(-2, G)
     if audio:
         order = ["V_CODEC", "CODEC_MUTE_N", "MIC_RETURN", "EAR_P", "MIC_P", "EAR_N", G, "MUTE_IN_P", "MUTE_IN_N",
-                 "DAC_P", "DAC_N", "BIAS_SRC"]
+                 "DAC_P", "DAC_N", "BIAS_SRC", "IN1P", "IN1M"]
         obstacles.append((None, (685,235,0), 15,15))
         for x in range(475, 631):
             obstacles.append((None, (x, 330+max(0,x-470), 1), 2, 2))

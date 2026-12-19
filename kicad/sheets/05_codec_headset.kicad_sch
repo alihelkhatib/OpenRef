@@ -1700,44 +1700,34 @@
 		(uuid "fcdafe4c-6f69-5f4e-95c2-739f86d3176d")
 	)
 	(label "MIC_P"
-		(at 121.92 157.48 180)
+		(at 71.12 83.82 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "09d8e0d3-9f39-5516-b48e-fed8c88b5e9c")
+		(uuid "017ee7e4-96f3-5d38-a44b-5593912f2eb1")
 	)
-	(label "MIC_P"
-		(at 121.92 180.34 180)
+	(label "IN1P"
+		(at 71.12 259.08 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "09d8e0d3-9f39-5516-b48e-fed8c88b5e9d")
+		(uuid "06413026-7f5b-53ee-9ece-ad047048eef6")
 	)
-	(label "BIAS_SRC"
-		(at 172.72 63.5 180)
+	(label "DAC_N"
+		(at 172.72 124.46 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "1132efab-2a24-545c-be88-b671068b3d08")
-	)
-	(label "EAR_N"
-		(at 71.12 104.14 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "16b8f7a9-d96a-5762-bd2e-9640938fc564")
+		(uuid "0a3914fa-739a-5736-850e-2ec633fa5b4d")
 	)
 	(label "MIC_P"
 		(at 121.92 63.5 180)
@@ -1747,57 +1737,97 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "1855fa56-7dcf-5f65-83c0-b0e84229378c")
+		(uuid "0a3fa887-a825-513d-8843-7d8195dc3de7")
+	)
+	(label "EAR_N"
+		(at 172.72 177.8 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "1298c0ce-c17c-50ae-8c87-e6fa69f1f375")
+	)
+	(label "MIC_RETURN"
+		(at 121.92 177.8 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "154d8956-c0e1-5a09-a1e0-8e9e3b7c134e")
+	)
+	(label "GND"
+		(at 172.72 170.18 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "1a12522f-b067-5ca9-95ea-ebfb508c1893")
+	)
+	(label "V_CODEC"
+		(at 71.12 190.5 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "1cf5c601-0998-5553-b9d5-8e019889aae1")
 	)
 	(label "MUTE_IN_N"
-		(at 71.12 144.78 180)
+		(at 172.72 180.34 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "192723c4-4624-5520-9d37-420579efc308")
+		(uuid "22da6c23-8693-59f7-be7b-a9d6f6076eb7")
 	)
-	(label "MIC_P"
-		(at 71.12 83.82 180)
+	(label "GND"
+		(at 121.92 223.52 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "2523db0b-ac8f-592f-ac5c-ed761050c9cd")
+		(uuid "2b7a30e8-10a2-5aeb-bffe-2294804144d7")
 	)
-	(label "EAR_N"
-		(at 121.92 167.64 180)
+	(label "GND"
+		(at 121.92 175.26 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "29ac8a3d-6178-56fb-9171-11d53d2cc18a")
+		(uuid "2dfb3221-54c9-5489-b3ea-77044f488e39")
 	)
-	(label "EAR_N"
-		(at 121.92 170.18 180)
+	(label "BIAS_SRC"
+		(at 121.92 66.04 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "29ac8a3d-6178-56fb-9171-11d53d2cc18b")
+		(uuid "30c41aa2-ac18-50d8-ae5e-02a7bd32c6fc")
 	)
-	(label "CODEC_MUTE_N"
-		(at 71.12 223.52 180)
+	(label "EAR_P"
+		(at 172.72 162.56 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "37d7689a-d0fc-5b1d-8977-d92a7d06db77")
+		(uuid "3ac9ddda-6292-5447-a39a-a4ab6b7236f0")
 	)
 	(label "CODEC_MUTE_N"
 		(at 35.56 25.4 0)
@@ -1809,45 +1839,35 @@
 		)
 		(uuid "3ba94262-adec-502d-a891-a07e40325bac")
 	)
-	(label "EAR_P"
-		(at 172.72 162.56 180)
+	(label "BIAS_SRC"
+		(at 172.72 63.5 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "451a352f-9367-5f9c-96a7-76a560618071")
+		(uuid "3debb0bf-23ea-524d-b078-5c419e729151")
 	)
-	(label "EAR_N"
-		(at 71.12 71.12 180)
+	(label "CODEC_MUTE_N"
+		(at 71.12 223.52 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "570a33a2-16cf-554e-a09a-e05fbe04c181")
+		(uuid "595b0975-6f39-5093-9b4a-d2806558ce37")
 	)
-	(label "V_CODEC"
-		(at 172.72 157.48 180)
+	(label "CODEC_MUTE_N"
+		(at 172.72 167.64 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "5aa5aea0-f712-565a-81e0-8ba8cc1dd92e")
-	)
-	(label "DAC_P"
-		(at 121.92 104.14 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "5afc7811-5fe8-5fae-84da-fb46a6e8b80a")
+		(uuid "59ecf6a1-b82f-59a3-b3be-799bf74cf9dd")
 	)
 	(label "GND"
 		(at 35.56 30.48 0)
@@ -1859,15 +1879,25 @@
 		)
 		(uuid "5c461923-c3f5-520d-8fe8-ff682969fc87")
 	)
-	(label "EAR_P"
-		(at 71.12 68.58 180)
+	(label "MUTE_IN_P"
+		(at 121.92 106.68 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "64391a41-cd93-5751-ab9b-50e777213edb")
+		(uuid "5d086221-ca15-5ebc-a686-72e0187bf3e2")
+	)
+	(label "GND"
+		(at 172.72 175.26 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "5decdf53-d359-5276-a7cf-2e2dc037637c")
 	)
 	(label "V_CODEC"
 		(at 172.72 190.5 180)
@@ -1877,7 +1907,37 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "738f7af7-f795-57fc-a4b6-80fd30860243")
+		(uuid "5f18299b-5355-5cae-8554-fb10f7094641")
+	)
+	(label "EAR_N"
+		(at 121.92 170.18 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "5ff126e4-75bb-55f6-912b-cb1f9a7b3cb6")
+	)
+	(label "CODEC_MUTE_N"
+		(at 121.92 190.5 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "6dca9703-4ca8-50ac-8949-9e5999b03080")
+	)
+	(label "MIC_RETURN"
+		(at 121.92 160.02 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "6edc0e5f-0b79-5ac0-955b-463846fdfefe")
 	)
 	(label "GND"
 		(at 121.92 193.04 180)
@@ -1887,37 +1947,57 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7558169d-2856-512b-8271-9efaa1d36f6b")
+		(uuid "72151fd3-7c8f-56c0-ab72-c57abf11a3ac")
 	)
-	(label "BIAS_SRC"
-		(at 121.92 66.04 180)
+	(label "MIC_P"
+		(at 121.92 157.48 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "7c30cd82-613f-5f55-9c72-2839b23c38c0")
+		(uuid "739c3f79-a6b1-5030-99bb-9aebb9f71375")
 	)
-	(label "MUTE_IN_N"
-		(at 121.92 127 180)
+	(label "MIC_P"
+		(at 71.12 63.5 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "7f7512ff-160a-576d-b358-228d9a5374d6")
+		(uuid "75dba595-5688-50f6-9cb7-be80de500450")
 	)
-	(label "GND"
-		(at 71.12 193.04 180)
+	(label "DAC_N"
+		(at 121.92 124.46 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "8a0417e1-8678-54ce-b987-5c42b8fb2b49")
+		(uuid "792a5ba4-497b-5c26-86b1-357c5924174a")
+	)
+	(label "DAC_P"
+		(at 121.92 104.14 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "79c70cb4-fd94-504f-a759-9be69eb4f572")
+	)
+	(label "CODEC_MUTE_N"
+		(at 172.72 172.72 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "87c8be24-2a9b-599f-af61-0c8aaccf8868")
 	)
 	(label "V_CODEC"
 		(at 35.56 35.56 0)
@@ -1929,65 +2009,15 @@
 		)
 		(uuid "8a48d950-0566-5179-98e8-ecaf43ed7f0c")
 	)
-	(label "GND"
-		(at 172.72 165.1 180)
+	(label "IN1M"
+		(at 172.72 259.08 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "8cc5ce7e-beb4-5a9c-a27c-639fddec723b")
-	)
-	(label "GND"
-		(at 172.72 170.18 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "8cc5ce7e-beb4-5a9c-a27c-639fddec723c")
-	)
-	(label "GND"
-		(at 172.72 175.26 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "8cc5ce7e-beb4-5a9c-a27c-639fddec723d")
-	)
-	(label "MUTE_IN_P"
-		(at 121.92 106.68 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "8d771bac-4642-5c49-9b01-bbdfa5155a05")
-	)
-	(label "MIC_P"
-		(at 71.12 63.5 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "a0a2088e-a843-5c10-89b1-ffcb2af2fd3c")
-	)
-	(label "GND"
-		(at 121.92 223.52 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "a104d65e-d8f3-5fb5-8725-ccecdb1369f9")
+		(uuid "8e0d9be9-8bf9-5579-a87a-032a72a7b40d")
 	)
 	(label "EAR_P"
 		(at 172.72 83.82 180)
@@ -1997,97 +2027,17 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a90d639c-4d05-55af-a846-c9c332378877")
+		(uuid "9fca2e34-fa05-5d93-991e-0fa1fd2d2e01")
 	)
-	(label "DAC_N"
-		(at 121.92 124.46 180)
+	(label "GND"
+		(at 172.72 226.06 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "a945edc9-c3e9-5682-97e0-647377de29ae")
-	)
-	(label "MUTE_IN_N"
-		(at 172.72 180.34 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "b3f51a65-4bd8-5cb5-aac9-d1f24f303ed0")
-	)
-	(label "EAR_P"
-		(at 121.92 165.1 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "b400cf6c-40a5-5b71-93e4-e460904eb40f")
-	)
-	(label "EAR_P"
-		(at 121.92 172.72 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "b400cf6c-40a5-5b71-93e4-e460904eb410")
-	)
-	(label "DAC_N"
-		(at 172.72 124.46 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "b96e4934-3583-577c-99b2-39906e76922a")
-	)
-	(label "MIC_RETURN"
-		(at 121.92 83.82 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "bdf7f315-510f-55a1-82ae-296f22e10e12")
-	)
-	(label "MIC_RETURN"
-		(at 121.92 160.02 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "bf4d951d-bf5a-55a3-878d-1d446fe467ec")
-	)
-	(label "MIC_RETURN"
-		(at 121.92 177.8 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "bf4d951d-bf5a-55a3-878d-1d446fe467ed")
-	)
-	(label "DAC_P"
-		(at 172.72 104.14 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "cf917b46-398e-529d-af08-337e9d7ecc7f")
+		(uuid "9ff3295a-2189-5152-b5b7-4f94ce2392f5")
 	)
 	(label "GND"
 		(at 121.92 162.56 180)
@@ -2097,67 +2047,57 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d0e7622a-ad0b-57cf-a03b-0b59ce022093")
+		(uuid "a374360c-c433-5f2b-8b04-b204ca658f69")
 	)
-	(label "GND"
-		(at 121.92 175.26 180)
+	(label "MUTE_IN_N"
+		(at 121.92 127 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "d0e7622a-ad0b-57cf-a03b-0b59ce022094")
-	)
-	(label "MUTE_IN_P"
-		(at 71.12 124.46 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "d95c875c-b0e8-5702-9e81-f559203f9bbb")
-	)
-	(label "CODEC_MUTE_N"
-		(at 172.72 167.64 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "dad8fd88-1d81-56c6-a2cc-dc0dd63ba585")
-	)
-	(label "CODEC_MUTE_N"
-		(at 172.72 172.72 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "dad8fd88-1d81-56c6-a2cc-dc0dd63ba586")
-	)
-	(label "EAR_N"
-		(at 172.72 177.8 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "ec6f77fb-9553-5e1b-b3fe-1b165a10eea9")
+		(uuid "a6a93dd8-00e2-591d-ab43-2e53218f649c")
 	)
 	(label "V_CODEC"
-		(at 71.12 190.5 180)
+		(at 172.72 157.48 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "eda01674-04e9-5459-81e2-b5596a7524e1")
+		(uuid "a7081ac3-a4ad-532c-8ec4-a7bcedbae17c")
+	)
+	(label "EAR_P"
+		(at 121.92 165.1 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "a81faa4d-1e8f-5ff5-a01d-27e3578b8dc5")
+	)
+	(label "MIC_RETURN"
+		(at 172.72 256.54 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "aa8bfd4f-01d0-5eef-8e17-60bc9dd5c116")
+	)
+	(label "GND"
+		(at 172.72 165.1 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b216a85e-b823-5dc8-b7a2-506114c77b66")
 	)
 	(label "MIC_RETURN"
 		(at 71.12 66.04 180)
@@ -2167,7 +2107,147 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ee26bf2c-7567-5669-ad53-d909f0fe8b54")
+		(uuid "b33ad964-d1aa-5c59-a901-cbd720d791d4")
+	)
+	(label "EAR_N"
+		(at 121.92 167.64 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b61f1757-135f-5728-abb3-b3c28a47155c")
+	)
+	(label "EAR_N"
+		(at 71.12 104.14 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b6ebeea3-111b-505e-abc4-780be9abba0b")
+	)
+	(label "IN1P"
+		(at 121.92 256.54 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "bcec6d52-e222-508f-8a8d-696740cf4a9d")
+	)
+	(label "MIC_RETURN"
+		(at 172.72 223.52 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "c4f3f3c3-b490-522d-bcd4-3543201c3ceb")
+	)
+	(label "MUTE_IN_N"
+		(at 71.12 144.78 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "cb84ad9c-c63a-54c2-ada3-2c7fb57b1b00")
+	)
+	(label "EAR_N"
+		(at 71.12 71.12 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "cc154e17-2abe-5a34-9149-92094f85927a")
+	)
+	(label "MIC_P"
+		(at 121.92 180.34 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "ce43a0e4-c6cb-5fcb-b563-e5e2c9123f7f")
+	)
+	(label "MIC_RETURN"
+		(at 121.92 83.82 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "d79e1a8b-f3d3-55ab-9521-55ce001b26ef")
+	)
+	(label "MUTE_IN_P"
+		(at 71.12 124.46 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "dabc03c7-e336-5ffd-bad7-b48b7277f3f5")
+	)
+	(label "EAR_P"
+		(at 121.92 172.72 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "dee400ed-29ca-58bf-a65c-646bcfd50465")
+	)
+	(label "DAC_P"
+		(at 172.72 104.14 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e5400788-fe19-5546-82b6-124d1a113173")
+	)
+	(label "EAR_P"
+		(at 71.12 68.58 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f30f1aac-e875-5a85-92c3-8aea037be006")
+	)
+	(label "MIC_P"
+		(at 71.12 256.54 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f6840d50-9f56-5b9c-b0aa-3efa0d5162f9")
+	)
+	(label "IN1M"
+		(at 71.12 289.56 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f789e959-e345-5b9b-8d4f-2ad80d38494b")
 	)
 	(label "MUTE_IN_P"
 		(at 172.72 160.02 180)
@@ -2177,17 +2257,17 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ee60b4f5-8928-5f8e-80f8-5415118957ca")
+		(uuid "fa5a1581-e4f2-5e31-94dc-91550c208cd0")
 	)
-	(label "CODEC_MUTE_N"
-		(at 121.92 190.5 180)
+	(label "GND"
+		(at 71.12 193.04 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "fb793768-01ad-506e-99c9-8069fade1a67")
+		(uuid "feb87ee5-4356-5a2a-93c2-55cb062c8f29")
 	)
 	(hierarchical_label "CODEC_MUTE_N"
 		(shape input)
@@ -2626,6 +2706,83 @@
 		)
 	)
 	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 177.8 223.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4907241a-db5f-503d-8624-3f601a18d3da")
+		(property "Reference" "R505"
+			(at 177.8 220.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 187.96 223.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 177.8 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 223.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 177.8 223.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2ad71cac-aed7-5571-a770-071055d529ab")
+		)
+		(pin "2"
+			(uuid "455075d4-04ea-55b0-bbb3-b52bab1df7cf")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "R505")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "OpenRef:Port1")
 		(at 127 83.82 0)
 		(unit 1)
@@ -2852,6 +3009,80 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
+		(at 127 256.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "61e3d575-fb7f-58b7-b773-0ad017704506")
+		(property "Reference" "TP513"
+			(at 127 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "IN1P"
+			(at 137.16 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 127 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 127 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d7bf210c-83d4-5bbf-9754-3f4c167c464c")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "TP513")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port1")
 		(at 76.2 104.14 0)
 		(unit 1)
 		(body_style 1)
@@ -3070,6 +3301,157 @@
 			(project "kicad"
 				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
 					(reference "TP509")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 76.2 256.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9a440ebd-b916-5eb4-bd88-009444fb5453")
+		(property "Reference" "C502"
+			(at 76.2 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 86.36 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 76.2 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 76.2 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "03a4ba40-5e23-54bc-a39c-8b456f6465c3")
+		)
+		(pin "2"
+			(uuid "a752317d-a26b-57a3-885f-e7d3c493bdb0")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "C502")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port1")
+		(at 76.2 289.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b716bc32-a51a-5bc4-a957-a6f0c397c5a8")
+		(property "Reference" "TP514"
+			(at 76.2 287.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "IN1M"
+			(at 86.36 289.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 76.2 289.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 289.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 76.2 289.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5bb2f90c-114c-5b69-a831-c0f3313c6f28")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "TP514")
 					(unit 1)
 				)
 			)
@@ -3476,6 +3858,83 @@
 			(project "kicad"
 				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
 					(reference "D501")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 177.8 256.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d0c0ecc1-0161-53f7-b875-f654512707a1")
+		(property "Reference" "C503"
+			(at 177.8 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 187.96 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 177.8 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 177.8 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fa5adc70-55fb-5d22-bafc-dc4eec671437")
+		)
+		(pin "2"
+			(uuid "b52f6051-677a-5a87-ae8d-7f08d629bd2b")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "C503")
 					(unit 1)
 				)
 			)

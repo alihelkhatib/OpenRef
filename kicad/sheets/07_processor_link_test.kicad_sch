@@ -1671,7 +1671,7 @@
 	)
 	(no_connect
 		(at 172.72 259.08)
-		(uuid "b21fb607-711c-55a2-a30d-d613a4b4c645")
+		(uuid "a112dd00-85b7-5fe4-9729-b5dd4438e85d")
 	)
 	(wire
 		(pts
@@ -1703,255 +1703,15 @@
 		)
 		(uuid "9c229f4b-d69a-514e-a729-170d842fdad6")
 	)
-	(label "GND"
-		(at 248.92 238.76 180)
+	(label "RADIO_RESET_REQ_N_A"
+		(at 172.72 284.48 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "07e9e4ea-0c9f-5102-a0f9-3463e3bdec07")
-	)
-	(label "GND"
-		(at 96.52 93.98 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "0a5785d0-5806-5b53-b7d9-91a90289cfa8")
-	)
-	(label "GND"
-		(at 96.52 96.52 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "0a5785d0-5806-5b53-b7d9-91a90289cfa9")
-	)
-	(label "GND"
-		(at 96.52 109.22 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "0a5785d0-5806-5b53-b7d9-91a90289cfaa")
-	)
-	(label "GND"
-		(at 96.52 111.76 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "0a5785d0-5806-5b53-b7d9-91a90289cfab")
-	)
-	(label "AUD_RESET_N_A"
-		(at 172.72 139.7 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "0f1d9b1d-e9bf-59af-9196-7a9f493ba772")
-	)
-	(label "GND"
-		(at 172.72 251.46 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "11152512-110f-56e7-8c17-f1e07217542d")
-	)
-	(label "GND"
-		(at 172.72 254 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "11152512-110f-56e7-8c17-f1e07217542e")
-	)
-	(label "GND"
-		(at 172.72 256.54 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "11152512-110f-56e7-8c17-f1e07217542f")
-	)
-	(label "AUD_COPI_A"
-		(at 325.12 91.44 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "1c806f03-d919-58be-a5bf-baeb8f300272")
-	)
-	(label "GND"
-		(at 172.72 93.98 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "1f4e2d43-d406-5fbd-bfaf-8932fd26e301")
-	)
-	(label "OE4_N"
-		(at 325.12 190.5 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "2b1fd392-8441-53cb-bb1f-8b86323c5f86")
-	)
-	(label "AUD_CIPO_B"
-		(at 172.72 266.7 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "2dbeebfa-65fb-53e0-824e-f4e431a9af52")
-	)
-	(label "V_AUDIO"
-		(at 325.12 187.96 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "2e0cdc9c-7393-5698-b1d9-f5f5a882992c")
-	)
-	(label "GND"
-		(at 248.92 287.02 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "312509c4-1a02-5fcb-9f12-a2353d03b86c")
-	)
-	(label "AUD_CIPO_A"
-		(at 172.72 243.84 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "32401c0c-4df9-5c69-a28e-72dd4f653fbc")
-	)
-	(label "AUD_COPI_A"
-		(at 96.52 101.6 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "35a9aa05-d147-577f-9921-2e9fd7caa9f0")
-	)
-	(label "AUD_COPI_B"
-		(at 96.52 119.38 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "471fee8c-686b-57c7-b5d8-ade3511fc6b4")
-	)
-	(label "AUD_RESET_N_B"
-		(at 96.52 114.3 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "4b496efd-c352-580e-9b5f-3aa563e27782")
-	)
-	(label "V_RADIO"
-		(at 96.52 129.54 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "517988a8-3f16-5dd2-a96f-cb0b49f6b8bf")
-	)
-	(label "V_AUDIO"
-		(at 172.72 91.44 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "53179020-e534-564a-8178-548f0f1bafdf")
-	)
-	(label "AUD_SCLK_A"
-		(at 248.92 91.44 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "579a5c28-48a4-5aeb-a096-63b69ba3267c")
-	)
-	(label "AUD_COPI_B"
-		(at 96.52 187.96 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "5c142a74-be4f-5354-877d-b3163197845c")
-	)
-	(label "AUD_RESET_N_A"
-		(at 96.52 106.68 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "5c9d3c4b-80ef-5a4b-8652-47ac368e5cd5")
-	)
-	(label "OE5_N"
-		(at 248.92 335.28 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "64b6bc55-109f-5dcc-908e-a7878214686d")
+		(uuid "01151b45-310f-55b6-9b98-649545ce0985")
 	)
 	(label "V_RADIO"
 		(at 248.92 139.7 180)
@@ -1961,7 +1721,27 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "64d4d4d1-a68a-5f59-838c-ebaa0bdc4d28")
+		(uuid "02170a65-42a2-5ebd-9ef3-42c4bbfaab52")
+	)
+	(label "V_RADIO"
+		(at 172.72 274.32 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "02d36741-507b-5ce0-977c-fbddc1abe37b")
+	)
+	(label "V_AUDIO"
+		(at 325.12 187.96 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "0ee15c77-23b6-598a-9e6d-31f9d61084c0")
 	)
 	(label "AUD_REQ_N_A"
 		(at 172.72 246.38 180)
@@ -1971,17 +1751,77 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "68ac3ae1-2af0-5589-b5ee-e8997ffcb422")
+		(uuid "10356850-acd8-5995-a082-48e2cc5bacb4")
 	)
-	(label "AUD_REQ_N_B"
-		(at 96.52 332.74 180)
+	(label "AUD_SCLK_A"
+		(at 248.92 91.44 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "69eeb5e4-1fc4-5cab-a54d-0e30e2f66e13")
+		(uuid "112964ca-0a06-56f1-a13c-3de526982ca4")
+	)
+	(label "OE5_N"
+		(at 325.12 332.74 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "18543470-bfb9-559e-b5f9-99ca701c3ac1")
+	)
+	(label "AUD_RESET_N_A"
+		(at 96.52 106.68 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "1ad22aa4-3ef3-59d1-8aa2-422afdae4cfb")
+	)
+	(label "GND"
+		(at 96.52 109.22 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "1c3e3af2-ad31-5b70-ac8d-cb924f6ee899")
+	)
+	(label "V_AUDIO"
+		(at 248.92 332.74 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "1c97d873-e4a8-58e6-ad60-ac8ca22eac5c")
+	)
+	(label "AUD_RESET_N_B"
+		(at 248.92 187.96 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "1cc1d6f3-5c80-50bb-88d6-88d193867bc1")
+	)
+	(label "RADIO_RESET_REQ_N_B"
+		(at 172.72 261.62 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "1ebc8428-4efb-5f70-a5ff-e6a1a40a8c78")
 	)
 	(label "AUD_SCLK_B"
 		(at 325.12 139.7 180)
@@ -1991,7 +1831,147 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6ada05e5-8d4c-5833-9c76-578be4951ac5")
+		(uuid "227077fb-2d40-5518-884f-c537cf520be8")
+	)
+	(label "GND"
+		(at 248.92 142.24 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "250ea76b-b0d8-541d-9ce9-90d069cfff10")
+	)
+	(label "RADIO_RESET_REQ_N_B"
+		(at 172.72 332.74 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "29a38bb6-8e78-53f6-8fbb-1fefaa0b25f7")
+	)
+	(label "GND"
+		(at 172.72 254 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "2ad216e3-15c1-56d8-9300-6451f5b2f55e")
+	)
+	(label "AUD_CSN_A"
+		(at 96.52 104.14 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "310b609f-e619-5ba9-84a6-87d12ec475c6")
+	)
+	(label "OE4_N"
+		(at 96.52 236.22 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "3189c82e-c18a-5681-80ca-dad9e371a451")
+	)
+	(label "V_AUDIO"
+		(at 96.52 91.44 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "3a33ec00-e483-5b8e-a282-4016d3b6607a")
+	)
+	(label "OE5_N"
+		(at 248.92 335.28 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "3e2e96ac-60fc-5499-966d-41ce49bd037f")
+	)
+	(label "AUD_CIPO_B"
+		(at 325.12 284.48 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "3f71bc34-0793-5e83-ad47-a4f826349a2a")
+	)
+	(label "AUD_CIPO_B"
+		(at 172.72 266.7 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "432227f6-9e76-5cb6-aaa8-df0561143a50")
+	)
+	(label "AUD_RESET_N_A"
+		(at 172.72 139.7 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "52c0499c-3b59-54e8-9b29-9108197d5f87")
+	)
+	(label "AUD_COPI_A"
+		(at 96.52 101.6 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "531d1b15-af25-5184-8424-565ca4f29d6f")
+	)
+	(label "AUD_COPI_B"
+		(at 96.52 187.96 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "5fbfb342-5135-52ef-a7de-dd239996f0b3")
+	)
+	(label "OE4_N"
+		(at 96.52 124.46 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "645b07eb-3186-552b-98aa-c17bbb701e07")
+	)
+	(label "GND"
+		(at 96.52 96.52 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "66584007-54d3-53a5-8210-d3b71c1518a7")
 	)
 	(label "V_RADIO"
 		(at 35.56 35.56 0)
@@ -2003,65 +1983,145 @@
 		)
 		(uuid "6b8261b7-e9b5-52dd-9571-104e624e005f")
 	)
-	(label "AUD_CIPO_B"
-		(at 325.12 284.48 180)
+	(label "AUD_SCLK_B"
+		(at 96.52 121.92 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "7598afa6-40fe-51ca-a8c1-039be3a5e9b6")
+		(uuid "70aad2c2-366c-551b-ae09-cff8d3ca7e59")
 	)
-	(label "AUD_REQ_N_A"
-		(at 96.52 284.48 180)
+	(label "AUD_CSN_A"
+		(at 96.52 139.7 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "76851b94-058a-59e3-803e-7a19df1f2d4b")
-	)
-	(label "OE4_N"
-		(at 96.52 124.46 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "76e51b62-1b3d-5645-a667-5c1a436258f7")
-	)
-	(label "OE4_N"
-		(at 96.52 127 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "76e51b62-1b3d-5645-a667-5c1a436258f8")
+		(uuid "713990af-ae02-5579-b80b-8830c80c7407")
 	)
 	(label "V_AUDIO"
-		(at 248.92 332.74 180)
+		(at 172.72 236.22 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "781625d1-bcee-5fad-987f-4922abb49cbe")
+		(uuid "71aafe37-faf7-5bb0-b0de-a5e4b1cc0c9d")
+	)
+	(label "AUD_CIPO_A"
+		(at 325.12 236.22 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "75aa9fe0-5764-593a-a588-e364b45694f8")
+	)
+	(label "V_RADIO"
+		(at 248.92 284.48 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "7b83d218-e171-5472-945a-1182ed05087e")
+	)
+	(label "GND"
+		(at 172.72 256.54 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "817e2573-47db-5947-ab6c-ff6257cac484")
+	)
+	(label "RADIO_RESET_REQ_N_A"
+		(at 172.72 248.92 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "83c494cb-4d6f-5568-ac13-4e3f58b73c6c")
+	)
+	(label "AUD_COPI_B"
+		(at 96.52 119.38 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "859ef0df-5d50-58fa-9cfb-07f10de279e0")
+	)
+	(label "AUD_CSN_B"
+		(at 172.72 187.96 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a0904a9-4e0d-5792-9f8c-1e0b43ae664f")
+	)
+	(label "AUD_REQ_N_B"
+		(at 172.72 264.16 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "8aa9c358-b170-58db-8055-36251e631249")
+	)
+	(label "GND"
+		(at 248.92 238.76 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "8ebec80f-5ffc-5357-8e4a-e19adb099c0a")
+	)
+	(label "V_RADIO"
+		(at 96.52 129.54 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "90071e94-512f-5eeb-9b50-ee0fadbecb72")
+	)
+	(label "AUD_CSN_B"
+		(at 96.52 116.84 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "932566f7-aba6-5353-b816-e9a9e084ec0d")
 	)
 	(label "V_AUDIO"
-		(at 248.92 236.22 180)
+		(at 172.72 241.3 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "855fb159-5f3c-5f6f-933c-964e4fafd757")
+		(uuid "9675ff48-ae91-58cb-bf82-dcf9666bdf54")
 	)
 	(label "GND"
 		(at 35.56 25.4 0)
@@ -2073,15 +2133,15 @@
 		)
 		(uuid "978d08f5-155f-5d53-aa60-c919a1c08a1d")
 	)
-	(label "OE5_N"
-		(at 325.12 332.74 180)
+	(label "GND"
+		(at 96.52 93.98 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "985a371a-3b46-557c-b1c9-79a34472c729")
+		(uuid "98889694-adb8-537c-b21b-a892d4fa8e7c")
 	)
 	(label "V_AUDIO"
 		(at 35.56 30.48 0)
@@ -2093,145 +2153,85 @@
 		)
 		(uuid "98f5c807-3af2-5a4c-afd2-8758222be76f")
 	)
-	(label "AUD_CSN_B"
-		(at 96.52 116.84 180)
+	(label "AUD_RESET_N_B"
+		(at 96.52 114.3 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "a43a9761-546c-5530-9fc1-5ca6169146e0")
+		(uuid "99395d80-19c9-51a5-89a4-b7ee4c303a54")
 	)
-	(label "AUD_CIPO_A"
-		(at 325.12 236.22 180)
+	(label "OE4_N"
+		(at 96.52 127 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "a9028578-9db1-51e2-99b7-81394bd2afbd")
-	)
-	(label "AUD_SCLK_A"
-		(at 96.52 99.06 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "ada92b55-4b1d-5d21-8d50-070b73b57837")
-	)
-	(label "RADIO_RESET_REQ_N_A"
-		(at 172.72 248.92 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "b1440f79-2f1d-5c92-b458-c2627e15cf42")
-	)
-	(label "RADIO_RESET_REQ_N_A"
-		(at 172.72 284.48 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "b2e5f47d-c084-5761-813c-1135999e985f")
-	)
-	(label "V_RADIO"
-		(at 248.92 284.48 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "b4a22ba5-07f3-5f7b-a210-08a3d650f062")
-	)
-	(label "AUD_CSN_A"
-		(at 96.52 139.7 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "be7c6c5c-5d7d-5c8a-b5ca-de0510d09a84")
-	)
-	(label "AUD_SCLK_B"
-		(at 96.52 121.92 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "c286a2d5-9eec-5c9f-a117-b7e72c2acb13")
-	)
-	(label "AUD_CSN_B"
-		(at 172.72 187.96 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "c524ffeb-40c6-5215-9953-e37ff6e09621")
-	)
-	(label "V_AUDIO"
-		(at 96.52 91.44 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "d00aa8da-2ce3-5a32-86f9-fa37daea08e3")
-	)
-	(label "AUD_CSN_A"
-		(at 96.52 104.14 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "d7b67f3a-1e64-53c0-aa95-e417924d3a8d")
+		(uuid "a323ce5e-2bee-5be4-a4b5-47a2e570bd9f")
 	)
 	(label "GND"
-		(at 248.92 142.24 180)
+		(at 96.52 111.76 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "da814f54-5fcc-5228-842f-e43539d085cf")
+		(uuid "aa8f43bf-833f-52c1-b0ba-dd50dce72b1d")
 	)
-	(label "AUD_REQ_N_B"
-		(at 172.72 264.16 180)
+	(label "AUD_COPI_A"
+		(at 325.12 91.44 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "dd46ef06-3754-52b4-b855-bb3896c7ee48")
+		(uuid "b062d09d-dab5-588c-a4aa-4dc2fd547338")
 	)
-	(label "OE5_N"
-		(at 172.72 269.24 180)
+	(label "GND"
+		(at 248.92 287.02 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "df58077f-54dd-5774-bd15-e40fb5336215")
+		(uuid "b14ea856-b1df-503a-992c-e8b45d5c8fcf")
+	)
+	(label "GND"
+		(at 172.72 93.98 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b25825b6-18d7-51d7-af62-acf24edb19fe")
+	)
+	(label "AUD_CIPO_A"
+		(at 172.72 243.84 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b5bb4158-9b92-53fb-bcbe-ce4e8987f856")
+	)
+	(label "OE4_N"
+		(at 325.12 190.5 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "c9971c81-c52f-56a2-a260-333f83af9066")
 	)
 	(label "OE5_N"
 		(at 172.72 271.78 180)
@@ -2241,17 +2241,17 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "df58077f-54dd-5774-bd15-e40fb5336216")
+		(uuid "cb3d893a-10de-5e50-a857-94af245616d8")
 	)
-	(label "V_AUDIO"
-		(at 172.72 236.22 180)
+	(label "AUD_REQ_N_A"
+		(at 96.52 284.48 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "e137931c-db32-5c04-8c8e-1f43fc9a498d")
+		(uuid "cd787644-03ee-5fb6-b5a9-fbae60dce4c0")
 	)
 	(label "V_AUDIO"
 		(at 172.72 238.76 180)
@@ -2261,67 +2261,67 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e137931c-db32-5c04-8c8e-1f43fc9a498e")
+		(uuid "e26f454f-dcaf-561f-9e40-4f463152fcae")
+	)
+	(label "GND"
+		(at 172.72 251.46 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e3f8102b-abf7-5a43-af74-516fa44ee5fd")
 	)
 	(label "V_AUDIO"
-		(at 172.72 241.3 180)
+		(at 172.72 91.44 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "e137931c-db32-5c04-8c8e-1f43fc9a498f")
+		(uuid "ef2079d3-2a87-597a-8357-3b3eac7ff2d8")
 	)
-	(label "AUD_RESET_N_B"
-		(at 248.92 187.96 180)
+	(label "AUD_REQ_N_B"
+		(at 96.52 332.74 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "e2f83d6f-7073-545e-9306-fdf56f5b9e41")
+		(uuid "f27fa2e7-b3d0-543c-b63a-0693b150aac8")
 	)
-	(label "RADIO_RESET_REQ_N_B"
-		(at 172.72 332.74 180)
+	(label "OE5_N"
+		(at 172.72 269.24 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "eb8480be-6be3-5a11-be8f-20d31cb0ce26")
+		(uuid "f308b8b2-e898-51b6-92f3-5f190f7044c5")
 	)
-	(label "RADIO_RESET_REQ_N_B"
-		(at 172.72 261.62 180)
+	(label "V_AUDIO"
+		(at 248.92 236.22 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "f412af06-9232-5666-8172-b27838171b8b")
+		(uuid "f5d93be2-a1ff-5941-a01c-4e4e0fa79ef4")
 	)
-	(label "OE4_N"
-		(at 96.52 236.22 180)
+	(label "AUD_SCLK_A"
+		(at 96.52 99.06 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "f946029e-cd7b-573f-b523-2825467d7234")
-	)
-	(label "V_RADIO"
-		(at 172.72 274.32 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "feda3cc8-36c2-5e76-85a7-4dd69a0ce7a8")
+		(uuid "f633ad02-8212-5d2a-9467-9ef781d5bf57")
 	)
 	(hierarchical_label "V_AUDIO"
 		(shape input)

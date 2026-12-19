@@ -13,7 +13,7 @@ board inside the 55 x 90 mm enclosure envelope, marks the required placement
 zones, and places the selected radio module, audio processor, codec, domain
 isolators, primary regulators, and control-switch package envelopes.
 
-Sheet 05 has local routing for J501, D501, U6, C501, R501–504 and TP501–512. See
+Sheet 05 has local routing for J501, D501, U6, C501–503, R501–505 and TP501–514. See
 [ICD-001](../../docs/interfaces/ICD-001-headset.md) for the fixture mapping.
 Sheet 01 carries the coupon reverse FET, LTC2955-1, TPS22919, KILL FET,
 pulls and capacitors as a locally routed two-layer study. TP101 through TP109

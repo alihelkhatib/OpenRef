@@ -1731,16 +1731,6 @@
 		)
 		(uuid "a306236a-706c-566f-a4f8-2a6c2006fca2")
 	)
-	(label "GND"
-		(at 96.52 93.98 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "0774be54-0c1c-53e8-b0ec-8bc130f8a759")
-	)
 	(label "POWER_BUTTON_N"
 		(at 35.56 35.56 0)
 		(effects
@@ -1752,14 +1742,14 @@
 		(uuid "2e4a3d91-b1f1-5fbe-828e-c2fa0615fea1")
 	)
 	(label "GND"
-		(at 35.56 25.4 0)
+		(at 96.52 93.98 180)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "8681727b-aeab-56b8-adab-21257321ee40")
+		(uuid "4a904b2c-6cc5-5424-8fca-5a89cba18962")
 	)
 	(label "POWER_BUTTON_N"
 		(at 96.52 91.44 180)
@@ -1769,7 +1759,17 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b2d41d18-6079-51d6-ac12-a92d477fd112")
+		(uuid "7839e909-44cd-5d7e-a1af-50cd48c87aaa")
+	)
+	(label "GND"
+		(at 35.56 25.4 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "8681727b-aeab-56b8-adab-21257321ee40")
 	)
 	(hierarchical_label "POWER_BUTTON_N"
 		(shape output)

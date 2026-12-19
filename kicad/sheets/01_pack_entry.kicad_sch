@@ -1670,16 +1670,16 @@
 		)
 	)
 	(no_connect
+		(at 172.72 198.12)
+		(uuid "13b74d86-8558-5d50-9594-42c1c60b92b9")
+	)
+	(no_connect
 		(at 248.92 99.06)
-		(uuid "b93abb12-80c7-5dff-86b8-abd73d917ddf")
+		(uuid "4190de66-9eb3-5c18-a1c2-0fc0f3e213c0")
 	)
 	(no_connect
 		(at 248.92 101.6)
-		(uuid "b93abb12-80c7-5dff-86b8-abd73d917de0")
-	)
-	(no_connect
-		(at 172.72 198.12)
-		(uuid "be61ba06-dc2c-5778-bf33-4ada167bbfc8")
+		(uuid "5a98502c-849e-50cf-b5cd-c5937fc5cd16")
 	)
 	(wire
 		(pts
@@ -1792,54 +1792,74 @@
 		(uuid "f176a91c-74d4-50a7-b420-e1a2faf90706")
 	)
 	(label "ITIMER"
-		(at 172.72 322.58 180)
+		(at 248.92 213.36 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "067b4b38-fda7-5014-88a2-2aac8fdcb7ac")
-	)
-	(label "GND"
-		(at 96.52 259.08 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "0a1bd37e-0a01-55ff-a2f5-028df40ec720")
+		(uuid "017d136c-520c-54e6-98d2-3b139ba0fa8b")
 	)
 	(label "V_SHIP_ON"
-		(at 172.72 259.08 180)
+		(at 172.72 421.64 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "0b1655c8-325a-5dce-8ba8-5eeed9f77c83")
+		(uuid "0503906a-2221-504a-b985-177e4d090c5c")
 	)
-	(label "V_PACK_POLARIZED"
-		(at 248.92 160.02 180)
+	(label "OVLO"
+		(at 96.52 358.14 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "0c17426d-9622-56f1-88f5-a2d1e1cb5cd5")
+		(uuid "07af3d97-c96b-531c-b65a-c81c08ea4a32")
 	)
 	(label "GND"
-		(at 172.72 358.14 180)
+		(at 248.92 358.14 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "0db5d3c6-ee8d-5b7a-9659-75bb1ef25d9f")
+		(uuid "088b72e4-369a-5ef3-9819-e26e72dbe291")
+	)
+	(label "SHIP_KILL_N"
+		(at 248.92 226.06 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "09cf0b16-435b-555f-94d1-a9a568319a6a")
+	)
+	(label "RUN_RAW"
+		(at 96.52 124.46 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "0a1c96a7-16c5-597b-8673-ac7fde4585ea")
+	)
+	(label "SYSTEM_EN"
+		(at 325.12 124.46 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "0f9fbc17-186c-5737-8ee9-6f786dd2d5ba")
 	)
 	(label "GND"
 		(at 35.56 25.4 0)
@@ -1851,26 +1871,6 @@
 		)
 		(uuid "107084bc-24f5-5eef-abf8-b19f5d0e19a4")
 	)
-	(label "V_SHIP_ON"
-		(at 248.92 200.66 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "135a82ce-e8be-540e-890b-25da04ebcd29")
-	)
-	(label "FLT_N"
-		(at 248.92 198.12 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "19c37b1d-bd66-55dc-b537-aae8ba083617")
-	)
 	(label "VSYS_SWITCHED"
 		(at 35.56 60.96 0)
 		(effects
@@ -1881,115 +1881,15 @@
 		)
 		(uuid "19f25255-7055-56be-a1cd-be55678e9ebd")
 	)
-	(label "V_PACK_POLARIZED"
-		(at 96.52 203.2 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "1b2e58f8-933d-5c20-b2cf-306677466404")
-	)
 	(label "GND"
-		(at 172.72 325.12 180)
+		(at 325.12 193.04 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "1d423e65-fa33-5708-a603-6b386535991f")
-	)
-	(label "V_SHIP_ON"
-		(at 172.72 421.64 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "1fe5a12a-07d2-5688-a06a-94d41f037b6e")
-	)
-	(label "GND"
-		(at 325.12 93.98 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "2539a9d1-cc98-5853-a4d1-2e39017c80af")
-	)
-	(label "GND"
-		(at 172.72 292.1 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "25e8d11a-c1de-57ba-bbc4-fec24c00c06c")
-	)
-	(label "V_SHIP_ON"
-		(at 325.12 223.52 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "280a1945-ff40-54c3-b15f-b2d5d0704268")
-	)
-	(label "QOD"
-		(at 172.72 200.66 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "28eff62c-95a0-5459-bc90-8f622b140bae")
-	)
-	(label "AUXOFF_N"
-		(at 96.52 391.16 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "2a2c7eab-af8c-5929-8a00-ee156ebcfe50")
-	)
-	(label "GND"
-		(at 96.52 93.98 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "2b4d36ee-b7b4-5221-b7bf-c1bbe9432159")
-	)
-	(label "GND"
-		(at 96.52 325.12 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "2bedd069-4f46-55f2-86ac-49c2d5f783ab")
-	)
-	(label "VSYS_SWITCHED"
-		(at 96.52 127 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "2f79d540-4ed9-5bb7-9216-5df39e711ade")
+		(uuid "1c917539-eead-5225-ba57-139c8bc1e3eb")
 	)
 	(label "V_SHIP_ON"
 		(at 248.92 289.56 180)
@@ -1999,7 +1899,67 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "310b768c-8504-517a-ace5-bb63951af192")
+		(uuid "1dad5933-f00d-5176-84f3-0b6d9fdc7a67")
+	)
+	(label "POWER_BUTTON_N"
+		(at 172.72 223.52 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "1eb740fb-beb8-5a6d-8ab3-3a4dd02b8d39")
+	)
+	(label "VSYS_SWITCHED"
+		(at 96.52 127 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "21dbc843-e4fa-50e6-98d4-a45770289de1")
+	)
+	(label "PB_FILT"
+		(at 172.72 226.06 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "2310ccae-b0fb-5725-8f88-7686d7ce1be3")
+	)
+	(label "SHIP_KILL_N"
+		(at 248.92 421.64 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "25e0e8e2-fcbb-57cf-9147-43250ec2e1d3")
+	)
+	(label "OVLO"
+		(at 248.92 193.04 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "293b4c76-3ed5-5334-8e92-2b05847ba663")
+	)
+	(label "PACK_NTC"
+		(at 172.72 91.44 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "2edaa6a4-75c3-5833-991f-7c30381b1fec")
 	)
 	(label "POWER_BUTTON_N"
 		(at 35.56 30.48 0)
@@ -2011,15 +1971,35 @@
 		)
 		(uuid "31b8c8b4-4120-53ae-b9c9-a5ac54645836")
 	)
-	(label "VBAT_PROTECTED"
-		(at 248.92 162.56 180)
+	(label "GND"
+		(at 96.52 226.06 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "385f2b2e-1f85-574c-8102-5467c3f11a5d")
+		(uuid "348e3aae-de57-5ccb-a7cd-0cb496462fb9")
+	)
+	(label "VSYS_BLOCKED"
+		(at 248.92 203.2 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "35ea17b9-f09d-55b3-bb49-20bd17bd237e")
+	)
+	(label "SYSTEM_EN"
+		(at 325.12 91.44 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "393575d5-4111-5926-b085-db593c8631e2")
 	)
 	(label "SHIP_KILL_N"
 		(at 35.56 45.72 0)
@@ -2031,35 +2011,45 @@
 		)
 		(uuid "3b452b03-40b6-555e-8f33-de0c94eb3390")
 	)
-	(label "ITIMER"
-		(at 248.92 213.36 180)
+	(label "SHIP_KILL_N"
+		(at 96.52 193.04 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "3b6f88df-e07d-5277-92aa-408380275223")
+		(uuid "3d7727e1-5bdc-5bae-a22b-ce951e3e4da0")
 	)
-	(label "Q_GATE"
-		(at 248.92 157.48 180)
+	(label "FLT_N"
+		(at 325.12 454.66 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "3be57b0d-0799-5f99-97c3-5f8e5fba7259")
+		(uuid "3ffee2f9-30cd-5f30-9714-04a93ad049f8")
 	)
-	(label "GND"
-		(at 248.92 208.28 180)
+	(label "V_PACK_POLARIZED"
+		(at 248.92 160.02 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "3d231093-d5e8-52e4-9a1b-e652fa411f2e")
+		(uuid "40b259d5-5312-5267-9cff-cac4f8cd58f4")
+	)
+	(label "V_SHIP_ON"
+		(at 325.12 289.56 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "4284e3a6-3a24-51c0-9cbd-21c1e9db3967")
 	)
 	(label "PACK_NTC"
 		(at 96.52 96.52 180)
@@ -2069,67 +2059,67 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "40e0da24-45b3-53b2-8c3e-c76633561aac")
+		(uuid "42f6663a-0a61-528d-be6e-4a6693b640bc")
 	)
 	(label "GND"
-		(at 96.52 190.5 180)
+		(at 172.72 193.04 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "4507448b-be0c-558f-837c-d5ac7d434626")
+		(uuid "4454c2bf-da0f-5fa0-b9dd-b1714a64ca04")
+	)
+	(label "OVLO"
+		(at 172.72 355.6 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "4458fe90-5e64-5958-bcc0-24b98a7512f3")
+	)
+	(label "AUXOFF_N"
+		(at 96.52 391.16 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "45c0daac-4d38-5691-bee8-7f51286be8d9")
+	)
+	(label "V_SHIP_ON"
+		(at 248.92 322.58 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "46834a30-a83f-5561-b842-4c8ce7eadd4a")
+	)
+	(label "FLT_N"
+		(at 248.92 198.12 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "47685f01-2262-59f8-b169-148427a0ecc2")
 	)
 	(label "GND"
-		(at 96.52 198.12 180)
+		(at 248.92 93.98 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "4507448b-be0c-558f-837c-d5ac7d434627")
-	)
-	(label "V_PACK_POLARIZED"
-		(at 96.52 289.56 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "456a8b69-ccd1-56d3-980b-b246ebb93487")
-	)
-	(label "SHIP_INT_N"
-		(at 96.52 208.28 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "48e16d01-b5e2-5b31-8d08-47fb7dc8d9dc")
-	)
-	(label "GND"
-		(at 96.52 292.1 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "49c6d49d-31bf-56ca-9aa3-8e245c48211e")
-	)
-	(label "SYSTEM_EN"
-		(at 325.12 91.44 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "4a3883d4-4d02-5907-be9e-8362e24b3f9f")
+		(uuid "4c80d6e1-774b-5746-b6de-c1cb27b4b94f")
 	)
 	(label "SHIP_INT_N"
 		(at 35.56 40.64 0)
@@ -2141,25 +2131,35 @@
 		)
 		(uuid "4cd31203-548e-5b25-941c-fdf103725273")
 	)
-	(label "GND"
-		(at 248.92 358.14 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "50c10fdb-1f32-5a1f-bffa-90d67f7126d6")
-	)
 	(label "V_SHIP_ON"
-		(at 248.92 322.58 180)
+		(at 248.92 223.52 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "522aee47-eb23-560f-b9c7-5e079c11e741")
+		(uuid "4e3a479e-ada7-5982-9dd7-fdb46a44ecd5")
+	)
+	(label "Q_GATE"
+		(at 248.92 157.48 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "50a227f7-6390-546c-bd9c-1ca160b3ad82")
+	)
+	(label "GND"
+		(at 325.12 325.12 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "50cd81fd-612e-52b9-862d-a85e54f01d9c")
 	)
 	(label "GND"
 		(at 325.12 259.08 180)
@@ -2169,17 +2169,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "54bead2a-8de0-536c-97d7-3b43778e1716")
-	)
-	(label "VSYS_BLOCKED"
-		(at 325.12 190.5 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "55d134a9-d26b-541b-8d78-c838e7ec29a9")
+		(uuid "52b1f01e-7c32-5ba0-a8b4-e15a74a65fda")
 	)
 	(label "V_ALWAYS_ON"
 		(at 35.56 66.04 0)
@@ -2191,65 +2181,15 @@
 		)
 		(uuid "56fc8885-779c-5083-888b-89c2f1dd8ba3")
 	)
-	(label "KILL_GATE"
-		(at 96.52 256.54 180)
+	(label "V_PACK_POLARIZED"
+		(at 96.52 203.2 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "59ca6281-05d4-5105-9077-66f737713ebb")
-	)
-	(label "GND"
-		(at 325.12 193.04 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "5a598fd6-e3e0-51d3-8e3d-122a3e9520b8")
-	)
-	(label "V_SHIP_ON"
-		(at 248.92 223.52 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "5ad525b8-dba5-5940-b01b-aa1320bbe8a4")
-	)
-	(label "POWER_BUTTON_N"
-		(at 172.72 223.52 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "5f4b778c-e232-5d29-a14a-65dae4edf7c9")
-	)
-	(label "V_ALWAYS_ON"
-		(at 172.72 157.48 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "5f7c9448-a0d6-52a2-bc5d-16d838fd1ec4")
-	)
-	(label "SHIP_KILL_N"
-		(at 96.52 193.04 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "5f9c46d8-fc60-5c91-9a74-81a60e5bf8b8")
+		(uuid "5bc2c958-ebc5-57f8-92d4-dfa644cf5a0d")
 	)
 	(label "GND"
 		(at 248.92 292.1 180)
@@ -2259,17 +2199,77 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "63969585-1fab-5a33-917a-f63ebee6d8d7")
+		(uuid "5ced527c-eea4-5c4e-8d11-56d7d6825c17")
 	)
 	(label "GND"
-		(at 325.12 160.02 180)
+		(at 172.72 292.1 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "64578175-7bc3-5c82-b348-493722631327")
+		(uuid "5e6a3af2-5a5a-59e2-b2e7-73cf1ce8c8f7")
+	)
+	(label "GND"
+		(at 325.12 292.1 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "5fc0e30c-aeb0-51ed-9203-9407a7bd79df")
+	)
+	(label "QOD"
+		(at 172.72 256.54 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "6289c8cd-5559-5810-95cd-5a52ba6ea07f")
+	)
+	(label "VBAT_PROTECTED"
+		(at 248.92 162.56 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "631b6912-356e-57fe-90ab-42e6c5b72865")
+	)
+	(label "KILL_GATE"
+		(at 325.12 157.48 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "6329d0f4-29ee-5213-8d06-2a97f97a3bcd")
+	)
+	(label "VSYS_BLOCKED"
+		(at 325.12 190.5 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "644cfc1b-a861-5cc0-98dc-b1b72cd9433e")
+	)
+	(label "VBAT_PROTECTED"
+		(at 172.72 388.62 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "653528d1-f146-5b43-a399-a4655dd4254b")
 	)
 	(label "SHIP_KILL_N"
 		(at 325.12 162.56 180)
@@ -2279,47 +2279,37 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6a5ce475-ee58-53da-8c7a-d9353f09c173")
+		(uuid "654064fa-4388-511f-bd97-405d7060395a")
 	)
 	(label "GND"
-		(at 248.92 93.98 180)
+		(at 172.72 325.12 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "72f1e930-e8cc-5134-bacd-0b1bdb9fbe81")
+		(uuid "67ab3ea7-8ebe-5733-a5ef-055184487697")
 	)
-	(label "RUN_RAW"
-		(at 96.52 124.46 180)
+	(label "VSYS_BLOCKED"
+		(at 248.92 91.44 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "7594ac1c-ac89-5408-a4d7-51ff8fc602e3")
+		(uuid "69e30e01-e335-5988-8c8e-9005d127fa14")
 	)
 	(label "GND"
-		(at 96.52 226.06 180)
+		(at 96.52 190.5 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "76096f9e-2ed0-55d5-bb06-1a88b1baad23")
-	)
-	(label "FLT_N"
-		(at 325.12 358.14 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "772c4c41-d8e3-554a-9912-21d4881576f1")
+		(uuid "6e3d00ec-b515-5986-b35a-c49a1cc2e430")
 	)
 	(label "V_SHIP_ON"
 		(at 35.56 76.2 0)
@@ -2331,125 +2321,55 @@
 		)
 		(uuid "7772a316-2d01-5d51-b533-4ec9af356237")
 	)
-	(label "VSYS_BLOCKED"
-		(at 248.92 203.2 180)
+	(label "SHIP_ENABLE"
+		(at 96.52 205.74 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "78799d3f-8e82-5a89-be4c-6557e499d928")
-	)
-	(label "OVLO"
-		(at 96.52 358.14 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "7cd5cec8-177a-55b5-b71c-c8c303b24f5d")
-	)
-	(label "V_PACK_POLARIZED"
-		(at 172.72 190.5 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "83647e4f-3808-5fe8-8029-fd032397cd06")
-	)
-	(label "VSYS_BLOCKED"
-		(at 248.92 91.44 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "83d83117-39a1-59bd-b7f7-1a44d97bcfc1")
-	)
-	(label "VBAT_PROTECTED"
-		(at 96.52 91.44 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "8594ccf0-0b07-5d9e-87d1-bf8228e6aa64")
+		(uuid "79201feb-528f-552b-895b-0d3f39b8ac6a")
 	)
 	(label "ILM"
-		(at 248.92 355.6 180)
+		(at 248.92 210.82 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "8679b4b0-dc32-59a9-965c-c4f563c2f0e1")
-	)
-	(label "SHIP_INT_N"
-		(at 325.12 421.64 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "8797fb49-7f16-514b-8fa3-972d889cc438")
-	)
-	(label "SYSTEM_EN"
-		(at 248.92 96.52 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "87aa1752-03ee-50d1-a15e-6c79adce1813")
-	)
-	(label "GND"
-		(at 248.92 388.62 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "8b028887-6946-535f-a455-590538b8075d")
-	)
-	(label "Q_GATE"
-		(at 96.52 223.52 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "8cc3a7cc-578d-5c65-af33-149c52f76fc8")
+		(uuid "793904e4-e5d1-59f9-baa6-150b121994b3")
 	)
 	(label "VSYS_BLOCKED"
-		(at 248.92 454.66 180)
+		(at 96.52 388.62 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "8e0629bf-3317-550e-a89f-340308438d32")
+		(uuid "7944c333-58b2-5ef1-9a1c-e048ce718fe5")
 	)
-	(label "FLT_N"
-		(at 325.12 454.66 180)
+	(label "V_PACK_POLARIZED"
+		(at 325.12 388.62 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "924d755f-2a53-5027-a376-130a7c92ebda")
+		(uuid "799a1087-29de-5c9b-bf51-0880196ffc91")
+	)
+	(label "V_ALWAYS_ON"
+		(at 172.72 157.48 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "7c1d11c0-ff51-5262-9b2e-cb917feac246")
 	)
 	(label "AUXOFF_N"
 		(at 248.92 195.58 180)
@@ -2459,17 +2379,97 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "939c4a16-05b5-51cf-aa90-62ec8f8d50f6")
+		(uuid "7f75690e-c99c-5ae2-830b-358aaea62016")
 	)
-	(label "TMR"
-		(at 325.12 256.54 180)
+	(label "GND"
+		(at 248.92 127 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "93fc552a-bfc2-58c7-90fb-3363a4bd0d42")
+		(uuid "7fdb8462-1c3f-5ba0-be46-1e7a3ffef833")
+	)
+	(label "DVDT"
+		(at 248.92 205.74 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "80bfcedd-933f-5171-9181-889f7418f1c9")
+	)
+	(label "POWER_BUTTON_N"
+		(at 172.72 454.66 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "80cb3d8c-1501-59ac-ab5e-26dc24980702")
+	)
+	(label "Q_GATE"
+		(at 96.52 223.52 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "82c444e4-c70a-587a-b60f-45e7c76415e5")
+	)
+	(label "PB_FILT"
+		(at 248.92 256.54 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "8720b3d8-8109-5d41-9e05-f5280b0617f3")
+	)
+	(label "UVLO"
+		(at 248.92 190.5 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "88b16223-1bde-5a80-830c-bd4fafa63275")
+	)
+	(label "V_PACK_POLARIZED"
+		(at 172.72 190.5 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "88fd96ba-e009-5a06-9b3e-82b3f3256755")
+	)
+	(label "SHIP_ENABLE"
+		(at 96.52 421.64 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "8941ca19-9ec8-5d56-9d6e-21f6f5bf7efa")
+	)
+	(label "QOD"
+		(at 172.72 200.66 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "8c428680-58cc-5769-8bdf-93da1f236803")
 	)
 	(label "VSYS_BLOCKED"
 		(at 35.56 55.88 0)
@@ -2481,95 +2481,115 @@
 		)
 		(uuid "949a5879-1c77-5ed6-99de-d313396e5716")
 	)
-	(label "V_PACK_POLARIZED"
-		(at 325.12 388.62 180)
+	(label "KILL_GATE"
+		(at 96.52 256.54 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "94c3e8ca-1954-5eda-a061-75846b6642a0")
+		(uuid "94c15eb3-7c37-52a8-91e1-186644ddb804")
 	)
-	(label "PB_FILT"
-		(at 248.92 256.54 180)
+	(label "V_SHIP_ON"
+		(at 325.12 223.52 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "99e86159-e799-5ceb-a7be-0a018c484f9d")
+		(uuid "95c56e3f-b519-524a-aca2-0fc92956e34e")
 	)
-	(label "QOD"
-		(at 172.72 256.54 180)
+	(label "GND"
+		(at 96.52 292.1 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "9a3d8e92-6cc7-5c36-a279-b76791cb9b5e")
+		(uuid "9b7512bb-3c1f-5e34-9ef7-76b44216ca94")
 	)
-	(label "SHIP_ENABLE"
-		(at 96.52 205.74 180)
+	(label "GND"
+		(at 248.92 208.28 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "9f7c15e3-7f5c-5138-be41-dedaf4378e1f")
+		(uuid "9d6f6a92-ca95-5521-8dde-d45ad2daec6d")
 	)
-	(label "ILM"
-		(at 248.92 210.82 180)
+	(label "GND"
+		(at 248.92 259.08 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "9fe06412-a177-5b08-a272-1c146da0f966")
+		(uuid "a26e2e29-8deb-5bb9-a845-d698f36d7781")
 	)
-	(label "POWER_BUTTON_N"
-		(at 172.72 454.66 180)
+	(label "VBAT_PROTECTED"
+		(at 96.52 91.44 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "a0a6a42e-87b9-5337-8de5-003bc0feaaf4")
+		(uuid "a31b77e7-157e-58ef-8085-30961846c479")
+	)
+	(label "GND"
+		(at 96.52 198.12 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "a33c77cd-b79b-595f-9038-997744bc4333")
 	)
 	(label "UVLO"
-		(at 248.92 325.12 180)
+		(at 325.12 322.58 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "a3e374be-7573-5004-a023-5849c8c7e580")
+		(uuid "a6619e52-9ba5-5f02-8d5c-88a2448880df")
 	)
-	(label "SHIP_KILL_N"
-		(at 248.92 421.64 180)
+	(label "VSYS_BLOCKED"
+		(at 172.72 124.46 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "a5fd8638-ba9f-5923-a4fb-7e416ff6edb7")
+		(uuid "a6bc927e-6c52-5b9c-b685-73c85fe1ccc5")
 	)
-	(label "SHIP_KILL_N"
-		(at 248.92 226.06 180)
+	(label "V_PACK_POLARIZED"
+		(at 172.72 289.56 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "a743b0b8-c455-5ff9-b988-ee6a088079ed")
+		(uuid "a7a06abd-d098-5527-9623-cb46e69ff66f")
+	)
+	(label "GND"
+		(at 172.72 358.14 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "a8052b28-9e54-5b87-a3f9-1d97d8167910")
 	)
 	(label "V_PACK_POLARIZED"
 		(at 35.56 71.12 0)
@@ -2581,25 +2601,65 @@
 		)
 		(uuid "a89ef4be-bbf3-5a64-9d1c-0d734f405f88")
 	)
-	(label "KILL_GATE"
-		(at 96.52 454.66 180)
+	(label "ILM"
+		(at 248.92 355.6 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "ab99227e-a4ea-54e5-812c-931bcdf45e41")
+		(uuid "ade37b1c-ad27-5e99-a959-d02c3b5dff43")
 	)
-	(label "VBAT_PROTECTED"
-		(at 172.72 388.62 180)
+	(label "TMR"
+		(at 325.12 256.54 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "afe5e94b-3831-50b0-919d-47d9ba91265c")
+		(uuid "b20fefa1-f1eb-5442-8484-47c98c1dd758")
+	)
+	(label "SHIP_INT_N"
+		(at 96.52 208.28 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b220e47a-130e-5001-ad52-cfe54f211c50")
+	)
+	(label "V_SHIP_ON"
+		(at 248.92 200.66 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b2c8d914-c1e1-5c11-9cd3-acd602e65eba")
+	)
+	(label "VSYS_BLOCKED"
+		(at 325.12 355.6 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b54e30e7-0b2c-5d0e-b6f3-8ccca110f43c")
+	)
+	(label "GND"
+		(at 325.12 160.02 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b847ad21-dd85-5f24-9160-0fb370d81fdd")
 	)
 	(label "SHIP_INT_N"
 		(at 325.12 226.06 180)
@@ -2609,117 +2669,37 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b1ff7461-7577-5464-9ee9-7fa5a3d407e4")
+		(uuid "b9146c33-986a-53d4-824b-1f0b606b3cc2")
 	)
-	(label "GND"
-		(at 172.72 193.04 180)
+	(label "DVDT"
+		(at 96.52 322.58 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "b6de49bf-d25b-5458-bf26-c8f044837efb")
-	)
-	(label "PACK_NTC"
-		(at 172.72 91.44 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "b8a465e7-114a-5d1c-9c1c-1f481737f782")
-	)
-	(label "PB_FILT"
-		(at 96.52 200.66 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "bcb5c01a-1d3d-505b-a1bd-c81ec38df66a")
-	)
-	(label "GND"
-		(at 325.12 325.12 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "bec7481e-bd99-5f76-a00a-def5017b82ed")
-	)
-	(label "OVLO"
-		(at 172.72 355.6 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "bfc1ddc3-f7c5-5e3a-91df-1cf5e8af66be")
-	)
-	(label "SYSTEM_EN"
-		(at 325.12 124.46 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "c02c3ea7-1ca7-5c48-9e77-fac4b40185f3")
-	)
-	(label "GND"
-		(at 325.12 292.1 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "c28a195c-b0ee-5bc7-9d99-6798ec663713")
-	)
-	(label "RUN_RAW"
-		(at 248.92 104.14 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "c6ccd97a-d0f1-5889-8606-92344a0f2e97")
-	)
-	(label "V_PACK_POLARIZED"
-		(at 172.72 289.56 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "c8d20ff4-f6fe-5cab-90ba-8f638ac46522")
+		(uuid "ba921c8f-19e2-5146-8326-71b18641ca37")
 	)
 	(label "V_SHIP_ON"
-		(at 172.72 203.2 180)
+		(at 96.52 355.6 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "c91dd52f-69b2-5734-b49c-5ccb9425638f")
+		(uuid "c1fae30a-748e-50b7-9c66-4e7ca461c524")
 	)
-	(label "VSYS_SWITCHED"
-		(at 96.52 157.48 180)
+	(label "KILL_GATE"
+		(at 96.52 454.66 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "cae9c141-51c1-5931-9b53-b234d21f210d")
+		(uuid "c2a525ec-b64b-57f4-be4f-eb2ce46932be")
 	)
 	(label "SHIP_ENABLE"
 		(at 35.56 35.56 0)
@@ -2731,15 +2711,15 @@
 		)
 		(uuid "cda4ff46-33c6-55ed-b14f-40c1d5036498")
 	)
-	(label "RUN_RAW"
-		(at 248.92 124.46 180)
+	(label "VSYS_SWITCHED"
+		(at 96.52 157.48 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "cdbea9f6-c3bb-57a1-b5e1-bf77a93aa063")
+		(uuid "ce3f7dff-3d9e-5a7b-a9ea-801e18f929f7")
 	)
 	(label "VBAT_PROTECTED"
 		(at 35.56 50.8 0)
@@ -2751,25 +2731,75 @@
 		)
 		(uuid "ce4859fd-a073-5585-aba4-5062d815caaf")
 	)
-	(label "TMR"
-		(at 96.52 195.58 180)
+	(label "FLT_N"
+		(at 325.12 358.14 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "d223b696-b4da-51a6-b0df-cfcfe484c062")
+		(uuid "d19f6056-f4bc-5d20-b951-f9bc74a20cf0")
 	)
-	(label "VSYS_BLOCKED"
-		(at 325.12 355.6 180)
+	(label "SHIP_INT_N"
+		(at 325.12 421.64 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "d27d1262-a230-5328-87d7-09cfad6a9be9")
+		(uuid "d1b10ac0-778e-576d-9b0a-96173992df47")
+	)
+	(label "V_PACK_POLARIZED"
+		(at 96.52 289.56 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "d300e1a0-c585-530b-91da-a73527569df5")
+	)
+	(label "RUN_RAW"
+		(at 248.92 104.14 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "d35e4535-df81-528b-971f-574733053915")
+	)
+	(label "ITIMER"
+		(at 172.72 322.58 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "d40477bf-4e4c-5a7d-95a2-bfcc5bdc6ccc")
+	)
+	(label "GND"
+		(at 96.52 93.98 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "d917fccc-0af2-5816-90b6-f89cd0fe2a8c")
+	)
+	(label "GND"
+		(at 325.12 93.98 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "dbc3b90e-b1e8-548d-af52-09b6ac4ce47d")
 	)
 	(label "V_ALWAYS_ON"
 		(at 172.72 127 180)
@@ -2779,77 +2809,107 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d40513dc-09dd-500c-b11f-a034729474cb")
-	)
-	(label "OVLO"
-		(at 248.92 193.04 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "d6ba6c61-91cc-5801-8750-9b229ab1d937")
-	)
-	(label "SHIP_ENABLE"
-		(at 96.52 421.64 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "d6bf894e-5c25-59d3-ad9f-25c035800bb6")
-	)
-	(label "DVDT"
-		(at 96.52 322.58 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "de121036-c0ff-5e47-a1aa-e9bc0b910626")
-	)
-	(label "GND"
-		(at 248.92 259.08 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "deb7d6a3-f3ac-5d04-9730-796147f05e6b")
-	)
-	(label "VSYS_BLOCKED"
-		(at 96.52 388.62 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "e09e507e-6a16-5c83-9fd2-37af7ffb704d")
-	)
-	(label "PB_FILT"
-		(at 172.72 226.06 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "e42db3f7-16db-5b35-bf1f-33c5fc2267e5")
+		(uuid "dee8cfa4-a866-5879-bbbd-0fb20b7987cb")
 	)
 	(label "V_SHIP_ON"
-		(at 96.52 355.6 180)
+		(at 172.72 259.08 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "ead6b081-fa9b-575e-9f15-dce4cf92dec0")
+		(uuid "dfac638a-72ab-51f7-a80b-99322ab993d5")
+	)
+	(label "PB_FILT"
+		(at 96.52 200.66 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e1abf6c6-4867-52d9-9219-3cf2389fe385")
+	)
+	(label "VSYS_BLOCKED"
+		(at 248.92 454.66 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e66c4a58-28d9-5b52-9163-a03360adb299")
+	)
+	(label "GND"
+		(at 96.52 325.12 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e66d3801-c0e6-586d-9597-f82a8edaec3a")
+	)
+	(label "RUN_RAW"
+		(at 248.92 124.46 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e99b0f9d-e404-5f56-9694-e65371d1489e")
+	)
+	(label "GND"
+		(at 96.52 259.08 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e9e1dc19-6bc4-505b-8a6b-a9d88928af7b")
+	)
+	(label "TMR"
+		(at 96.52 195.58 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "eb7e1fd5-1d95-5811-a07d-682387ce4193")
+	)
+	(label "UVLO"
+		(at 248.92 325.12 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed0a3cb4-cb84-58f2-9cf0-df5a98cb877e")
+	)
+	(label "V_SHIP_ON"
+		(at 172.72 203.2 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed70123e-06a5-5ce3-94d3-1be683558ba6")
+	)
+	(label "GND"
+		(at 248.92 388.62 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f6d13835-5aff-5e28-9740-f66588577f6b")
 	)
 	(label "SHIP_ENABLE"
 		(at 172.72 195.58 180)
@@ -2859,77 +2919,17 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f2a160b4-1d8d-54f6-89a1-4e02de2c51c5")
+		(uuid "f93a2b87-1034-5ea2-9165-42c800f56eef")
 	)
-	(label "KILL_GATE"
-		(at 325.12 157.48 180)
+	(label "SYSTEM_EN"
+		(at 248.92 96.52 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "f4fa8af1-8361-5aa0-bb25-75bb452bec72")
-	)
-	(label "VSYS_BLOCKED"
-		(at 172.72 124.46 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "f63c3e9c-289c-523e-b042-2fe6088368ac")
-	)
-	(label "DVDT"
-		(at 248.92 205.74 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "f9320f22-8e97-5114-b69a-af6bec87bd00")
-	)
-	(label "UVLO"
-		(at 248.92 190.5 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "f967e0a5-07ba-502e-9cd5-19ecaaac7c96")
-	)
-	(label "GND"
-		(at 248.92 127 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "fadac2ca-1d1e-5562-aa68-6d3fc83164a2")
-	)
-	(label "UVLO"
-		(at 325.12 322.58 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "fb99be73-f987-510f-80b9-22358a16c9bd")
-	)
-	(label "V_SHIP_ON"
-		(at 325.12 289.56 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "ff0374bc-30f9-5b87-b990-2c90b641fa1f")
+		(uuid "fdc6dbf3-7a4b-5442-902b-f953c0eddd9b")
 	)
 	(hierarchical_label "V_ALWAYS_ON"
 		(shape output)
