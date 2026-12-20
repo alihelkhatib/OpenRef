@@ -78,7 +78,7 @@ def schematic(lines, path, parts=PARTS):
             if "U4" in parts:
                 y += 15.24*(i//4)
             if "U8" in parts:
-                x, y = 101.6 + 76.2*(i%6), 76.2 + 45.72*(i//6)
+                x, y = 88.9 + 66.04*(i%7), 63.5 + 43.18*(i//7)
         if parts is PARTS and i >= 13:
             y += 12.7 + (i//3-4)*12.7
         bom = "no" if ref.startswith("TP") or ref == "J101" else "yes"

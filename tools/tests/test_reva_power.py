@@ -23,9 +23,9 @@ def test_coupon_pin_map_and_values():
                  Q1_GATE="Q_GATE", VSYS="VSYS_BLOCKED")
     for ref, value, _, pins in coupon:
         key = ref[0] + str(100 + int(ref[1:])) if ref[1:].isdigit() else ""
-        if key not in PARTS or key == "J101":  # Replaces two-terminal coupon input.
+        if key not in (PARTS | SUPERVISOR) or key == "J101":  # Replaces two-terminal coupon input.
             continue
-        actual, _, nets, *_ = PARTS[key]
+        actual, _, nets, *_ = (PARTS | SUPERVISOR)[key]
         assert actual == value.removesuffix("#TRMPBF").removesuffix("F")
         assert {str(i): n for i, n in enumerate(nets, 1) if n} == {
             i: names.get(n, n) for i, n in pins.items()}
@@ -52,6 +52,9 @@ def test_regulator_configuration():
 
 
 def test_runtime_gate():
+    assert SUPERVISOR["U204"][2] == (None, "SHIP_INT_N", "GND", "SHIP_IRQ", "V_ALWAYS_ON")
+    assert SUPERVISOR["Q102"][2] == ("KILL_GATE", "GND", "SHIP_KILL_N")
+    assert SUPERVISOR["R117"][2] == ("VSYS_BLOCKED", "V_ALWAYS_ON")
     assert SUPERVISOR["U202"][2] == ("RUN_ARMED", "RUN_REQUEST", "GND", "SYSTEM_EN", "V_ALWAYS_ON")
     supply = "V_ALWAYS_ON"
     assert SUPERVISOR["U203"][2] == ("RUN_REQUEST", supply, None, "GND",

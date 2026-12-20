@@ -80,7 +80,16 @@ measure loaded voltage at TP281. TP282 exposes open-drain PG for an
 external pull-up to a compatible powered rail. Never infer power-good from
 a floating test point. U8 does not provide codec rail feedback.
 
-KiCad ERC reports 28 `label_dangling` errors. Those errors are the executable
+Sheet 02 owns R117 at the VSYS_BLOCKED to V_ALWAYS_ON boundary and the
+Q102 shutdown driver. TP108 is an active-high gate request with R106
+holding it low. TP106 is the active-low controller input. The pull-up
+holds it high when V_SHIP_ON is valid and Q102 is off. Check the forced-off
+path independently of firmware. [U204](https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf)
+inverts SHIP_INT_N to a positive request at TP204. Compare TP107 and TP204
+while V_ALWAYS_ON is valid. Check for false pulses during supply ramps.
+TP204 remains a monitor pending the shutdown policy circuit.
+
+KiCad ERC reports 25 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 

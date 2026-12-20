@@ -26,7 +26,8 @@ pulls and capacitors with local routing. TP101 through TP109
 expose battery input, local ground, polarized input, enable, switched output,
 KILL, interrupt, KILL gate and button respectively. U102 pin 4 stays open.
 The controller and FET symbols use passive pin blocks, so ERC cannot check
-pin direction. Ground still needs a return plane and current paths need
+pin direction. U204 and C204 occupy the old U9 reservation. TP204 carries
+the inverted interrupt on the always-on side. Current paths need
 width, via, transient and thermal review before energizing. U103 uses the
 coupon RPW0010A footprint in OpenRef.pretty. TP110 exposes VSYS_BLOCKED
 and TP111 exposes FLT_N. Confirm divider thresholds, fault behavior, ILM

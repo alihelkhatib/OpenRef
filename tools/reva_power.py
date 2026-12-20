@@ -15,6 +15,8 @@ SHARED = {G, B, AON, "SYSTEM_EN"}
 CAPTURED = {"01": BOUND | SHARED, "02": {G, AON, "SYSTEM_EN"}, "06": {G, B}, "07": {G, "V_AUDIO", "V_RADIO"}}
 CAPTURED["05"] = {G, "V_CODEC", "CODEC_MUTE_N"}
 SHARED.update((RUN, "V_CODEC", "V_RADIO", "V_AUDIO"))
+SHARED.update((K, I, SYS))
+CAPTURED["02"].update((K, I, SYS))
 CAPTURED["02"].update((RUN, "V_CODEC", "V_RADIO", "RADIO_EN", "V_AUDIO", "AUDIO_EN"))
 PTT = "PTT_N"
 CONTROLS = {"SW1": ("PTT KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
@@ -27,7 +29,7 @@ CONTROLS = {"SW1": ("PTT KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6
 def net_path(name):
     if name == PTT:
         return "/06_controls_status/" + name
-    if name in ("UV_OK", "RUN_REQUEST", "RUN_ARMED") or (
+    if name in ("UV_OK", "RUN_REQUEST", "RUN_ARMED", "KILL_GATE", "SHIP_IRQ") or (
             name.startswith(("RADIO_", "CODEC_", "AUDIO_")) and name not in SHARED):
         return "/02_power_sequence/" + name
     return ("/" if name in SHARED else "/01_pack_entry/") + name
@@ -111,6 +113,18 @@ for i, (net, x, y) in enumerate([
     PARTS[f"TP{101+i}"] = (net, PAD, (net,), x, y, 0)
 
 
+SUPERVISOR.update({
+    "U204": ("SN74LVC1G14DCKR", "Package_TO_SOT_SMD:SOT-353_SC-70-5",
+             (None, I, G, "SHIP_IRQ", AON), 42, 37, 0),
+    "C204": ("100n", "Capacitor_SMD:C_0402_1005Metric", (AON, G), 43, 35.2, 180),
+    "TP204": ("SHIP_IRQ", PAD, ("SHIP_IRQ",), 45, 37.5, 0),
+})
+# Preserve routing order while assigning the always-on interface to sheet 02.
+POWER_LAYOUT = SUPERVISOR | PARTS
+for ref in ("Q102", "R106", "TP108", "R117"):
+    SUPERVISOR[ref] = PARTS.pop(ref)
+
+
 def route(start, goal, blocked, via_blocked, link=False, audio=False):
     """Shortest Manhattan paths on a 0.1 mm grid, penalizing layer changes."""
     from heapq import heappop, heappush
@@ -153,7 +167,7 @@ def place_power(board, add, pcb, link=False, audio=False):
     import reva_headset
     from math import ceil
     groups, obstacles = {}, []
-    parts = reva_link.PARTS if link else SUPERVISOR | PARTS
+    parts = reva_link.PARTS if link else POWER_LAYOUT
     if not link and not audio:
         parts = {ref: data for ref, data in parts.items() if ref not in reva_regulators.PARTS}
     if audio:
@@ -199,10 +213,10 @@ def place_power(board, add, pcb, link=False, audio=False):
                     sign = 1 if center[0] > x*10 else -1
                     obstacles.append((name, (center[0]+sign*8, center[1], 0), 5, 1))
     obstacles.append((None, (235,235,0), 15, 15))
-    obstacles.extend([(None, (280,370,0), 19,19), (None,(420,370,0),19,19),
+    obstacles.extend([(None,(280,370,0),19,19),
                       (None,(445,330,1),15,5), (None,(440,330,0),4,4)])
-    order = ["PACK_NTC", V, E, I, "UVLO", "OVLO", "ILM", "ITIMER", "DVDT", "AUXOFF_N", "FLT_N",
-             "RUN_REQUEST", "RUN_ARMED", "UV_OK", "SYSTEM_EN", RUN, "RUN_RAW", AON, SYS, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]
+    order = ["PACK_NTC", V, E, "SHIP_IRQ", I, "UVLO", "OVLO", "ILM", "ITIMER", "DVDT", "AUXOFF_N", "FLT_N",
+             "RUN_REQUEST", "RUN_ARMED", "UV_OK", "SYSTEM_EN", RUN, "RUN_RAW", SYS, S, AON, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]
     if link:
         order = sorted(groups, key=lambda name: (not name.startswith("OE"), len(groups[name])))
         order.remove(G)
