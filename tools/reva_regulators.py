@@ -67,6 +67,8 @@ def place(board, add, pcb, resolve):
         local(G, (-1.2,.5), (-1.2,1), (0,1), w=.2)
         local(G, (-4.6,-2), (-4.6,0), (-4.6,4.5), (0,4.5))
         local(G, (0,-3), (0,0), (0,4.5), w=.5)
+        for offset in (-1.65, 1.65):
+            via(G, x, Y+offset)
         local(G, (0,0), (1.2,0))
         for sign, switch, rail in [(-1,lx,VIN), (1,ly,raw)]:
             local(switch, (1.2,.5*sign), (2.3,.5*sign), (3.2,1.4*sign), (4.6,1.4*sign))

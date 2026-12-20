@@ -81,6 +81,7 @@ def generate() -> None:
     # repeated generation byte-for-byte stable and prevents source diff churn.
     pcbnew.KIID.SeedGenerator(0x4F524856)
     board = pcbnew.BOARD()
+    board.SetCopperLayerCount(4)
     # The selected FGM230 module land pattern has 0.141 mm diagonal copper
     # separation at four castellated corners, so the scaffold uses a 0.10 mm
     # absolute minimum.  Final production rules require CM review.
@@ -162,6 +163,18 @@ def generate() -> None:
                     nc = pcbnew.NETINFO_ITEM(board, f"unconnected-({ref}-Pad{pin})")
                     board.Add(nc)
                     fp.FindPadByNumber(str(pin)).SetNet(nc)
+    # Stop before the unresolved module / antenna boundary.
+    plane = pcbnew.ZONE(board)
+    plane.SetLayer(pcbnew.In1_Cu)
+    plane.SetNet(board.FindNet("/GND"))
+    plane.SetLocalClearance(pcbnew.FromMM(.2))
+    plane.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    outline = plane.Outline()
+    outline.NewOutline()
+    for x, y in [(20.6,20.6),(71.4,20.6),(71.4,85.5),(20.6,85.5)]:
+        outline.Append(mm(x,y))
+    board.Add(plane)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(str(OUT), board)
 
     manifest = {

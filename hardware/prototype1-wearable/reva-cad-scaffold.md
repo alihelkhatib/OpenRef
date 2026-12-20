@@ -22,7 +22,7 @@ harness separately in the assembly list.
 Sheet 05 has local routing for J501, D501, U6, C501–503, R501–505 and TP501–514. See
 [ICD-001](../../docs/interfaces/ICD-001-headset.md) for the fixture mapping.
 Sheet 01 carries the coupon reverse FET, LTC2955-1, TPS22919, KILL FET,
-pulls and capacitors as a locally routed two-layer study. TP101 through TP109
+pulls and capacitors with local routing. TP101 through TP109
 expose battery input, local ground, polarized input, enable, switched output,
 KILL, interrupt, KILL gate and button respectively. U102 pin 4 stays open.
 The controller and FET symbols use passive pin blocks, so ERC cannot check
@@ -50,8 +50,11 @@ mask expansion and thermal performance before fabrication.
 
 Sheet 07 includes local translator breakout routing. The U1 envelope moved
 0.75 mm left for fixture access. The processors and codec
-still lack routing. The provisional two-layer return tracks need a plane
-and signal integrity review before any high-speed test. U6 is routed
+still lack routing. This provisional four-layer study uses In1.Cu for ground
+through Y=85.5 mm and reserves In2.Cu for distribution. The plane stops
+before the RF region pending antenna selection and module ground design.
+U7 and U9 have ground stitching outside the exposed pads. Review the stack,
+return continuity and signal integrity before any high-speed test. U6 is routed
 locally to the output resistors and earpiece. Its upstream drive remains open.
 Generating Gerbers from it is prohibited.
 

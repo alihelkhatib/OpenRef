@@ -56,6 +56,8 @@ def test_runtime_gate():
 
 def test_pack_entry_board():
     board = (ROOT / "kicad/kicad.kicad_pcb").read_text()
+    assert '(layer "In1.Cu")' in board and '(filled_polygon' in board
+    assert '"In2.Cu" signal' in board
     actual = {}
     for fp in board.split('\n\t(footprint "')[1:]:
         ref = re.search(r'\(property "Reference" "([^"]+)"', fp)[1]
