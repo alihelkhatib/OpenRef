@@ -14,21 +14,21 @@ BOUND = {P, S, K, E, I, B, V, SYS, RUN, AON}
 SHARED = {G, B, AON, "SYSTEM_EN"}
 CAPTURED = {"01": BOUND | SHARED, "02": {G, AON, "SYSTEM_EN"}, "06": {G, B}, "07": {G, "V_AUDIO", "V_RADIO"}}
 CAPTURED["05"] = {G, "V_CODEC", "CODEC_MUTE_N"}
-SHARED.update((RUN, "V_CODEC", "V_RADIO"))
-CAPTURED["02"].update((RUN, "V_CODEC", "V_RADIO", "RADIO_EN"))
+SHARED.update((RUN, "V_CODEC", "V_RADIO", "V_AUDIO"))
+CAPTURED["02"].update((RUN, "V_CODEC", "V_RADIO", "RADIO_EN", "V_AUDIO", "AUDIO_EN"))
 PTT = "PTT_N"
 CONTROLS = {"SW1": ("PTT KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
                     (PTT, G), 67, 46, 90),
             "TP601": (PTT, "TestPoint:TestPoint_Pad_D1.0mm", (PTT,), 62, 46, 0),
             "SW2": ("POWER KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
-                    (B, G), 67, 74, 90)}
+                    (B, G), 67, 70.5, 90)}
 
 
 def net_path(name):
     if name == PTT:
         return "/06_controls_status/" + name
     if name in ("UV_OK", "RUN_REQUEST", "RUN_ARMED") or (
-            name.startswith(("RADIO_", "CODEC_")) and name not in SHARED):
+            name.startswith(("RADIO_", "CODEC_", "AUDIO_")) and name not in SHARED):
         return "/02_power_sequence/" + name
     return ("/" if name in SHARED else "/01_pack_entry/") + name
 PAD = "TestPoint:TestPoint_Pad_D1.0mm"
@@ -335,9 +335,9 @@ def route_button(board, pcb, add):
             pad.SetNet(board.FindNet(net_path(name)))
     for name, back, front in [
         (PTT, [], [[(65,y-2.9),(65,y),(65,y+2.9)],[(x,y),(65,y)]]),
-        (B, [(44,33),(47,33),(63,49),(63,70)], [[(42,33),(44,33)],[(63,70),(64.1,71.1),(65,71.1),(65,76.9)]]),
+        (B, [(44,33),(47,33),(63,49),(63,70)], [[(42,33),(44,33)],[(63,70),(65,70),(65,67.6)],[(65,70),(65,73.4)]]),
         (G, [(41.6,23),(43,21.6),(62,21.6),(69,28.6),(69,y),(69,69)],
-         [[(69,y-2.9),(69,y),(69,y+2.9)],[(69,69),(69,71.1),(69,76.9)]]),
+         [[(69,y-2.9),(69,y),(69,y+2.9)],[(69,69),(69,67.6)],[(69,69),(69,73.4)]]),
     ]:
         net = board.FindNet(net_path(name))
         for x, y in ([back[0], back[-1]] if name == B else back[-2:]):

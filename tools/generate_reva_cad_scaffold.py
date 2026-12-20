@@ -128,7 +128,7 @@ def generate() -> None:
         ("U7", "TPS63900DSKR RADIO", "OpenRef", "TI_DSK0010A_WSON-10", 46, 79.5, False, 0),
         ("U9", "TPS63900DSKR CODEC", "OpenRef", "TI_DSK0010A_WSON-10", 30, 79.5, False, 0),
         ("SW1", "PTT KSC222JLFS", "Button_Switch_SMD", "SW_Push_1P1T_NO_CK_KSC6xxJ", 67, ptt_y, False, 90),
-        ("SW2", "POWER KSC222JLFS", "Button_Switch_SMD", "SW_Push_1P1T_NO_CK_KSC6xxJ", 67, 74, False, 90),
+        ("SW2", "POWER KSC222JLFS", "Button_Switch_SMD", "SW_Push_1P1T_NO_CK_KSC6xxJ", 67, 70.5, False, 90),
     ]
     for ref, value, lib, name, x, y, custom, rotation in parts:
         if ref not in {"U4", "U5", "U6", "U7", "U9"}:
@@ -143,7 +143,7 @@ def generate() -> None:
     place_power(board, add_footprint, pcbnew)
     from reva_power import reva_regulators, net_path
     reva_regulators.place(board, add_footprint, pcbnew, net_path)
-    text(board, "NOT ROUTED - NOT FOR FABRICATION", 46, 85, size=.85)
+    text(board, "NOT ROUTED - NOT FOR FABRICATION", 39, 85, size=.85)
     text(board, "TOP / HEADSET", 40, 21.5, pcbnew.Dwgs_User, 0.8)
     text(board, "BOTTOM / ANTENNA", 38, 104.5, pcbnew.Dwgs_User, 0.8)
 

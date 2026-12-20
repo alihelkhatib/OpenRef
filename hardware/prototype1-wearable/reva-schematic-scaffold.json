@@ -298,7 +298,7 @@
       "interfaces": []
     }
   ],
-  "open_boundary_count": 30,
+  "open_boundary_count": 28,
   "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
   "release_blockers": [
     "replace every explicit child-sheet open boundary with reviewed component-level circuitry",

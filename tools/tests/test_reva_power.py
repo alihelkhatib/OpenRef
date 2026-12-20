@@ -32,6 +32,13 @@ def test_coupon_pin_map_and_values():
 
 
 def test_regulator_configuration():
+    assert SUPERVISOR["U8"][2] == (
+        "GND", "AUDIO_PG", "AUDIO_AUX", "GND", "AUDIO_FB", None,
+        "AUDIO_RAW", "AUDIO_RAW", "AUDIO_L2", "GND", "AUDIO_L1",
+        "VSYS_SWITCHED", "VSYS_SWITCHED", "AUDIO_EN", "GND")
+    assert SUPERVISOR["R280"][0] == "470k 1%"
+    assert SUPERVISOR["R281"][0] == "150k 1%"
+    assert SUPERVISOR["R283"][2] == ("AUDIO_RAW", "V_AUDIO")
     for ref, n, rail in (("U7", 270, "RADIO"), ("U9", 290, "CODEC")):
         en = rail + "_EN"
         g = "GND"

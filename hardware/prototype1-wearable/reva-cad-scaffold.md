@@ -48,6 +48,15 @@ paste openings over the exposed pad. Optional vias are omitted for this study.
 Verify saturation current, effective capacitance under bias, stencil thickness,
 mask expansion and thermal performance before fabrication.
 
+U8 occupies (59, 80) mm. The custom RNM0015A pattern uses paired copper
+lands for VIN and VOUT and separate mask and paste openings on pads 7–13.
+Inspect the plotted layers against TI drawing 4222000/B and confirm
+registration with the assembler. L280 is a dimensional proxy. Confirm
+inductor saturation, switching loop area, feedback noise, loaded droop and
+heat next to the battery. In2.Cu carries the switched feed and audio output.
+SW2 moved from (67, 74) to (67, 70.5) mm. Use the new centre for the
+recessed power plunger study. SW1 stays at (67, 46) mm.
+
 Sheet 07 includes local translator breakout routing. The U1 envelope moved
 0.75 mm left for fixture access. The processors and codec
 still lack routing. This provisional four-layer study uses In1.Cu for ground

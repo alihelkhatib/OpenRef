@@ -29,10 +29,6 @@
 		(uuid "24c17b6e-694d-50e4-9ecd-d80e5a675834")
 	)
 	(no_connect
-		(at 109.22 152.4)
-		(uuid "293c514e-feca-598b-98ee-5db702886214")
-	)
-	(no_connect
 		(at 109.22 38.1)
 		(uuid "29a9b785-dfcd-5a8b-95f2-d2cbc1ae1e1f")
 	)
@@ -67,10 +63,6 @@
 	(no_connect
 		(at 109.22 116.84)
 		(uuid "5fbf6657-0c6f-5fe9-88fd-4a1188a87d13")
-	)
-	(no_connect
-		(at 140.97 205.74)
-		(uuid "61eb1594-9c74-5104-a00e-8a8457e4969f")
 	)
 	(no_connect
 		(at 109.22 142.24)
@@ -172,6 +164,16 @@
 		(at 20.32 320.04)
 		(uuid "f9ab1e2c-2657-596a-ab4c-79024cdb71dc")
 	)
+	(label "V_AUDIO"
+		(at 109.22 152.4 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "293c514e-feca-598b-98ee-5db702886214")
+	)
 	(label "VSYS_SWITCHED"
 		(at 109.22 53.34 0)
 		(effects
@@ -231,6 +233,16 @@
 			(justify left bottom)
 		)
 		(uuid "4f5504b7-f1f1-57d8-9efc-02866d189e1c")
+	)
+	(label "V_AUDIO"
+		(at 140.97 205.74 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "61eb1594-9c74-5104-a00e-8a8457e4969f")
 	)
 	(label "POWER_BUTTON_N"
 		(at 229.87 121.92 0)

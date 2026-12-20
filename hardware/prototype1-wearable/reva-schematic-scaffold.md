@@ -72,7 +72,15 @@ converter at its output capacitor, confirm default off and measure startup,
 load-step response and shutdown. Check the far-end voltage with links fitted.
 Enable sequencing and independent power-good feedback remain open.
 
-KiCad ERC reports 30 `label_dangling` errors. Those errors are the executable
+U8 supplies the audio processor domain. The [TPS63070 design tables](https://www.ti.com/lit/ds/symlink/tps63070.pdf)
+specify 470 kΩ over 150 kΩ for nominal 3.3 V. PS/SYNC and VSEL are low
+for forced PWM and a fixed set point. FB2 is open. TP280 drives AUDIO_EN
+against R282. Remove R283 to scope the unloaded output at C284, then
+measure loaded voltage at TP281. TP282 exposes open-drain PG for an
+external pull-up to a compatible powered rail. Never infer power-good from
+a floating test point. U8 does not provide codec rail feedback.
+
+KiCad ERC reports 28 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 
