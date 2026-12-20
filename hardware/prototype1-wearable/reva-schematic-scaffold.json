@@ -6,11 +6,11 @@
   "source_contracts": {
     "electrical_interface_contract": {
       "path": "hardware/prototype1-wearable/electrical-interface-contract.json",
-      "sha256": "b2a0c4a299aa5c1e093c1b263cc454a05aa96c7fecceabbec2efc86e4db88a84"
+      "sha256": "241682dfafeb25f916fb77b342e0b5d278e830920f712aa1c3e92525bf0f91b2"
     },
     "schematic_connectivity": {
       "path": "hardware/prototype1-wearable/schematic-connectivity.json",
-      "sha256": "32dcc3694c5b15a2c509a87ac2d44c3627ab7b1ce96d09df0401fa804e549568"
+      "sha256": "269c2bdaff90edb74c9a13d16b0a0f776dcae8e904b161e14afe736d3bef48de"
     }
   },
   "sheets": [
@@ -37,6 +37,10 @@
         },
         {
           "name": "SHIP_KILL_N",
+          "shape": "input"
+        },
+        {
+          "name": "SYSTEM_EN",
           "shape": "input"
         },
         {
@@ -96,6 +100,10 @@
         },
         {
           "name": "SHIP_KILL_N",
+          "shape": "output"
+        },
+        {
+          "name": "SYSTEM_EN",
           "shape": "output"
         },
         {

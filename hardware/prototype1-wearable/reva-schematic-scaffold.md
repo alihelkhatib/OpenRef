@@ -14,7 +14,7 @@ hierarchy that can be populated sheet by sheet.
 
 Sheet 05 includes a removable microphone ground link and paired AC coupling
 to IN1P/IN1M test pads. The harness and passive test sections come from
-`tools/reva_headset.py`. Sheet 01 connects ten contract interfaces locally through
+`tools/reva_headset.py`. Sheet 01 connects eleven contract interfaces locally through
 `tools/reva_power.py`. Sheet 06 SW2 now connects to the sheet 01 button
 filter through POWER_BUTTON_N and GND on the root sheet. The existing
 KSC6xxJ switch envelope needs verification against the intended KSC222JLFS.
@@ -23,7 +23,14 @@ Sheet 02 receives V_ALWAYS_ON and GND. U201 uses the
 MR and CT are open for the initial minimum-delay study. R201 pulls UV_OK
 up to the always-on supply. Monitor TP201 and verify threshold, startup,
 delay and load sag before connecting safety logic. UV_OK alone does not
-implement a shutdown latch. SYSTEM_EN remains pulled low.
+implement a shutdown latch. U202 [SN74LVC1G08DCKR](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf)
+drives SYSTEM_EN from UV_OK AND RUN_REQUEST. R202 defaults the request low.
+With a current-limited bench supply and runtime loads disconnected, monitor
+TP201, TP112 and TP113. Confirm TP112 stays low with TP202 open, then
+request operation from the same always-on rail at TP202. Verify loss of
+UV_OK drops SYSTEM_EN. Do not drive TP112 externally. A held request
+will restart on voltage recovery. Latching shutdown and brownout testing
+remain required before pack operation.
 Sheet 07 uses the [SN74AXC4T245 PW pin map](https://www.ti.com/lit/ds/symlink/sn74axc4t245.pdf).
 U4 drives radio B to audio A. U5 drives audio A to radio B with the
 unused input grounded and its output open. R701 and R702 pull both OE

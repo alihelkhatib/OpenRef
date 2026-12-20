@@ -31,6 +31,13 @@ def test_coupon_pin_map_and_values():
             i: names.get(n, n) for i, n in pins.items()}
 
 
+def test_runtime_gate():
+    assert SUPERVISOR["U202"][2] == ("UV_OK", "RUN_REQUEST", "GND", "SYSTEM_EN", "V_ALWAYS_ON")
+    assert SUPERVISOR["R202"][2] == ("RUN_REQUEST", "GND")
+    assert PARTS["U104"][2][2] == "SYSTEM_EN"
+    assert net_path("SYSTEM_EN") == "/SYSTEM_EN"
+
+
 def test_pack_entry_board():
     board = (ROOT / "kicad/kicad.kicad_pcb").read_text()
     actual = {}

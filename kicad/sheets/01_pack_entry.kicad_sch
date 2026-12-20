@@ -1683,7 +1683,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 55.88) (xy 35.56 55.88)
+			(xy 30.48 60.96) (xy 35.56 60.96)
 		)
 		(stroke
 			(width 0)
@@ -1733,7 +1733,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 71.12) (xy 35.56 71.12)
+			(xy 30.48 76.2) (xy 35.56 76.2)
 		)
 		(stroke
 			(width 0)
@@ -1743,7 +1743,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 66.04) (xy 35.56 66.04)
+			(xy 30.48 71.12) (xy 35.56 71.12)
 		)
 		(stroke
 			(width 0)
@@ -1753,7 +1753,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 76.2) (xy 35.56 76.2)
+			(xy 30.48 81.28) (xy 35.56 81.28)
 		)
 		(stroke
 			(width 0)
@@ -1763,7 +1763,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 60.96) (xy 35.56 60.96)
+			(xy 30.48 66.04) (xy 35.56 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1774,6 +1774,16 @@
 	(wire
 		(pts
 			(xy 30.48 50.8) (xy 35.56 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2f16d80-e2d0-5fba-95ed-13d3873d1912")
+	)
+	(wire
+		(pts
+			(xy 30.48 55.88) (xy 35.56 55.88)
 		)
 		(stroke
 			(width 0)
@@ -1872,7 +1882,7 @@
 		(uuid "107084bc-24f5-5eef-abf8-b19f5d0e19a4")
 	)
 	(label "VSYS_SWITCHED"
-		(at 35.56 60.96 0)
+		(at 35.56 66.04 0)
 		(effects
 			(font
 				(size 1 1)
@@ -2172,7 +2182,7 @@
 		(uuid "52b1f01e-7c32-5ba0-a8b4-e15a74a65fda")
 	)
 	(label "V_ALWAYS_ON"
-		(at 35.56 66.04 0)
+		(at 35.56 71.12 0)
 		(effects
 			(font
 				(size 1 1)
@@ -2312,7 +2322,7 @@
 		(uuid "6e3d00ec-b515-5986-b35a-c49a1cc2e430")
 	)
 	(label "V_SHIP_ON"
-		(at 35.56 76.2 0)
+		(at 35.56 81.28 0)
 		(effects
 			(font
 				(size 1 1)
@@ -2360,6 +2370,16 @@
 			(justify right bottom)
 		)
 		(uuid "799a1087-29de-5c9b-bf51-0880196ffc91")
+	)
+	(label "SYSTEM_EN"
+		(at 35.56 50.8 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "7bf38e07-e016-5489-867e-833e462f44d7")
 	)
 	(label "V_ALWAYS_ON"
 		(at 172.72 157.48 180)
@@ -2472,7 +2492,7 @@
 		(uuid "8c428680-58cc-5769-8bdf-93da1f236803")
 	)
 	(label "VSYS_BLOCKED"
-		(at 35.56 55.88 0)
+		(at 35.56 60.96 0)
 		(effects
 			(font
 				(size 1 1)
@@ -2592,7 +2612,7 @@
 		(uuid "a8052b28-9e54-5b87-a3f9-1d97d8167910")
 	)
 	(label "V_PACK_POLARIZED"
-		(at 35.56 71.12 0)
+		(at 35.56 76.2 0)
 		(effects
 			(font
 				(size 1 1)
@@ -2722,7 +2742,7 @@
 		(uuid "ce3f7dff-3d9e-5a7b-a9ea-801e18f929f7")
 	)
 	(label "VBAT_PROTECTED"
-		(at 35.56 50.8 0)
+		(at 35.56 55.88 0)
 		(effects
 			(font
 				(size 1 1)
@@ -2933,7 +2953,7 @@
 	)
 	(hierarchical_label "V_ALWAYS_ON"
 		(shape output)
-		(at 30.48 66.04 0)
+		(at 30.48 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2963,7 +2983,7 @@
 	)
 	(hierarchical_label "VSYS_BLOCKED"
 		(shape output)
-		(at 30.48 55.88 0)
+		(at 30.48 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2973,7 +2993,7 @@
 	)
 	(hierarchical_label "VBAT_PROTECTED"
 		(shape bidirectional)
-		(at 30.48 50.8 0)
+		(at 30.48 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3013,7 +3033,7 @@
 	)
 	(hierarchical_label "V_PACK_POLARIZED"
 		(shape bidirectional)
-		(at 30.48 71.12 0)
+		(at 30.48 76.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3021,9 +3041,19 @@
 		)
 		(uuid "8815d688-5c76-5f63-9384-9dbc435a854c")
 	)
+	(hierarchical_label "SYSTEM_EN"
+		(shape input)
+		(at 30.48 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "9f7d85af-f553-580e-ac33-0554781fcfbc")
+	)
 	(hierarchical_label "V_SHIP_ON"
 		(shape bidirectional)
-		(at 30.48 76.2 0)
+		(at 30.48 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3033,7 +3063,7 @@
 	)
 	(hierarchical_label "VSYS_SWITCHED"
 		(shape output)
-		(at 30.48 60.96 0)
+		(at 30.48 66.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)

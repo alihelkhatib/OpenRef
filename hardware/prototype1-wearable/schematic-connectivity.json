@@ -44,6 +44,7 @@
   "signal_paths": [
     {"net": "POWER_BUTTON_N", "source": "CONTROLS_STATUS", "via": [], "sinks": ["SHIP_CONTROLLER"], "test_point": true, "hardware_bias": "pulled_high_at_ship_controller"},
     {"net": "SHIP_ENABLE", "source": "SHIP_CONTROLLER", "via": [], "sinks": ["SHIP_SWITCH"], "test_point": true, "hardware_bias": "low_in_ship_state"},
+    {"net": "SYSTEM_EN", "source": "ALWAYS_ON", "via": [], "sinks": ["SYSTEM_SWITCH"], "test_point": true, "hardware_bias": "low unless UV_OK and RUN_REQUEST are high"},
     {"net": "SHIP_KILL_N", "source": "ALWAYS_ON", "via": [], "sinks": ["SHIP_CONTROLLER"], "test_point": true, "hardware_bias": "V_SHIP_ON hardware hold with open-drain shutdown; application firmware not required to remain on or force long-press off"},
     {"net": "SHIP_INT_N", "source": "SHIP_CONTROLLER", "via": [], "sinks": ["ALWAYS_ON"], "test_point": true, "hardware_bias": "pulled_high_at_ship_controller"},
     {"net": "RADIO_RESET_N", "source": "ALWAYS_ON", "via": [], "sinks": ["FGM230", "RADIO_DEBUG"], "test_point": true},
