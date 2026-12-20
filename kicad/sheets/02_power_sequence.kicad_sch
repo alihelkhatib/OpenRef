@@ -1721,6 +1721,10 @@
 		(at 35.56 86.36)
 		(uuid "f1b62f24-54a7-5b72-aadc-5d3f0bdc16b2")
 	)
+	(no_connect
+		(at 96.52 162.56)
+		(uuid "fdb407f4-a840-52ad-b722-6e7ac597f9ee")
+	)
 	(wire
 		(pts
 			(xy 30.48 91.44) (xy 35.56 91.44)
@@ -1871,6 +1875,16 @@
 		)
 		(uuid "00e213b8-4032-5c77-9e1f-b0282d3dc0d9")
 	)
+	(label "GND"
+		(at 172.72 160.02 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "05505b61-186e-5d53-b038-2bf84648bff8")
+	)
 	(label "V_ALWAYS_ON"
 		(at 172.72 124.46 180)
 		(effects
@@ -1891,15 +1905,15 @@
 		)
 		(uuid "11e6464f-f121-5ee8-8c01-b36c17a2554a")
 	)
-	(label "UV_OK"
-		(at 96.52 124.46 180)
+	(label "V_ALWAYS_ON"
+		(at 172.72 157.48 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "1a8a8a32-2386-581b-8e26-05b8ad8ffde6")
+		(uuid "1a488d48-edc5-5018-b336-1ac8c9b30a32")
 	)
 	(label "GND"
 		(at 35.56 35.56 0)
@@ -1910,6 +1924,16 @@
 			(justify left bottom)
 		)
 		(uuid "1e27ef0d-8fc1-5fb6-bf58-35ef31f9605f")
+	)
+	(label "UV_OK"
+		(at 96.52 170.18 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "377f8200-cbbd-50a1-9181-27804b0724aa")
 	)
 	(label "GND"
 		(at 96.52 129.54 180)
@@ -1930,6 +1954,16 @@
 			(justify right bottom)
 		)
 		(uuid "44560e6d-17c0-5df6-bb22-2f37898655bb")
+	)
+	(label "RUN_REQUEST"
+		(at 96.52 157.48 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "46dae08b-11a3-55be-b1ef-387d1dfb2cb9")
 	)
 	(label "GND"
 		(at 172.72 93.98 180)
@@ -2011,6 +2045,26 @@
 		)
 		(uuid "7c3511c6-82b0-5a03-9f36-e8647c42bcc4")
 	)
+	(label "RUN_ARMED"
+		(at 96.52 167.64 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "8162030e-1f96-5ba9-b3bc-4f8dc21418f4")
+	)
+	(label "GND"
+		(at 96.52 165.1 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "9ae1827f-f2c8-517c-be6b-93c214f8bc92")
+	)
 	(label "RUN_REQUEST"
 		(at 96.52 127 180)
 		(effects
@@ -2020,6 +2074,16 @@
 			(justify right bottom)
 		)
 		(uuid "a212fde8-a42d-5bb9-8136-e40cba410f59")
+	)
+	(label "RUN_ARMED"
+		(at 96.52 124.46 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "a4e98444-c11b-50cc-b16f-5573a081bab7")
 	)
 	(label "UV_OK"
 		(at 96.52 91.44 180)
@@ -2032,6 +2096,16 @@
 		(uuid "ab3e7705-d697-57d2-8f31-f8688c4b5180")
 	)
 	(label "V_ALWAYS_ON"
+		(at 96.52 175.26 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b5e1fb2f-629e-5a18-8631-d58780679dba")
+	)
+	(label "V_ALWAYS_ON"
 		(at 248.92 93.98 180)
 		(effects
 			(font
@@ -2040,6 +2114,16 @@
 			(justify right bottom)
 		)
 		(uuid "b90931dc-ae1d-5360-8b0f-aec091808afc")
+	)
+	(label "V_ALWAYS_ON"
+		(at 96.52 160.02 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "c6bfb3cf-de52-5d22-884a-5c1621ac1c04")
 	)
 	(label "UV_OK"
 		(at 248.92 91.44 180)
@@ -2070,6 +2154,16 @@
 			(justify right bottom)
 		)
 		(uuid "e699dccb-a219-5dea-9c7e-43171bc47ca1")
+	)
+	(label "V_ALWAYS_ON"
+		(at 96.52 172.72 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "ede0401c-efd2-5ab6-b7cd-b99aab54d6d9")
 	)
 	(hierarchical_label "V_RADIO"
 		(shape output)
@@ -2677,6 +2771,83 @@
 		)
 	)
 	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 177.8 157.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aea9f6a4-6fd7-5ab3-ac5d-d8736ad31c4a")
+		(property "Reference" "C203"
+			(at 177.8 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 187.96 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 177.8 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 177.8 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f57ed954-b921-5522-b3af-0e1be69b35d2")
+		)
+		(pin "2"
+			(uuid "cc1ab08c-090b-5af1-a587-484f0d4a7864")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
+					(reference "C203")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "OpenRef:Port5")
 		(at 101.6 124.46 0)
 		(unit 1)
@@ -2834,6 +3005,101 @@
 			(project "kicad"
 				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
 					(reference "R202")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port8")
+		(at 101.6 157.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ceb15255-9e86-593b-9ff5-711342f48a19")
+		(property "Reference" "U203"
+			(at 101.6 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "SN74LVC1G74DCUR"
+			(at 111.76 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
+			(at 101.6 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "de0f3b57-09d5-5cf4-a7ee-130c313da2ce")
+		)
+		(pin "2"
+			(uuid "f17cca07-3b22-53ee-9880-eb17b69a22ac")
+		)
+		(pin "3"
+			(uuid "d3d8c29c-3fb8-584a-94e4-fe28d4060166")
+		)
+		(pin "4"
+			(uuid "bb0e7c48-4b6d-51c5-85ab-bad346295c83")
+		)
+		(pin "5"
+			(uuid "a9c06b3d-4617-5aac-81bc-842c9a7f2056")
+		)
+		(pin "6"
+			(uuid "64cfe774-bebf-5d76-b16b-4c4232f0d6f4")
+		)
+		(pin "7"
+			(uuid "e73a348d-6104-551b-9287-f0894de39e5e")
+		)
+		(pin "8"
+			(uuid "0594579d-719d-5d30-a52d-5a9a08d1596a")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
+					(reference "U203")
 					(unit 1)
 				)
 			)

@@ -32,7 +32,10 @@ def test_coupon_pin_map_and_values():
 
 
 def test_runtime_gate():
-    assert SUPERVISOR["U202"][2] == ("UV_OK", "RUN_REQUEST", "GND", "SYSTEM_EN", "V_ALWAYS_ON")
+    assert SUPERVISOR["U202"][2] == ("RUN_ARMED", "RUN_REQUEST", "GND", "SYSTEM_EN", "V_ALWAYS_ON")
+    supply = "V_ALWAYS_ON"
+    assert SUPERVISOR["U203"][2] == ("RUN_REQUEST", supply, None, "GND",
+                                     "RUN_ARMED", "UV_OK", supply, supply)
     assert SUPERVISOR["R202"][2] == ("RUN_REQUEST", "GND")
     assert PARTS["U104"][2][2] == "SYSTEM_EN"
     assert net_path("SYSTEM_EN") == "/SYSTEM_EN"

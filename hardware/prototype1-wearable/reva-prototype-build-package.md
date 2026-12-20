@@ -52,7 +52,8 @@ product-frozen by this list.
 | 1 | `TPS259470LRPWR` | on-state input/eFuse protection | isolated in ship state |
 | 1 | `MAX17262REWL+T` | pack voltage/current/temperature gauge | Rev-A evaluation selection |
 | 1 | `TPS3840DL30DBVR` | hardware undervoltage supervisor | provisional threshold |
-| 1 | `SN74LVC1G08DCKR` | U202 gates runtime request with UV_OK | bench request only, latch pending |
+| 1 | `SN74LVC1G08DCKR` | U202 gates runtime request with RUN_ARMED | bench request only |
+| 1 | `SN74LVC1G74DCUR` | U203 captures request edge and clears on undervoltage | verify startup and recovery timing |
 | 2 | `TPS63900DSKR` | independent radio and codec 3.3 V rails | Rev-A evaluation selection |
 | 1 | `TPS63070RNMR` | audio-processor 3.3 V rail | Rev-A evaluation selection |
 | 4 | `KSC222JLFS` | PTT, power, volume up, volume down switch candidates | enclosure mechanics provisional |

@@ -24,13 +24,18 @@ MR and CT are open for the initial minimum-delay study. R201 pulls UV_OK
 up to the always-on supply. Monitor TP201 and verify threshold, startup,
 delay and load sag before connecting safety logic. UV_OK alone does not
 implement a shutdown latch. U202 [SN74LVC1G08DCKR](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf)
-drives SYSTEM_EN from UV_OK AND RUN_REQUEST. R202 defaults the request low.
+drives SYSTEM_EN from RUN_ARMED AND RUN_REQUEST. R202 defaults the request low.
+U203 [SN74LVC1G74DCUR](https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf)
+clocks a high D on the rising request edge. UV_OK low asynchronously clears Q.
 With a current-limited bench supply and runtime loads disconnected, monitor
 TP201, TP112 and TP113. Confirm TP112 stays low with TP202 open, then
-request operation from the same always-on rail at TP202. Verify loss of
-UV_OK drops SYSTEM_EN. Do not drive TP112 externally. A held request
-will restart on voltage recovery. Latching shutdown and brownout testing
-remain required before pack operation.
+apply a clean rail-referenced rising edge at TP202 after reset recovery.
+Verify loss of UV_OK drops SYSTEM_EN. Keep the request high through
+voltage recovery and verify no restart until a new low-to-high transition.
+Check request removal shuts off U104. Do not drive TP112 externally.
+Scope slow ramps, cold start, short dips and edges near reset release.
+The edge interlock assumes valid supply and timing. The autonomous request
+source and complete fault handling remain pending.
 Sheet 07 uses the [SN74AXC4T245 PW pin map](https://www.ti.com/lit/ds/symlink/sn74axc4t245.pdf).
 U4 drives radio B to audio A. U5 drives audio A to radio B with the
 unused input grounded and its output open. R701 and R702 pull both OE

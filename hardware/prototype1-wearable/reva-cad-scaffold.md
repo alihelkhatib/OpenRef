@@ -33,7 +33,8 @@ and TP111 exposes FLT_N. Confirm divider thresholds, fault behavior, ILM
 and startup timing on the integrated board.
 
 U104 is the second TPS22919DCKR (SC70-6). QOD is open for evaluation.
-U202 gates the request at TP202 with UV_OK. R202 biases the request low.
+U203 captures the rising edge at TP202 and UV_OK clears it when low.
+U202 gates the request with U203 Q. R202 biases the request low.
 R115 pulls down SYSTEM_EN when U202 is high impedance. TP112 monitors
 enable. R116 and R117 are removable 0 ohm links to TP113 (VSYS_SWITCHED)
 and TP114 (V_ALWAYS_ON). Verify link current ratings and inrush before use.

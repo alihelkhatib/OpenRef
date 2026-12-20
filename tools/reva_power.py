@@ -25,7 +25,7 @@ CONTROLS = {"SW1": ("PTT KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6
 def net_path(name):
     if name == PTT:
         return "/06_controls_status/" + name
-    if name in ("UV_OK", "RUN_REQUEST"):
+    if name in ("UV_OK", "RUN_REQUEST", "RUN_ARMED"):
         return "/02_power_sequence/" + name
     return ("/" if name in SHARED else "/01_pack_entry/") + name
 PAD = "TestPoint:TestPoint_Pad_D1.0mm"
@@ -36,10 +36,13 @@ SUPERVISOR = {
     "R201": ("100k", "Resistor_SMD:R_0603_1608Metric", ("UV_OK", AON), 24, 49.25, 0),
     "TP201": ("UV_OK", PAD, ("UV_OK",), 21.5, 47, 0),
     "U202": ("SN74LVC1G08DCKR", "Package_TO_SOT_SMD:SOT-353_SC-70-5",
-             ("UV_OK", "RUN_REQUEST", G, "SYSTEM_EN", AON), 23.5, 58, 0),
+             ("RUN_ARMED", "RUN_REQUEST", G, "SYSTEM_EN", AON), 23.5, 58, 0),
     "C202": ("100n", "Capacitor_SMD:C_0402_1005Metric", (AON, G), 25.4, 56.4, 0),
     "R202": ("100k", "Resistor_SMD:R_0402_1005Metric", ("RUN_REQUEST", G), 22.5, 60, 0),
-    "TP202": ("RUN_REQUEST", PAD, ("RUN_REQUEST",), 21.5, 61.5, 0),
+    "TP202": ("RUN_REQUEST", PAD, ("RUN_REQUEST",), 25, 61.5, 0),
+    "U203": ("SN74LVC1G74DCUR", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+             ("RUN_REQUEST", AON, None, G, "RUN_ARMED", "UV_OK", AON, AON), 23.5, 65, 180),
+    "C203": ("100n", "Capacitor_SMD:C_0402_1005Metric", (AON, G), 22, 67, 0),
 }
 SOT = "Package_TO_SOT_SMD:SOT-23"
 PARTS = {
@@ -124,7 +127,7 @@ def route(start, goal, blocked, via_blocked, link=False, audio=False):
             a, b = x+dx, y+dy
             nxt = a, b, z ^ via
             inside = (506 <= a <= 622 and 500 <= b <= 765) if link else (
-                211 <= a <= 465 and 211 <= b <= (620 if a < 260 else 485))
+                (206 if b > 555 else 211) <= a <= 465 and 211 <= b <= (685 if a < 265 else 485))
             if audio:
                 inside = 476 <= a <= 705 and 224 <= b <= 380
             if not inside or nxt in blocked:
@@ -189,7 +192,7 @@ def place_power(board, add, pcb, link=False, audio=False):
     obstacles.extend([(None, (280,370,0), 19,19), (None,(420,370,0),19,19),
                       (None,(445,330,1),15,5), (None,(440,330,0),4,4)])
     order = ["PACK_NTC", V, E, I, "UVLO", "OVLO", "ILM", "ITIMER", "DVDT", "AUXOFF_N", "FLT_N",
-             "RUN_REQUEST", "SYSTEM_EN", RUN, "RUN_RAW", AON, SYS, S, "PB_FILT", "TMR", K, G, "UV_OK", P, "Q_GATE", "QOD", B, "KILL_GATE"]
+             "RUN_REQUEST", "RUN_ARMED", "UV_OK", "SYSTEM_EN", RUN, "RUN_RAW", AON, SYS, S, "PB_FILT", "TMR", K, G, P, "Q_GATE", "QOD", B, "KILL_GATE"]
     if link:
         order = sorted(groups, key=lambda name: (not name.startswith("OE"), len(groups[name])))
         order.remove(G)
