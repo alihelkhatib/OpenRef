@@ -29,4 +29,4 @@ for i, signals in enumerate([
 
 
 def net_path(name):
-    return "/GND" if name == G else "/07_processor_link_test/" + name
+    return ("/" if name in (G, VR) else "/07_processor_link_test/") + name

@@ -14,6 +14,8 @@ BOUND = {P, S, K, E, I, B, V, SYS, RUN, AON}
 SHARED = {G, B, AON, "SYSTEM_EN"}
 CAPTURED = {"01": BOUND | SHARED, "02": {G, AON, "SYSTEM_EN"}, "06": {G, B}, "07": {G, "V_AUDIO", "V_RADIO"}}
 CAPTURED["05"] = {G, "V_CODEC", "CODEC_MUTE_N"}
+SHARED.update((RUN, "V_CODEC", "V_RADIO"))
+CAPTURED["02"].update((RUN, "V_CODEC", "V_RADIO", "RADIO_EN"))
 PTT = "PTT_N"
 CONTROLS = {"SW1": ("PTT KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6xxJ",
                     (PTT, G), 67, 46, 90),
@@ -25,11 +27,17 @@ CONTROLS = {"SW1": ("PTT KSC222JLFS", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC6
 def net_path(name):
     if name == PTT:
         return "/06_controls_status/" + name
-    if name in ("UV_OK", "RUN_REQUEST", "RUN_ARMED"):
+    if name in ("UV_OK", "RUN_REQUEST", "RUN_ARMED") or (
+            name.startswith(("RADIO_", "CODEC_")) and name not in SHARED):
         return "/02_power_sequence/" + name
     return ("/" if name in SHARED else "/01_pack_entry/") + name
 PAD = "TestPoint:TestPoint_Pad_D1.0mm"
+if __package__:
+    from . import reva_regulators
+else:
+    import reva_regulators
 SUPERVISOR = {
+    **reva_regulators.PARTS,
     "U201": ("TPS3840DL30DBVR", "Package_TO_SOT_SMD:SOT-23-5",
              ("UV_OK", AON, G, None, None), 24, 52, 0),
     "C201": ("100n", "Capacitor_SMD:C_0603_1608Metric", (AON, G), 23, 55.25, 0),
@@ -146,6 +154,8 @@ def place_power(board, add, pcb, link=False, audio=False):
     from math import ceil
     groups, obstacles = {}, []
     parts = reva_link.PARTS if link else SUPERVISOR | PARTS
+    if not link and not audio:
+        parts = {ref: data for ref, data in parts.items() if ref not in reva_regulators.PARTS}
     if audio:
         parts = reva_headset.PARTS
     for ref, (value, footprint, nets, x, y, angle) in parts.items():

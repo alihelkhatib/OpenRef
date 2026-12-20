@@ -233,7 +233,7 @@ def render_root(contract: dict, interfaces: dict[str, list[dict[str, str]]]) -> 
                 pin_y = y + 7.62 + right_index * 5.08
                 right_index += 1
             nc_uuid = stable_uuid(f"root/sheet/{sheet_id}/open/{pin['name']}")
-            if pin["name"] in SHARED:
+            if pin["name"] in SHARED and pin["name"] in CAPTURED.get(sheet_id, set()):
                 direction = 180 if pin["shape"] == "input" else 0
                 lines.append(f'(label "{pin["name"]}" (at {pin_x:.2f} {pin_y:.2f} {direction}) '
                              f'(effects (font (size 1 1)) (justify left bottom)) (uuid {nc_uuid}))')

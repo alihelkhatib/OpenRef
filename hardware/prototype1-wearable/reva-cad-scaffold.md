@@ -38,6 +38,13 @@ U202 gates the request with U203 Q. R202 biases the request low.
 R115 pulls down SYSTEM_EN when U202 is high impedance. TP112 monitors
 enable. R116 and R117 are removable 0 ohm links to TP113 (VSYS_SWITCHED)
 and TP114 (V_ALWAYS_ON). Verify link current ratings and inrush before use.
+U9 and U7 occupy the strip below U1 at Y=79.5 mm. Their input comes from
+VSYS_SWITCHED. Output links feed U6 and the translator B supplies. Review
+switch loops, ground returns, long codec feed impedance and RF coupling
+before release. The 1210 inductor and 0805 capacitor patterns are provisional.
+Verify saturation current, effective capacitance under bias, DSK land pattern
+and exposed pad thermal design against the actual parts.
+
 Sheet 07 includes local translator breakout routing. The U1 envelope moved
 0.75 mm left for fixture access. The processors and codec
 still lack routing. The provisional two-layer return tracks need a plane

@@ -37,10 +37,6 @@
 		(uuid "29a9b785-dfcd-5a8b-95f2-d2cbc1ae1e1f")
 	)
 	(no_connect
-		(at 109.22 53.34)
-		(uuid "2baf8b43-8624-5478-8edf-78bf8818bed9")
-	)
-	(no_connect
 		(at 109.22 48.26)
 		(uuid "2d82077e-438c-5a46-a8b2-844b9a46c33f")
 	)
@@ -61,20 +57,8 @@
 		(uuid "39b5397b-e846-542c-8e43-3fcb18e27427")
 	)
 	(no_connect
-		(at 140.97 210.82)
-		(uuid "3c2f5812-d233-556e-aace-08b16efedaa5")
-	)
-	(no_connect
-		(at 140.97 33.02)
-		(uuid "4062e085-99b0-51fd-a19d-34297ca1816b")
-	)
-	(no_connect
 		(at 140.97 116.84)
 		(uuid "4e7f4ea9-479c-5710-87b4-1aa9ae608447")
-	)
-	(no_connect
-		(at 109.22 157.48)
-		(uuid "4f5504b7-f1f1-57d8-9efc-02866d189e1c")
 	)
 	(no_connect
 		(at 20.32 294.64)
@@ -125,10 +109,6 @@
 		(uuid "8dc4f55d-7473-5885-a10c-4bfb19eeaa7f")
 	)
 	(no_connect
-		(at 20.32 127)
-		(uuid "8e7859f7-6cb2-536f-b585-b94aac6b8c15")
-	)
-	(no_connect
 		(at 20.32 121.92)
 		(uuid "97d59e5f-47df-5be2-918d-18601d22515b")
 	)
@@ -169,10 +149,6 @@
 		(uuid "dec73802-a709-5ea7-9255-bf37b2dd6018")
 	)
 	(no_connect
-		(at 109.22 162.56)
-		(uuid "dfee5e8c-9bbc-5e2f-b47c-fa4c88b77f69")
-	)
-	(no_connect
 		(at 20.32 314.96)
 		(uuid "e3698ba5-879b-5315-a729-212c2e75dc46")
 	)
@@ -196,6 +172,26 @@
 		(at 20.32 320.04)
 		(uuid "f9ab1e2c-2657-596a-ab4c-79024cdb71dc")
 	)
+	(label "VSYS_SWITCHED"
+		(at 109.22 53.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "2baf8b43-8624-5478-8edf-78bf8818bed9")
+	)
+	(label "V_RADIO"
+		(at 140.97 210.82 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "3c2f5812-d233-556e-aace-08b16efedaa5")
+	)
 	(label "GND"
 		(at 109.22 27.94 0)
 		(effects
@@ -215,6 +211,26 @@
 			(justify left bottom)
 		)
 		(uuid "3e0db1dc-9f1f-5557-ab2f-5b6f836e0959")
+	)
+	(label "V_CODEC"
+		(at 140.97 33.02 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "4062e085-99b0-51fd-a19d-34297ca1816b")
+	)
+	(label "V_CODEC"
+		(at 109.22 157.48 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "4f5504b7-f1f1-57d8-9efc-02866d189e1c")
 	)
 	(label "POWER_BUTTON_N"
 		(at 229.87 121.92 0)
@@ -276,6 +292,16 @@
 		)
 		(uuid "88c408db-022c-5c99-85c6-43d8d727722c")
 	)
+	(label "VSYS_SWITCHED"
+		(at 20.32 127 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "8e7859f7-6cb2-536f-b585-b94aac6b8c15")
+	)
 	(label "SYSTEM_EN"
 		(at 109.22 147.32 0)
 		(effects
@@ -295,6 +321,16 @@
 			(justify left bottom)
 		)
 		(uuid "b0aafe55-4f8d-5913-9c3f-62d69164a49e")
+	)
+	(label "V_RADIO"
+		(at 109.22 162.56 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "dfee5e8c-9bbc-5e2f-b47c-fa4c88b77f69")
 	)
 	(label "GND"
 		(at 229.87 205.74 0)

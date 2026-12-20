@@ -55,7 +55,24 @@ R504 holds the shared control low. Check unpowered behavior separately.
 [D501](https://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf) uses external
 flow-through copper with pins 3 and 8 grounded. Verify the USON land
 pattern, return inductance and surge performance before release.
-KiCad ERC reports 34 `label_dangling` errors. Those errors are the executable
+U7 and U9 follow [TPS63900 tables 7-2 and 7-3](https://www.ti.com/lit/ds/symlink/tps63900.pdf).
+EN and SEL share a pulled-down bench control so an asserted request selects
+3.3 V via 36.5 kΩ CFG1 and grounded CFG2. This disables the programmable
+input current limit. Grounded CFG3 would select 1.8 V with SEL low.
+Verify rail transitions on both edges before attaching loads. A clean DRC
+does not verify the startup waveform.
+
+| Rail | Enable | Removable link | Load-side probe |
+|---|---|---|---|
+| V_RADIO | TP270 | R272 | TP271 |
+| V_CODEC | TP290 | R292 | TP291 |
+
+First test with links omitted and a current-limited supply. Scope each
+converter at its output capacitor, confirm default off and measure startup,
+load-step response and shutdown. Check the far-end voltage with links fitted.
+Enable sequencing and independent power-good feedback remain open.
+
+KiCad ERC reports 30 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 

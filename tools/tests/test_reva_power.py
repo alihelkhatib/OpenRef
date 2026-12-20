@@ -31,6 +31,19 @@ def test_coupon_pin_map_and_values():
             i: names.get(n, n) for i, n in pins.items()}
 
 
+def test_regulator_configuration():
+    for ref, n, rail in (("U7", 270, "RADIO"), ("U9", 290, "CODEC")):
+        en = rail + "_EN"
+        g = "GND"
+        assert SUPERVISOR[ref][2] == (en, en, rail+"_CFG", g, g, rail+"_RAW",
+                                     rail+"_LX2", g, rail+"_LX1", "VSYS_SWITCHED", g)
+        assert SUPERVISOR[f"R{n}"][0] == "36k5 1%"
+        assert SUPERVISOR[f"R{n}"][2] == (rail+"_CFG", g)
+        assert SUPERVISOR[f"R{n+1}"][2] == (en, g)
+        assert SUPERVISOR[f"R{n+2}"][2] == (rail+"_RAW", "V_"+rail)
+        assert SUPERVISOR[f"L{n}"][2] == (rail+"_LX1", rail+"_LX2")
+
+
 def test_runtime_gate():
     assert SUPERVISOR["U202"][2] == ("RUN_ARMED", "RUN_REQUEST", "GND", "SYSTEM_EN", "V_ALWAYS_ON")
     supply = "V_ALWAYS_ON"
@@ -54,6 +67,8 @@ def test_pack_entry_board():
             assert fp.count('(net "/GND")') == 2
         if ref in PARTS or ref in SUPERVISOR or ref in reva_link.PARTS:
             for pad in fp.split('\n\t\t(pad "')[1:]:
+                if pad.startswith('"'):
+                    continue
                 number = int(pad.split('"')[0])
                 match = re.search(r'\(net "([^"]+)"', pad.split('\n\t\t)')[0])
                 actual[ref, number] = match[1] if match else None
