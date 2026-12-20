@@ -11,7 +11,7 @@ for u, x, domain in CELLS:
     c = "Capacitor_SMD:C_0805_2012Metric"
     tp = "TestPoint:TestPoint_Pad_D1.0mm"
     PARTS.update({
-        f"U{u}": ("TPS63900DSKR "+domain, "Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm",
+        f"U{u}": ("TPS63900DSKR "+domain, "OpenRef:TI_DSK0010A_WSON-10",
                   (en, en, cfg, G, G, raw, ly, G, lx, VIN, G), x, Y, 0),
         f"L{n}": ("2u2", "Inductor_SMD:L_1210_3225Metric", (lx, ly), x+4.6, Y, -90),
         f"C{n}": ("10u", c, (VIN, G), x+1, Y-3, 180),

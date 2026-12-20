@@ -42,8 +42,11 @@ U9 and U7 occupy the strip below U1 at Y=79.5 mm. Their input comes from
 VSYS_SWITCHED. Output links feed U6 and the translator B supplies. Review
 switch loops, ground returns, long codec feed impedance and RF coupling
 before release. The 1210 inductor and 0805 capacitor patterns are provisional.
-Verify saturation current, effective capacitance under bias, DSK land pattern
-and exposed pad thermal design against the actual parts.
+The local DSK0010A pattern follows [TI drawing 4218903/C](https://www.ti.com/lit/ds/symlink/tps63900.pdf)
+with 0.60 × 0.25 mm perimeter pads, 2.30 mm row spacing and two 1.13 × 0.89 mm
+paste openings over the exposed pad. Optional vias are omitted for this study.
+Verify saturation current, effective capacitance under bias, stencil thickness,
+mask expansion and thermal performance before fabrication.
 
 Sheet 07 includes local translator breakout routing. The U1 envelope moved
 0.75 mm left for fixture access. The processors and codec

@@ -3970,7 +3970,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm"
+		(property "Footprint" "OpenRef:TI_DSK0010A_WSON-10"
 			(at 101.6 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -4545,7 +4545,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm"
+		(property "Footprint" "OpenRef:TI_DSK0010A_WSON-10"
 			(at 177.8 157.48 0)
 			(hide yes)
 			(show_name no)
