@@ -143,6 +143,8 @@ def generate() -> None:
     place_power(board, add_footprint, pcbnew)
     from reva_power import reva_regulators, net_path
     reva_regulators.place(board, add_footprint, pcbnew, net_path)
+    import reva_radio
+    reva_radio.place(board, add_footprint, pcbnew)
     text(board, "NOT ROUTED - NOT FOR FABRICATION", 39, 85, size=.85)
     text(board, "TOP / HEADSET", 40, 21.5, pcbnew.Dwgs_User, 0.8)
     text(board, "BOTTOM / ANTENNA", 38, 104.5, pcbnew.Dwgs_User, 0.8)
@@ -150,7 +152,8 @@ def generate() -> None:
     from generate_reva_schematic_scaffold import stable_uuid, PARTS, SUPERVISOR, CONTROLS, LINK
     from reva_headset import PARTS as headset, uid
     for sheet, group in (("01", PARTS), ("02", SUPERVISOR), ("05", headset),
-                         ("06", CONTROLS), ("07", LINK)):
+                         ("06", CONTROLS), ("07", LINK), ("03", reva_radio.PARTS),
+                         ("08", reva_radio.PORT)):
         for ref, (_, library_id, signals, *_) in group.items():
             fp = board.FindFootprintByReference(ref)
             fp.SetFPID(pcbnew.LIB_ID(*library_id.split(":")))
@@ -163,7 +166,7 @@ def generate() -> None:
                     nc = pcbnew.NETINFO_ITEM(board, f"unconnected-({ref}-Pad{pin})")
                     board.Add(nc)
                     fp.FindPadByNumber(str(pin)).SetNet(nc)
-    # Stop before the unresolved module / antenna boundary.
+    # Include the module and conducted port, stop before the antenna study.
     plane = pcbnew.ZONE(board)
     plane.SetLayer(pcbnew.In1_Cu)
     plane.SetNet(board.FindNet("/GND"))
@@ -171,7 +174,8 @@ def generate() -> None:
     plane.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     outline = plane.Outline()
     outline.NewOutline()
-    for x, y in [(20.6,20.6),(71.4,20.6),(71.4,85.5),(20.6,85.5)]:
+    for x, y in [(20.6,20.6),(71.4,20.6),(71.4,85.5),(49,85.5),(49,101.5),
+                 (24,101.5),(24,85.5),(20.6,85.5)]:
         outline.Append(mm(x,y))
     board.Add(plane)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())

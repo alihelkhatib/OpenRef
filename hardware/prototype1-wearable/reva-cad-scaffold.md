@@ -59,10 +59,19 @@ SW2 moved from (67, 74) to (67, 70.5) mm. Use the new centre for the
 recessed power plunger study. SW1 stays at (67, 46) mm.
 
 Sheet 07 includes local translator breakout routing. The U1 envelope moved
-0.75 mm left for fixture access. The processors and codec
-still lack routing. This provisional four-layer study uses In1.Cu for ground
-through Y=85.5 mm and reserves In2.Cu for distribution. The plane stops
-before the RF region pending antenna selection and module ground design.
+0.75 mm left for fixture access. U1 and U3 still lack routing. In1.Cu
+extends under U2 and the conducted port to Y=101.5 mm between X=24 and
+49 mm. In2.Cu carries distribution and signal escapes. The radio layout
+uses NumPy in KiCad Python. Check the bus lengths, layer changes and
+return continuity before setting SPI speed. Check the placement of vias
+under U2 with the assembly house. Keep R308 fitted to hold reset until
+the reset network and fixture are reviewed.
+
+J801 is the only RF destination. R801 disconnects the conducted port.
+The provisional 0.20 mm feed has no established impedance. Recalculate
+it for the selected stackup and inspect launch, loss and return path
+before any RF testing. No antenna path, matching values or radiated
+operation are approved. The eventual antenna needs an exclusive selector.
 U7 and U9 have ground stitching outside the exposed pads. Review the stack,
 return continuity and signal integrity before any high-speed test. U6 is routed
 locally to the output resistors and earpiece. Its upstream drive remains open.

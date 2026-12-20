@@ -55,7 +55,7 @@ def uid(key):
 def symbols():
     font = '(effects (font (size 1 1)))'
     library = []
-    for count in (1, 2, 3, 4, 5, 6, 8, 10, 11, 15, 16):
+    for count in (1, 2, 3, 4, 5, 6, 8, 10, 11, 15, 16, 48):
         name = f"Port{count}"
         pins = " ".join(
             f'(pin passive line (at -5.08 {-i*2.54} 0) (length 2.54) '
@@ -75,6 +75,8 @@ def schematic(lines, path, parts=PARTS):
         x, y = 76.2 + 50.8*(i%3), 63.5 + 20.32*(i//3)
         if parts is not PARTS:
             x, y = 101.6 + 76.2*(i%4), 91.44 + 33.02*(i//4)
+            if "U2" in parts:
+                x, y = (101.6, 106.68) if not i else (177.8 + 66.04*((i-1)%5), 91.44 + 33.02*((i-1)//5))
             if "U4" in parts:
                 y += 15.24*(i//4)
             if "U8" in parts:

@@ -138,28 +138,32 @@
       "path": "kicad/sheets/03_radio_processor.kicad_sch",
       "interfaces": [
         {
-          "name": "AUD_CIPO",
+          "name": "AUD_CIPO_B",
           "shape": "input"
         },
         {
-          "name": "AUD_COPI",
+          "name": "AUD_COPI_B",
           "shape": "output"
         },
         {
-          "name": "AUD_CSN",
+          "name": "AUD_CSN_B",
           "shape": "output"
         },
         {
-          "name": "AUD_REQ_N",
+          "name": "AUD_REQ_N_B",
           "shape": "input"
         },
         {
-          "name": "AUD_RESET_N",
+          "name": "AUD_RESET_N_B",
           "shape": "output"
         },
         {
-          "name": "AUD_SCLK",
+          "name": "AUD_SCLK_B",
           "shape": "output"
+        },
+        {
+          "name": "GND",
+          "shape": "bidirectional"
         },
         {
           "name": "HAPTIC_EN",
@@ -174,8 +178,12 @@
           "shape": "input"
         },
         {
-          "name": "RADIO_RESET_REQ_N",
+          "name": "RADIO_RESET_REQ_N_B",
           "shape": "input"
+        },
+        {
+          "name": "RF_50OHM",
+          "shape": "bidirectional"
         },
         {
           "name": "V_RADIO",
@@ -278,8 +286,36 @@
       "path": "kicad/sheets/07_processor_link_test.kicad_sch",
       "interfaces": [
         {
+          "name": "AUD_CIPO_B",
+          "shape": "output"
+        },
+        {
+          "name": "AUD_COPI_B",
+          "shape": "input"
+        },
+        {
+          "name": "AUD_CSN_B",
+          "shape": "input"
+        },
+        {
+          "name": "AUD_REQ_N_B",
+          "shape": "output"
+        },
+        {
+          "name": "AUD_RESET_N_B",
+          "shape": "input"
+        },
+        {
+          "name": "AUD_SCLK_B",
+          "shape": "input"
+        },
+        {
           "name": "GND",
           "shape": "bidirectional"
+        },
+        {
+          "name": "RADIO_RESET_REQ_N_B",
+          "shape": "output"
         },
         {
           "name": "V_AUDIO",
@@ -295,10 +331,19 @@
       "id": "08",
       "name": "rf_boundary",
       "path": "kicad/sheets/08_rf_boundary.kicad_sch",
-      "interfaces": []
+      "interfaces": [
+        {
+          "name": "GND",
+          "shape": "bidirectional"
+        },
+        {
+          "name": "RF_50OHM",
+          "shape": "bidirectional"
+        }
+      ]
     }
   ],
-  "open_boundary_count": 25,
+  "open_boundary_count": 15,
   "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
   "release_blockers": [
     "replace every explicit child-sheet open boundary with reviewed component-level circuitry",

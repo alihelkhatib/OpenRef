@@ -89,7 +89,26 @@ inverts SHIP_INT_N to a positive request at TP204. Compare TP107 and TP204
 while V_ALWAYS_ON is valid. Check for false pulses during supply ramps.
 TP204 remains a monitor pending the shutdown policy circuit.
 
-KiCad ERC reports 25 `label_dangling` errors. Those errors are the executable
+Sheet 03 routes U2 to the B side of U4/U5 on sheet 07. The logical bus
+names acquire a B suffix across this boundary to keep both domains separate.
+R301 and R302 are provisional 33 Ω source resistors on clock and COPI.
+C301/C302 bypass pins 25/26. Pins 18/24 remain reserved. Other no-connect
+markers on U2 describe unused pins for this bench population only. Restore
+the allocated control, status, wake and sensing functions before wearable use.
+The footprint pin numbers come from OR-HW-006. The schematic still uses
+passive blocks, so compare direction and safe state independently.
+
+| Test points | Signals in order |
+|---|---|
+| TP301–306 | Reset, SWCLK, SWDIO, SWO, UART TX, UART RX |
+| TP307–310 | PTI frame, PTI data, V_RADIO, ground |
+| TP311–313 | Haptic enable, TX start, schedule marker |
+
+R308 holds RESETn low. Verify the external reset driver and remove the hold
+link before debug. Never drive RESETn high from the fixture. Sheet 08
+provides a conducted connector only. Maintain RF inhibit for digital testing.
+
+KiCad ERC reports 15 `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 

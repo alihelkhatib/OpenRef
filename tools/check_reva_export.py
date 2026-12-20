@@ -5,14 +5,18 @@ import xml.etree.ElementTree as ET
 from reva_power import CONTROLS, PARTS, SUPERVISOR, net_path
 from reva_headset import PARTS as AUDIO, net_path as audio_path
 import reva_link
+import reva_radio
 
 
 def check(path):
     expected = {}
-    for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO | reva_link.PARTS).items():
+    radio = reva_radio.PARTS | reva_radio.PORT
+    for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO | reva_link.PARTS | radio).items():
         for pin, name in enumerate(part[2], 1):
             if name:
-                if ref in reva_link.PARTS:
+                if ref in radio:
+                    expected[ref, str(pin)] = reva_radio.net_path(name)
+                elif ref in reva_link.PARTS:
                     expected[ref, str(pin)] = reva_link.net_path(name)
                 else:
                     expected[ref, str(pin)] = audio_path(name) if ref in AUDIO else net_path(name)

@@ -4,8 +4,21 @@ import re
 
 from tools.reva_power import PARTS, SUPERVISOR, net_path
 from tools import reva_link
+from tools import reva_radio
 
 ROOT = Path(__file__).parents[2]
+
+
+def test_radio_domain():
+    pins = reva_radio.PARTS["U2"][2]
+    assert len(pins) == 48
+    assert pins[17] is pins[23] is None
+    assert pins[24:26] == ("V_RADIO", "V_RADIO")
+    assert pins[2] == reva_radio.PORT["R801"][2][0] == "RF_50OHM"
+    assert pins[43:] == ("GND",)*5
+    for name in reva_radio.B:
+        assert reva_radio.net_path(name+"_B") == reva_link.net_path(name+"_B")
+        assert reva_radio.net_path(name+"_B") != reva_link.net_path(name+"_A")
 
 
 def test_pack_harness():
