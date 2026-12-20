@@ -10,7 +10,7 @@
     },
     "schematic_connectivity": {
       "path": "hardware/prototype1-wearable/schematic-connectivity.json",
-      "sha256": "269c2bdaff90edb74c9a13d16b0a0f776dcae8e904b161e14afe736d3bef48de"
+      "sha256": "ba8ec37ceeb97de48acafe8dcefb2a26703e8a91a6880817a0b72911bc80bc3b"
     }
   },
   "sheets": [
