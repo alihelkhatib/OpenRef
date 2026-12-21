@@ -18,6 +18,8 @@ ID. Run `kicad-cli pcb drc --schematic-parity kicad/kicad.kicad_pcb` to
 check assignments including isolated no-connect pins. Bare test pads and the
 J101 solder landing are excluded from the component BOM. Track the removable
 harness separately in the assembly list.
+H1–H4 are board-only mechanical holes and are excluded from the
+schematic comparison. They remain part of the provisional drill layout.
 
 Sheet 05 has local routing for J501, D501, U6, C501–503, R501–505 and TP501–514. See
 [ICD-001](../../docs/interfaces/ICD-001-headset.md) for the fixture mapping.

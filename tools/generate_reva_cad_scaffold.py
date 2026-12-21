@@ -136,6 +136,7 @@ def generate() -> None:
 
     for reference, x, y in [("H1", 23.5, 23.5), ("H2", 68.5, 23.5), ("H3", 23.5, 102.5), ("H4", 68.5, 102.5)]:
         fp = add_footprint(board, reference, "M2 PROVISIONAL", "MountingHole", "MountingHole_2.2mm_M2", x, y)
+        fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_BOARD_ONLY)
         fp.Reference().SetVisible(False)
 
     from reva_power import place_power
