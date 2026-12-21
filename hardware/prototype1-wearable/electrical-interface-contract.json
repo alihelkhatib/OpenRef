@@ -40,6 +40,10 @@
     {"name": "RADIO_EN", "source": "02", "sink": "03", "source_domain": "V_ALWAYS_ON", "sink_domain": "V_RADIO", "reset_state": "low", "isolation_required": false, "test_access": true},
     {"name": "AUDIO_EN", "source": "02", "sink": "04", "source_domain": "V_ALWAYS_ON", "sink_domain": "V_AUDIO", "reset_state": "low", "isolation_required": false, "test_access": true},
     {"name": "CODEC_MUTE_N", "source": "02", "sink": "05", "source_domain": "V_ALWAYS_ON", "sink_domain": "V_CODEC", "reset_state": "low", "isolation_required": false, "test_access": true},
+    {"name": "SAI1_SCK_A", "isolation_block": "SAI_ISOLATION", "source": "04", "sink": "05", "source_domain": "V_AUDIO", "sink_domain": "V_CODEC", "reset_state": "high_z", "isolation_required": true, "test_access": true},
+    {"name": "SAI1_FS_A", "isolation_block": "SAI_ISOLATION", "source": "04", "sink": "05", "source_domain": "V_AUDIO", "sink_domain": "V_CODEC", "reset_state": "high_z", "isolation_required": true, "test_access": true},
+    {"name": "SAI1_SD_A", "isolation_block": "SAI_ISOLATION", "source": "04", "sink": "05", "source_domain": "V_AUDIO", "sink_domain": "V_CODEC", "reset_state": "high_z", "isolation_required": true, "test_access": true},
+    {"name": "SAI1_SD_B", "isolation_block": "SAI_ISOLATION", "source": "05", "sink": "04", "source_domain": "V_CODEC", "sink_domain": "V_AUDIO", "reset_state": "high_z", "isolation_required": true, "test_access": true},
     {"name": "HAPTIC_EN", "source": "03", "sink": "06", "source_domain": "V_RADIO", "sink_domain": "V_HAPTIC", "reset_state": "low", "isolation_required": true, "test_access": true}
   ],
   "required_test_points": [

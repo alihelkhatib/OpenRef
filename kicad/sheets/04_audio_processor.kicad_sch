@@ -630,6 +630,332 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "OpenRef:Port14"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "X"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+					)
+				)
+			)
+			(property "Value" "Port14"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Port14_1_1"
+				(rectangle
+					(start -2.54 1.27)
+					(end 2.54 -34.29)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -10.16 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -12.7 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -15.24 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -17.78 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -20.32 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -22.86 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -25.4 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -27.94 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -30.48 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -33.02 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "OpenRef:Port144"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -6759,6 +7085,16 @@
 	)
 	(wire
 		(pts
+			(xy 30.48 81.28) (xy 35.56 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00096e8b-69eb-5c33-832d-99128ba4aeab")
+	)
+	(wire
+		(pts
 			(xy 30.48 60.96) (xy 35.56 60.96)
 		)
 		(stroke
@@ -6769,7 +7105,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 71.12) (xy 35.56 71.12)
+			(xy 30.48 91.44) (xy 35.56 91.44)
 		)
 		(stroke
 			(width 0)
@@ -6786,6 +7122,26 @@
 			(type default)
 		)
 		(uuid "45c85a5a-dbb3-5f02-b9fd-3b5b3cfa4141")
+	)
+	(wire
+		(pts
+			(xy 30.48 86.36) (xy 35.56 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "499961ae-299c-5ff1-b1bb-69b5bf97a88b")
+	)
+	(wire
+		(pts
+			(xy 30.48 76.2) (xy 35.56 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5271119d-fc28-52c1-ae6c-b893c41cfa21")
 	)
 	(wire
 		(pts
@@ -6856,6 +7212,16 @@
 			(type default)
 		)
 		(uuid "e31a8c9b-081d-5511-9b91-16f40cac6795")
+	)
+	(wire
+		(pts
+			(xy 30.48 71.12) (xy 35.56 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd596786-7a82-516f-8bc6-266960dcca70")
 	)
 	(label "CODEC_MUTE_REQUEST_N"
 		(at 96.52 314.96 180)
@@ -6946,6 +7312,16 @@
 			(justify right bottom)
 		)
 		(uuid "0cebf21a-f1bb-51ba-b2f8-72e34d4f0dcc")
+	)
+	(label "SAI1_SCK_A"
+		(at 35.56 76.2 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "0f742559-95ed-5505-9858-d8e742954f48")
 	)
 	(label "GND"
 		(at 96.52 63.5 180)
@@ -7187,6 +7563,16 @@
 		)
 		(uuid "3472ce99-1ec7-5068-9107-16c98f8e661f")
 	)
+	(label "SAI1_SD_A"
+		(at 35.56 81.28 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "34b6ce82-e732-537e-ace5-74eff17dda3c")
+	)
 	(label "GAUGE_I2C_SDA"
 		(at 96.52 198.12 180)
 		(effects
@@ -7427,6 +7813,16 @@
 		)
 		(uuid "5bd7c704-f5b6-5bcf-83f5-3cde20597ad2")
 	)
+	(label "SAI1_SD_B"
+		(at 35.56 86.36 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "5e602f16-ce36-5fa2-9d12-d3360c398727")
+	)
 	(label "GND"
 		(at 96.52 353.06 180)
 		(effects
@@ -7548,7 +7944,7 @@
 		(uuid "70a9883d-0ccc-5a03-a1c6-ca6bad4fc5c1")
 	)
 	(label "V_AUDIO"
-		(at 35.56 71.12 0)
+		(at 35.56 91.44 0)
 		(effects
 			(font
 				(size 1 1)
@@ -8267,6 +8663,16 @@
 		)
 		(uuid "efe4327a-855d-52e9-8105-efea4dbcb511")
 	)
+	(label "SAI1_FS_A"
+		(at 35.56 71.12 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f1b4c84d-0171-5a38-a0cb-c95c077e63b8")
+	)
 	(label "GND"
 		(at 436.88 88.9 180)
 		(effects
@@ -8387,6 +8793,26 @@
 		)
 		(uuid "5d77789e-7b90-51e1-b4a8-59f17b9c7bdf")
 	)
+	(hierarchical_label "SAI1_SD_B"
+		(shape input)
+		(at 30.48 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "765ae2ec-4cd0-5896-a668-4942c302b240")
+	)
+	(hierarchical_label "SAI1_FS_A"
+		(shape output)
+		(at 30.48 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "78a36c37-2593-5d5f-966b-430b50219af6")
+	)
 	(hierarchical_label "AUD_CIPO_A"
 		(shape output)
 		(at 30.48 30.48 0)
@@ -8397,6 +8823,16 @@
 		)
 		(uuid "8123fb03-3b71-5fa9-aa58-8ca752b67e0a")
 	)
+	(hierarchical_label "SAI1_SD_A"
+		(shape output)
+		(at 30.48 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "828d8f9f-1ed8-55e1-91cc-f9c40b06e7d7")
+	)
 	(hierarchical_label "AUDIO_EN"
 		(shape input)
 		(at 30.48 25.4 0)
@@ -8406,6 +8842,16 @@
 			)
 		)
 		(uuid "9519abe2-8108-523e-a09d-7672aaf102f9")
+	)
+	(hierarchical_label "SAI1_SCK_A"
+		(shape output)
+		(at 30.48 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "b81716c1-b58f-5076-a140-cd07df55c4c3")
 	)
 	(hierarchical_label "AUD_COPI_A"
 		(shape input)
@@ -8429,7 +8875,7 @@
 	)
 	(hierarchical_label "V_AUDIO"
 		(shape input)
-		(at 30.48 71.12 0)
+		(at 30.48 91.44 0)
 		(effects
 			(font
 				(size 1.27 1.27)

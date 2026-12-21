@@ -45,7 +45,7 @@ for i, source in enumerate(PORT[:2]):
 
 
 def net_path(name):
-    return ("/" if name in (G, VC) else "/05_codec_headset/") + name
+    return ("/" if name in (G, VC, "V_AUDIO", "SAI1_SCK_A", "SAI1_FS_A", "SAI1_SD_A", "SAI1_SD_B") else "/05_codec_headset/") + name
 
 
 def uid(key):
@@ -55,7 +55,7 @@ def uid(key):
 def symbols():
     font = '(effects (font (size 1 1)))'
     library = []
-    for count in (1, 2, 3, 4, 5, 6, 8, 10, 11, 15, 16, 25, 48, 144):
+    for count in (1, 2, 3, 4, 5, 6, 8, 10, 11, 14, 15, 16, 25, 48, 144):
         name = f"Port{count}"
         pins = " ".join(
             f'(pin passive line (at -5.08 {-i*2.54} 0) (length 2.54) '
@@ -72,10 +72,10 @@ def schematic(lines, path, parts=PARTS):
     font = '(effects (font (size 1 1)))'
     if parts is PARTS:
         if __package__:
-            from .reva_codec import PARTS as codec
+            from .reva_codec import PARTS as codec, BUS_PARTS
         else:
-            from reva_codec import PARTS as codec
-        parts = PARTS | codec
+            from reva_codec import PARTS as codec, BUS_PARTS
+        parts = PARTS | codec | BUS_PARTS
     lines[-1] = "(lib_symbols " + symbols() + ")"
     for i, (ref, (value, footprint, nets, *_)) in enumerate(parts.items()):
         x, y = 76.2 + 50.8*(i%3), 63.5 + 20.32*(i//3)

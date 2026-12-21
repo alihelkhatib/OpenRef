@@ -5,16 +5,17 @@ import numpy as np
 
 
 class Escape:
-    def __init__(self, board, pcb, mcu=False, codec=False, haptic=False):
+    def __init__(self, board, pcb, mcu=False, codec=False, haptic=False, serial=False):
         self.board, self.pcb = board, pcb
         self.mcu = mcu
         self.codec = codec
         self.haptic = haptic
-        min_y = 220 if codec or haptic else 470 if mcu else 510
+        self.serial = serial
+        min_y = 220 if codec or haptic or serial else 470 if mcu else 510
         self.layers = [pcb.F_Cu, pcb.B_Cu, pcb.In2_Cu]
         self.fixed = np.zeros((3, 720, 1020), dtype=bool)
         self.via = np.zeros(self.fixed.shape[1:], dtype=bool)
-        if not (mcu or codec or haptic):
+        if not (mcu or codec or haptic or serial):
             # Leave translator A-side escape channels and MCU pin field free.
             self.fixed[0,260:525,500:741] = True
             self.via[260:525,500:741] = True
@@ -128,6 +129,8 @@ class Escape:
     def search(self,name,start,goal,mask,local=False):
         gx,gy,gz = goal
         if mask[gz,gx,gy] or mask[start[2],start[0],start[1]]:
+            if local:
+                return None
             raise ValueError(f"blocked endpoint {name} {start} to {goal} goal={mask[gz,gx,gy]}")
         queue = [(0,0,start)]
         prev, cost = {}, {start:0}
@@ -162,7 +165,10 @@ class Escape:
                 u,v,l = b
                 if local and d > 480:
                     continue
-                if self.haptic:
+                if self.serial:
+                    if not (258<=u<=712 and 307<=v<=664):
+                        continue
+                elif self.haptic:
                     if not (275<=u<=707 and 480<=v<=1010) or v>850 and u>483:
                         continue
                 elif self.codec:

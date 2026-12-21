@@ -38,6 +38,7 @@ product-frozen by this list.
 | 1 | `STM32H563ZIT6` | audio/LC3 processor | Rev-A evaluation selection |
 | 2 | `SN74AXC4T245PWR` | interprocessor domain isolation | Rev-A evaluation selection |
 | 1 | `TAC5111IRGER` | mono microphone/earpiece codec | Rev-A evaluation selection |
+| 1 | `TXU0304PWR` | U12 isolated SAI clock, frame and bidirectional data | verify powered-off behavior and timing |
 | 1 | `TS5A22364DGSR` | fail-safe differential audio mute | Rev-A evaluation selection |
 | 1 | `TPD4E02B04DQAR` | headset-entry ESD | Rev-A evaluation selection |
 | 2 | `ERJ-2RKF47R0X` | fixed earpiece series ceiling | fixture value; tuning down forbidden without retest |
@@ -47,6 +48,7 @@ product-frozen by this list.
 | 1 | `DMP2035U-7` | zero-static-current reverse-polarity stage | new required ship path |
 | 1 | `LTC2955ITS8-1#TRMPBF` | firmware-independent ship/wake controller | new required ship path |
 | 2 | `TPS22919DCKR` | pack-side ship switch plus runtime system switch | new/retained Rev-A path |
+| 1 each | `TPS22919DCKR`, `TXU0101DCKR`, `PMEG2010ER` | haptic switch, isolated control, flyback path | fixture branch with actuator selection open |
 | 1 | `GRM188R71A684KA61D` | 0.68 uF X7R LTC2955 TMR capacitor | approximately 3.6 s forced-off target |
 | 1 | `2N7002K-7` | open-drain safety/MCU pull-down on SHIP_KILL_N | graceful shutdown; not needed for forced off |
 | 1 | `TPS259470LRPWR` | on-state input/eFuse protection | isolated in ship state |

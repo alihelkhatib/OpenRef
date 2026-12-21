@@ -6,11 +6,11 @@
   "source_contracts": {
     "electrical_interface_contract": {
       "path": "hardware/prototype1-wearable/electrical-interface-contract.json",
-      "sha256": "1885617bc62696e60cb22ef18a8099a8a9289d772cb6f89be78929efc86d0fe3"
+      "sha256": "f310efab82467ecd92964b49a8902488cf0c85dcbe38d7463256315d576fa7b4"
     },
     "schematic_connectivity": {
       "path": "hardware/prototype1-wearable/schematic-connectivity.json",
-      "sha256": "32c86b7e86bdcf1fbf6937aa4e73bd03006012742940851ea9085b6fc353c234"
+      "sha256": "b0c6c16b786306949dabba0acc5b06352613a954f019d12b06c29fe78f217c90"
     }
   },
   "sheets": [
@@ -233,6 +233,22 @@
           "shape": "output"
         },
         {
+          "name": "SAI1_FS_A",
+          "shape": "output"
+        },
+        {
+          "name": "SAI1_SCK_A",
+          "shape": "output"
+        },
+        {
+          "name": "SAI1_SD_A",
+          "shape": "output"
+        },
+        {
+          "name": "SAI1_SD_B",
+          "shape": "input"
+        },
+        {
           "name": "V_AUDIO",
           "shape": "input"
         }
@@ -250,6 +266,26 @@
         {
           "name": "GND",
           "shape": "bidirectional"
+        },
+        {
+          "name": "SAI1_FS_A",
+          "shape": "input"
+        },
+        {
+          "name": "SAI1_SCK_A",
+          "shape": "input"
+        },
+        {
+          "name": "SAI1_SD_A",
+          "shape": "input"
+        },
+        {
+          "name": "SAI1_SD_B",
+          "shape": "output"
+        },
+        {
+          "name": "V_AUDIO",
+          "shape": "input"
         },
         {
           "name": "V_CODEC",

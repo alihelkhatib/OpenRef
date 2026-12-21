@@ -45,8 +45,9 @@ and TP508/509 bracket the two 47 ohm output resistors before the mute stage.
 U6 now selects grounded mute or the resistor outputs. D501 protects the
 four harness conductors in the evaluation design. TP510, TP511 and TP512
 expose V_CODEC, CODEC_MUTE_N and ground. TP515 exposes codec MICBIAS
-separately from TP505. The digital link and automatic enable and mute
-paths remain incomplete. Start with a 32 ohm dummy load. Recheck
+separately from TP505. U12 connects the serial audio data path to the MCU.
+Codec control, automatic enable and mute remain incomplete. Start with
+a 32 ohm dummy load. Recheck
 impedance, bias, fault thresholds and acoustic calibration for each headset
 change before human use.
 

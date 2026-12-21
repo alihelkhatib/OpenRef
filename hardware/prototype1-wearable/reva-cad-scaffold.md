@@ -66,7 +66,9 @@ and fixture pads, plus an In2.Cu V_AUDIO plane. Confirm rear component
 height and probe access with the battery removed. U3 has local supply bypass,
 mixed-signal fixture access and routed analog connections to the headset
 network. Review the reference bypass loops and analog pair symmetry with
-the final stackup. In1.Cu
+the final stackup. U12 provides the rear-side SAI translation. Verify
+both power-off cases and BCLK/data timing at the connected fixture pads.
+In1.Cu
 extends under U2 and the conducted port to Y=101.5 mm between X=24 and
 49 mm. In2.Cu carries distribution and signal escapes. The radio layout
 uses NumPy in KiCad Python. Check the bus lengths, layer changes and

@@ -9,7 +9,7 @@ import reva_radio
 import reva_mcu
 import reva_haptic
 import reva_codec
-AUDIO = AUDIO | reva_codec.PARTS
+AUDIO = AUDIO | reva_codec.PARTS | reva_codec.BUS_PARTS
 
 
 def check(path):

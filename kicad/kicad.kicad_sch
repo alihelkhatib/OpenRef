@@ -76,6 +76,16 @@
 		)
 		(uuid "0b75cf78-3590-5132-b59b-e9ed46b0bf32")
 	)
+	(label "SAI1_FS_A"
+		(at 109.22 314.96 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "12237d50-0d53-5cd5-8c8e-9f5bff3de024")
+	)
 	(label "RADIO_RESET_N"
 		(at 109.22 137.16 0)
 		(effects
@@ -237,7 +247,7 @@
 		(uuid "3e0db1dc-9f1f-5557-ab2f-5b6f836e0959")
 	)
 	(label "V_CODEC"
-		(at 140.97 33.02 0)
+		(at 140.97 53.34 0)
 		(effects
 			(font
 				(size 1 1)
@@ -296,6 +306,16 @@
 		)
 		(uuid "4f5504b7-f1f1-57d8-9efc-02866d189e1c")
 	)
+	(label "SAI1_FS_A"
+		(at 140.97 33.02 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "5041e27f-a334-5a3f-ba7b-d0c7937a9204")
+	)
 	(label "RADIO_RESET_REQ_N_B"
 		(at 229.87 241.3 0)
 		(effects
@@ -346,6 +366,16 @@
 		)
 		(uuid "65b9a917-2b34-5923-993a-441dc7243090")
 	)
+	(label "SAI1_SD_B"
+		(at 229.87 33.02 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "672f0cb4-d6e6-5149-96ec-65d332dba24d")
+	)
 	(label "GND"
 		(at 229.87 116.84 0)
 		(effects
@@ -365,6 +395,16 @@
 			(justify left bottom)
 		)
 		(uuid "766b7cac-e06d-500f-80f4-97d4ce952e22")
+	)
+	(label "SAI1_SD_B"
+		(at 20.32 320.04 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "7b7bd5a0-53bd-512b-8b3b-255c84cdb75c")
 	)
 	(label "V_ALWAYS_ON"
 		(at 20.32 132.08 0)
@@ -476,6 +516,16 @@
 		)
 		(uuid "a1bc9168-bc29-5966-a4a4-7957a1fd1cbe")
 	)
+	(label "SAI1_SCK_A"
+		(at 109.22 320.04 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "a2209c30-a866-5c86-bbf8-5dec05d41fba")
+	)
 	(label "AUD_COPI_A"
 		(at 229.87 210.82 0)
 		(effects
@@ -485,6 +535,16 @@
 			(justify left bottom)
 		)
 		(uuid "a391a0c8-0a32-5df5-9cac-c95e2b4dd0c4")
+	)
+	(label "SAI1_SCK_A"
+		(at 140.97 38.1 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "a3e1e7ef-1b50-5551-9bff-364719a89a5f")
 	)
 	(label "RADIO_RESET_REQ_N_A"
 		(at 140.97 236.22 0)
@@ -505,6 +565,16 @@
 			(justify left bottom)
 		)
 		(uuid "ac47163d-e3a5-587a-8328-cac3b63df52a")
+	)
+	(label "V_AUDIO"
+		(at 140.97 48.26 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "ad299fbd-4b50-57b5-8093-0a6c6bdec43b")
 	)
 	(label "AUD_RESET_N_A"
 		(at 20.32 309.88 0)
@@ -575,6 +645,16 @@
 			(justify left bottom)
 		)
 		(uuid "c1a47695-cd8c-51de-80e4-1357a6971c1a")
+	)
+	(label "SAI1_SD_A"
+		(at 140.97 43.18 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c657647f-bae2-509c-9bd9-46ef84785a78")
 	)
 	(label "AUD_COPI_A"
 		(at 20.32 299.72 0)
@@ -696,6 +776,16 @@
 		)
 		(uuid "f7531bf7-3482-5056-ab0d-6d6ab43c6a35")
 	)
+	(label "SAI1_SD_A"
+		(at 109.22 325.12 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f7c20e04-81c1-5d0d-9937-45171ea8a1d5")
+	)
 	(label "AUD_CSN_B"
 		(at 109.22 210.82 0)
 		(effects
@@ -707,7 +797,7 @@
 		(uuid "f98c0f95-1cf9-59e7-b5a0-9840cba3f861")
 	)
 	(label "V_AUDIO"
-		(at 20.32 320.04 0)
+		(at 20.32 325.12 0)
 		(effects
 			(font
 				(size 1 1)
@@ -1113,8 +1203,44 @@
 				)
 			)
 		)
-		(pin "V_AUDIO" input
+		(pin "SAI1_FS_A" output
+			(at 109.22 314.96 0)
+			(uuid "d43bbe27-de77-5a46-8ed3-bee98e1b9ef8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SAI1_SCK_A" output
+			(at 109.22 320.04 0)
+			(uuid "9216e5e4-8a2d-567a-b8dc-4fa6749cd0c2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SAI1_SD_A" output
+			(at 109.22 325.12 0)
+			(uuid "0220d660-ed3c-553f-bb14-4670503b95ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SAI1_SD_B" input
 			(at 20.32 320.04 180)
+			(uuid "057444fb-06ad-59a5-8916-49e74dd2b9a6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_AUDIO" input
+			(at 20.32 325.12 180)
 			(uuid "aa0760fa-5092-521c-9e5d-af19d54c3da1")
 			(effects
 				(font
@@ -1694,8 +1820,53 @@
 				)
 			)
 		)
-		(pin "V_CODEC" input
+		(pin "SAI1_FS_A" input
 			(at 140.97 33.02 180)
+			(uuid "2d38315f-c492-5bd7-940c-f3055d20a614")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SAI1_SCK_A" input
+			(at 140.97 38.1 180)
+			(uuid "53bec4ac-36d3-5c81-978b-b8ef041de1f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SAI1_SD_A" input
+			(at 140.97 43.18 180)
+			(uuid "3b0f119f-c3ca-5e9b-90bb-ef90dacb3a1a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "SAI1_SD_B" output
+			(at 229.87 33.02 0)
+			(uuid "2f711fbe-1d25-5991-a42b-a479a669b9ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_AUDIO" input
+			(at 140.97 48.26 180)
+			(uuid "2071c808-20af-5f17-9056-561734c92985")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_CODEC" input
+			(at 140.97 53.34 180)
 			(uuid "81bf99a0-02b4-5e1d-b711-3faffb018162")
 			(effects
 				(font

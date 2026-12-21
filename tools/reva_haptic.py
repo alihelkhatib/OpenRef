@@ -45,6 +45,9 @@ def place(board,add,pcb):
             pos = pad.GetPosition()
             groups.setdefault(name,[]).append((round(pos.x/1e5),round(pos.y/1e5),0))
     route = Escape(board,pcb,haptic=True)
+    cap_ground = (636,514,0)
+    groups[G].remove(cap_ground)
+    route.draw("/GND",[cap_ground,(636,533,0),(636,533,2)],.2)
     for name in (VR,RAW,ON,OUT,EN,VIN):
         route.connect(net_path(name),groups[name].copy(),.25 if name in (OUT,VIN,RAW) else .16)
     route.returns("/GND",groups[G])

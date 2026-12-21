@@ -125,10 +125,15 @@ OUT1P/OUT1M to the differential earpiece mute network. AVDD and IOVDD
 share V_CODEC. ADDR is grounded. TP515 is MICBIAS and TP505 is the separate
 connector bias injection point. Fit an external jumper only after checking
 bias and microphone DC conditions. TP516–522 expose BCLK, FSYNC, DOUT,
-DIN, SCL, SDA and IRQ, in that order. The STM32 digital connection,
-powered-off isolation, rail feedback and automatic mute control are still
-open. Use a dummy earpiece load and verify mute and gain before headset
-testing. [TAC5111 datasheet](https://www.ti.com/lit/ds/symlink/tac5111.pdf)
+DIN, SCL, SDA and IRQ, in that order. U12 connects STM32 SAI clock, frame,
+and transmit data to U3 and returns codec DOUT to the STM32. The two
+domains supply their own side of U12. Use BCLK as the codec clock source
+for this fixture population. Drive TP516–519 externally only with the
+corresponding translator output isolated. Codec I²C and IRQ isolation,
+rail feedback and automatic mute control remain open. Use a dummy
+earpiece load and verify mute and gain before headset testing.
+[TAC5111 datasheet](https://www.ti.com/lit/ds/symlink/tac5111.pdf)
+[TXU0304 datasheet](https://www.ti.com/lit/ds/symlink/txu0304.pdf)
 
 Sheet 06 routes HAPTIC_EN through U11 from V_RADIO to the switched input
 supply domain. R602 and R601 hold the input and switch command low.

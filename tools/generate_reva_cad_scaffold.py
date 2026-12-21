@@ -173,13 +173,14 @@ def generate() -> None:
     reva_codec.place(board, add_footprint, pcbnew, audio_net_path)
     import reva_haptic
     reva_haptic.place(board, add_footprint, pcbnew)
+    reva_codec.place_bus(board, add_footprint, pcbnew, audio_net_path)
     text(board, "NOT ROUTED - NOT FOR FABRICATION", 39, 85, size=.85)
     text(board, "TOP / HEADSET", 40, 21.5, pcbnew.Dwgs_User, 0.8)
     text(board, "BOTTOM / ANTENNA", 38, 104.5, pcbnew.Dwgs_User, 0.8)
 
     from generate_reva_schematic_scaffold import stable_uuid, PARTS, SUPERVISOR, CONTROLS, LINK
     from reva_headset import PARTS as headset, uid
-    for sheet, group in (("01", PARTS), ("02", SUPERVISOR | reva_radio.RESET), ("05", headset | reva_codec.PARTS),
+    for sheet, group in (("01", PARTS), ("02", SUPERVISOR | reva_radio.RESET), ("05", headset | reva_codec.PARTS | reva_codec.BUS_PARTS),
                          ("06", CONTROLS | reva_haptic.PARTS), ("07", LINK), ("03", reva_radio.PARTS),
                          ("08", reva_radio.PORT), ("04", reva_mcu.PARTS)):
         for ref, (_, library_id, signals, *_) in group.items():

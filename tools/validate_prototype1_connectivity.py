@@ -78,8 +78,9 @@ def validate_connectivity(graph: dict, contract: dict, allocation: dict) -> list
         if path is None:
             errors.append(f"controlled signal is absent from connectivity: {net}")
             continue
-        if controlled.get("isolation_required") and "LINK_ISOLATION" not in path.get("via", []):
-            errors.append(f"{net} requires LINK_ISOLATION")
+        isolation = controlled.get("isolation_block", "LINK_ISOLATION")
+        if controlled.get("isolation_required") and isolation not in path.get("via", []):
+            errors.append(f"{net} requires {isolation}")
         if controlled.get("test_access") and not path.get("test_point"):
             errors.append(f"{net} requires test access")
     for net in ("POWER_BUTTON_N", "SHIP_ENABLE", "SHIP_KILL_N", "SHIP_INT_N"):
