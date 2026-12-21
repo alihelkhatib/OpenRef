@@ -23,6 +23,25 @@
    packs, NTC substitution boxes, 5 V source/cable instrumentation, fault
    switches, and per-bay temperature/current logging.
 
+## First assembled board
+
+Use the bench supply in place of the removable pack. Keep the headset
+disconnected and RF inhibited. Record the board commit, assembly population,
+fixture IDs and scope files with each result.
+
+| Order | Exercise | Probe and expected response |
+|---|---|---|
+| 1 | Pack entry and ship switch | Scope TP101, TP105 and TP110. Confirm the hardware power button starts the ship rail and a long press turns it off. |
+| 2 | Runtime undervoltage interlock | Scope TP201, TP112 and TP113. With a held request at TP202, verify a supply dip disables the runtime rail and recovery requires a new request edge. |
+| 3 | Separate regulator bring-up | Omit R272, R283 and R292. Command TP270, TP280 and TP290 independently. Check startup, default off and shutdown at C271, C284 and C291 before fitting each current link. |
+| 4 | Processor fixture | Verify SWD with U4/U5 disabled. Monitor TP301 and TP309 while checking U205 reset release and assertion. Keep the radio held in reset with R308 during unrelated work. |
+| 5 | Codec fixture | Use TP516–522 for digital access. Begin with hardware mute asserted at TP511 and a differential dummy load. Check bias at TP515 before linking it to TP505. Scope TP506/TP508 and both earpiece outputs through enable, mute and supply removal. |
+
+The first four stages use current-limited supplies and incrementally populated
+loads. The codec stage uses an isolated digital fixture with compatible
+levels. Capture shutdown transients at the dummy load before evaluating a
+headset or attempting the acoustic gates.
+
 ## Quantitative Gates
 
 | ID | Test | Pass threshold |
