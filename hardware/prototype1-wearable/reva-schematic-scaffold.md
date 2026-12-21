@@ -56,11 +56,10 @@ R504 holds the shared control low. Check unpowered behavior separately.
 flow-through copper with pins 3 and 8 grounded. Verify the USON land
 pattern, return inductance and surge performance before release.
 U7 and U9 follow [TPS63900 tables 7-2 and 7-3](https://www.ti.com/lit/ds/symlink/tps63900.pdf).
-EN and SEL share a pulled-down bench control so an asserted request selects
-3.3 V via 36.5 kΩ CFG1 and grounded CFG2. This disables the programmable
-input current limit. Grounded CFG3 would select 1.8 V with SEL low.
-Verify rail transitions on both edges before attaching loads. A clean DRC
-does not verify the startup waveform.
+EN has its own pulled-down bench request. SEL stays low and selects 3.3 V
+via 16.2 kΩ at CFG3. CFG1 at 36.5 kΩ and grounded CFG2 also program 3.3 V
+for the alternate selection and leave the programmable input current limit
+disabled. Verify both edges of EN on the bench before attaching loads.
 
 | Rail | Enable | Removable link | Load-side probe |
 |---|---|---|---|

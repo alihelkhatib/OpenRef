@@ -12,13 +12,14 @@ for u, x, domain in CELLS:
     tp = "TestPoint:TestPoint_Pad_D1.0mm"
     PARTS.update({
         f"U{u}": ("TPS63900DSKR "+domain, "OpenRef:TI_DSK0010A_WSON-10",
-                  (en, en, cfg, G, G, raw, ly, G, lx, VIN, G), x, Y, 0),
+                  (en, G, cfg, G, domain+"_CFG3", raw, ly, G, lx, VIN, G), x, Y, 0),
         f"L{n}": ("2u2", "Inductor_SMD:L_1210_3225Metric", (lx, ly), x+4.6, Y, -90),
         f"C{n}": ("10u", c, (VIN, G), x+1, Y-3, 180),
         f"C{n+1}": ("22u", c, (raw, G), x+1, Y+3, 180),
         f"R{n}": ("36k5 1%", r, (cfg, G), x-3.8, Y, 180),
         f"R{n+1}": ("100k", r, (en, G), x-3.8, Y-2, 180),
         f"R{n+2}": ("0R_LINK", r, (raw, out), x+4.6, Y+3.5, 0),
+        f"R{n+3}": ("16k2 1%", r, (domain+"_CFG3", G), x-2.7, Y+2.7, 180),
         f"TP{n}": (en, tp, (en,), x-3, Y-4.2, 0),
         f"TP{n+1}": (out, tp, (out,), x+7.2, Y+3, 0),
     })
@@ -89,8 +90,10 @@ def place(board, add, pcb, resolve):
             run(name, *((x+a, Y+b) for a,b in points), w=w)
         local(en, (-1.2,-1), (-2,-1), (-3,-2), (-3,-4.2), w=.2)
         local(cfg, (-1.2,0), (-3,0), w=.2)
-        local(en, (-1.2,-.5), (-1.2,-1), w=.2)
-        local(G, (-1.2,.5), (-1.2,1), (0,1), w=.2)
+        local(G, (-1.2,-.5), (0,-.5), w=.2)
+        local(G, (-1.2,.5), (0,.5), w=.2)
+        local(domain+"_CFG3", (-1.2,1), (-1.875,1.8), (-1.875,2.7), w=.2)
+        local(G, (-3.525,2.7), (-4.6,2.7), w=.2)
         local(G, (-4.6,-2), (-4.6,0), (-4.6,4.5), (0,4.5))
         local(G, (0,-3), (0,0), (0,4.5), w=.5)
         for offset in (-1.65, 1.65):

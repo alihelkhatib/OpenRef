@@ -6414,23 +6414,23 @@
 		)
 	)
 	(no_connect
-		(at 83.82 289.56)
+		(at 215.9 289.56)
 		(uuid "005b612d-2f04-5e37-8cc2-f0787c99dc76")
 	)
 	(no_connect
-		(at 281.94 373.38)
+		(at 414.02 373.38)
 		(uuid "0ec845e7-160c-5de5-a12e-03393c5b9368")
 	)
 	(no_connect
-		(at 281.94 322.58)
+		(at 414.02 322.58)
 		(uuid "46e642ed-5f0b-54d0-8893-d2039ffce80d")
 	)
 	(no_connect
-		(at 281.94 375.92)
+		(at 414.02 375.92)
 		(uuid "512d90fe-7200-5e49-b816-2d821281be74")
 	)
 	(no_connect
-		(at 347.98 162.56)
+		(at 480.06 162.56)
 		(uuid "5d44f8f3-c8b5-59c0-8341-24589e3d922d")
 	)
 	(no_connect
@@ -6438,11 +6438,11 @@
 		(uuid "c391fe4b-a33f-5155-9a4e-fbfff2d24e78")
 	)
 	(no_connect
-		(at 83.82 287.02)
+		(at 215.9 287.02)
 		(uuid "e64a132d-fb33-5e8e-a131-486bbe9106c3")
 	)
 	(no_connect
-		(at 149.86 327.66)
+		(at 281.94 327.66)
 		(uuid "fdb407f4-a840-52ad-b722-6e7ac597f9ee")
 	)
 	(wire
@@ -6586,7 +6586,7 @@
 		(uuid "f7c6e58f-4fc1-5e04-8d48-fd982655545a")
 	)
 	(label "RUN_REQUEST"
-		(at 480.06 279.4 180)
+		(at 149.86 322.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6596,7 +6596,7 @@
 		(uuid "00e213b8-4032-5c77-9e1f-b0282d3dc0d9")
 	)
 	(label "GND"
-		(at 480.06 195.58 180)
+		(at 149.86 238.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6606,7 +6606,7 @@
 		(uuid "017b6b2a-ce3b-5beb-a131-24fa6bba15bc")
 	)
 	(label "GND"
-		(at 347.98 172.72 180)
+		(at 480.06 172.72 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6636,7 +6636,7 @@
 		(uuid "04dfd679-21c3-5fa2-acf2-a2ef651a5628")
 	)
 	(label "GND"
-		(at 215.9 325.12 180)
+		(at 347.98 325.12 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6646,7 +6646,7 @@
 		(uuid "05505b61-186e-5d53-b038-2bf84648bff8")
 	)
 	(label "RADIO_CFG"
-		(at 480.06 106.68 180)
+		(at 83.82 149.86 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6656,7 +6656,7 @@
 		(uuid "069de90a-9761-5eb8-948e-6fbedc55ecd1")
 	)
 	(label "V_ALWAYS_ON"
-		(at 414.02 279.4 180)
+		(at 83.82 322.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6664,6 +6664,16 @@
 			(justify right bottom)
 		)
 		(uuid "0862778a-cb9f-5255-8cd2-75f6cc19ef7d")
+	)
+	(label "GND"
+		(at 281.94 152.4 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "08fc15c0-38e5-503a-8078-1c644546b70e")
 	)
 	(label "CODEC_CFG"
 		(at 347.98 63.5 180)
@@ -6676,7 +6686,7 @@
 		(uuid "0c210c40-4dd7-5429-a02e-3ac4db7fd069")
 	)
 	(label "AUDIO_RAW"
-		(at 281.94 193.04 180)
+		(at 414.02 193.04 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6685,8 +6695,18 @@
 		)
 		(uuid "0e267a8a-5561-5f55-b05a-5c2defe9e783")
 	)
+	(label "CODEC_CFG3"
+		(at 83.82 73.66 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "0f0d65b7-dc60-5be5-a11b-77da585129e4")
+	)
 	(label "V_CODEC"
-		(at 149.86 106.68 180)
+		(at 215.9 106.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6706,7 +6726,7 @@
 		(uuid "0fee7dbb-7104-57aa-8d4a-24b40a56b11b")
 	)
 	(label "UV_OK"
-		(at 281.94 279.4 180)
+		(at 414.02 279.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6716,7 +6736,7 @@
 		(uuid "11e6464f-f121-5ee8-8c01-b36c17a2554a")
 	)
 	(label "AUDIO_L1"
-		(at 414.02 149.86 180)
+		(at 83.82 193.04 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6726,7 +6746,7 @@
 		(uuid "149267fc-0531-5c6f-9686-26fbae52605e")
 	)
 	(label "GND"
-		(at 414.02 238.76 180)
+		(at 83.82 281.94 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6746,7 +6766,7 @@
 		(uuid "15c58751-f0a3-5020-8eec-890aac466379")
 	)
 	(label "GND"
-		(at 149.86 195.58 180)
+		(at 281.94 195.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6766,7 +6786,7 @@
 		(uuid "1659a900-dc01-588c-8a74-6c6ac69af4b2")
 	)
 	(label "AUDIO_PG"
-		(at 347.98 152.4 180)
+		(at 480.06 152.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6776,7 +6796,7 @@
 		(uuid "1706d2d3-e2f0-58a5-b4f6-ad0f958ed072")
 	)
 	(label "V_ALWAYS_ON"
-		(at 215.9 322.58 180)
+		(at 347.98 322.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6786,7 +6806,7 @@
 		(uuid "1a488d48-edc5-5018-b336-1ac8c9b30a32")
 	)
 	(label "VSYS_SWITCHED"
-		(at 149.86 193.04 180)
+		(at 281.94 193.04 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6826,7 +6846,7 @@
 		(uuid "21bbb830-7ced-578c-81a8-c52da667430f")
 	)
 	(label "RADIO_LX1"
-		(at 215.9 127 180)
+		(at 281.94 127 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6836,7 +6856,7 @@
 		(uuid "2727f9ea-0ed9-5765-99e5-1fcb865357a5")
 	)
 	(label "GND"
-		(at 347.98 325.12 180)
+		(at 480.06 325.12 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6846,7 +6866,7 @@
 		(uuid "2a206254-2a4e-5122-9899-76582d330096")
 	)
 	(label "AUDIO_AUX"
-		(at 480.06 149.86 180)
+		(at 149.86 193.04 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6866,7 +6886,7 @@
 		(uuid "2dcaac20-1aeb-5566-90f1-8b4455a79bb4")
 	)
 	(label "GND"
-		(at 215.9 114.3 180)
+		(at 281.94 114.3 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6896,7 +6916,7 @@
 		(uuid "31610412-97c3-54cf-a2b6-444c059937fa")
 	)
 	(label "V_AUDIO"
-		(at 83.82 238.76 180)
+		(at 215.9 238.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6906,7 +6926,7 @@
 		(uuid "365847a8-0812-5029-9541-b0ef31cf2bf1")
 	)
 	(label "UV_OK"
-		(at 149.86 335.28 180)
+		(at 281.94 335.28 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6916,7 +6936,7 @@
 		(uuid "377f8200-cbbd-50a1-9181-27804b0724aa")
 	)
 	(label "GND"
-		(at 414.02 195.58 180)
+		(at 83.82 238.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6936,7 +6956,7 @@
 		(uuid "3c193ffa-2a60-5f70-a3ba-0a326436dac0")
 	)
 	(label "AUDIO_FB"
-		(at 347.98 195.58 180)
+		(at 480.06 195.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6946,7 +6966,7 @@
 		(uuid "3e85b63c-b5fc-557a-aa71-696afe26825c")
 	)
 	(label "GND"
-		(at 347.98 284.48 180)
+		(at 480.06 284.48 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6955,18 +6975,8 @@
 		)
 		(uuid "40e6659b-d8e4-587c-bb0c-f7d0c5ecd65a")
 	)
-	(label "GND"
-		(at 83.82 73.66 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "4157e35a-9db5-57a8-93ab-3ebd3e5d0c98")
-	)
 	(label "V_RADIO"
-		(at 347.98 365.76 180)
+		(at 480.06 365.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6976,7 +6986,7 @@
 		(uuid "41ba38a7-bc37-5328-9dcb-380401b2827f")
 	)
 	(label "GND"
-		(at 480.06 281.94 180)
+		(at 149.86 325.12 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6996,7 +7006,7 @@
 		(uuid "45e89035-abf7-5720-80d5-4b81ea7b16d7")
 	)
 	(label "RADIO_LX2"
-		(at 281.94 109.22 180)
+		(at 347.98 109.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7006,7 +7016,7 @@
 		(uuid "46825211-f474-5641-97af-70fec9d5ebdf")
 	)
 	(label "RUN_REQUEST"
-		(at 149.86 322.58 180)
+		(at 281.94 322.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7016,7 +7026,7 @@
 		(uuid "46dae08b-11a3-55be-b1ef-387d1dfb2cb9")
 	)
 	(label "GND"
-		(at 83.82 152.4 180)
+		(at 149.86 152.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7035,8 +7045,18 @@
 		)
 		(uuid "48615199-999a-55f3-85a8-bb8abe4b80bd")
 	)
+	(label "GND"
+		(at 83.82 66.04 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "4964d5a3-81b6-5ae0-a3b7-e0941b16b7a9")
+	)
 	(label "V_RADIO"
-		(at 149.86 152.4 180)
+		(at 215.9 152.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7046,7 +7066,7 @@
 		(uuid "4af31069-01f4-5376-801b-9a1ebf73fda1")
 	)
 	(label "GND"
-		(at 149.86 281.94 180)
+		(at 281.94 281.94 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7066,7 +7086,7 @@
 		(uuid "50f9d616-6f64-51f4-90a9-1c28989eb2f6")
 	)
 	(label "RADIO_EN"
-		(at 215.9 106.68 180)
+		(at 281.94 106.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7076,7 +7096,7 @@
 		(uuid "52987f68-2f36-5846-a43d-93994077ceef")
 	)
 	(label "GND"
-		(at 414.02 281.94 180)
+		(at 83.82 325.12 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7086,7 +7106,7 @@
 		(uuid "533d4ada-4d77-5ee4-ae92-38cf5f8564d3")
 	)
 	(label "GND"
-		(at 83.82 195.58 180)
+		(at 215.9 195.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7095,18 +7115,8 @@
 		)
 		(uuid "5399110d-e310-5493-a8e8-06653ad013e3")
 	)
-	(label "GND"
-		(at 215.9 116.84 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "53b5ba5d-e77b-537b-ba15-16df0dc50199")
-	)
 	(label "RADIO_EN"
-		(at 83.82 149.86 180)
+		(at 149.86 149.86 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7116,7 +7126,7 @@
 		(uuid "5536d96a-8343-5fe2-8bf6-524ae909ccba")
 	)
 	(label "GND"
-		(at 215.9 195.58 180)
+		(at 347.98 195.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7126,7 +7136,7 @@
 		(uuid "55e21ca2-31db-5e36-96a5-2fd26e662fff")
 	)
 	(label "GND"
-		(at 480.06 109.22 180)
+		(at 83.82 152.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7136,7 +7146,7 @@
 		(uuid "580254f2-a5a5-551b-ae7d-090b1c5149d6")
 	)
 	(label "AUDIO_L2"
-		(at 347.98 170.18 180)
+		(at 480.06 170.18 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7146,7 +7156,7 @@
 		(uuid "59b729a6-c3cd-517d-9342-cdfa522233a1")
 	)
 	(label "RADIO_RESET_N"
-		(at 281.94 365.76 180)
+		(at 414.02 365.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7156,7 +7166,7 @@
 		(uuid "5a1c35b6-96a7-5c5d-b3ae-fa98f4bcbdc5")
 	)
 	(label "AUDIO_EN"
-		(at 149.86 236.22 180)
+		(at 281.94 236.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7166,7 +7176,7 @@
 		(uuid "5a9c7097-93ea-52e5-b601-ab02174634f9")
 	)
 	(label "KILL_GATE"
-		(at 480.06 322.58 180)
+		(at 149.86 365.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7176,7 +7186,7 @@
 		(uuid "6329d0f4-29ee-5213-8d06-2a97f97a3bcd")
 	)
 	(label "AUDIO_L2"
-		(at 414.02 152.4 180)
+		(at 83.82 195.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7186,7 +7196,7 @@
 		(uuid "639352b6-fc89-5e6c-b747-e980e1d04688")
 	)
 	(label "RADIO_EN"
-		(at 215.9 149.86 180)
+		(at 347.98 149.86 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7196,7 +7206,7 @@
 		(uuid "649e4161-99e0-55e6-b5ba-ca202669fdcb")
 	)
 	(label "SHIP_KILL_N"
-		(at 480.06 327.66 180)
+		(at 149.86 370.84 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7216,7 +7226,7 @@
 		(uuid "66b764bb-31c0-52b6-aea3-63104b35aaf8")
 	)
 	(label "SYSTEM_EN"
-		(at 347.98 287.02 180)
+		(at 480.06 287.02 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7226,7 +7236,7 @@
 		(uuid "679ae82b-2b5e-5f79-81a0-1e7be4198bba")
 	)
 	(label "SHIP_IRQ"
-		(at 281.94 330.2 180)
+		(at 414.02 330.2 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7236,7 +7246,7 @@
 		(uuid "69c9f05a-8727-52d0-9c6c-ffe3999be306")
 	)
 	(label "AUDIO_RAW"
-		(at 347.98 165.1 180)
+		(at 480.06 165.1 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7286,7 +7296,7 @@
 		(uuid "6e898586-8f66-5f9e-9bd2-75a99d3550f0")
 	)
 	(label "V_ALWAYS_ON"
-		(at 83.82 281.94 180)
+		(at 215.9 281.94 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7296,7 +7306,7 @@
 		(uuid "6ff67c71-8f4e-5a5a-825b-bbb0f3da2b55")
 	)
 	(label "V_ALWAYS_ON"
-		(at 149.86 279.4 180)
+		(at 281.94 279.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7306,7 +7316,7 @@
 		(uuid "722daf98-ba78-5139-bed8-6cc42eceab04")
 	)
 	(label "AUDIO_RAW"
-		(at 347.98 236.22 180)
+		(at 480.06 236.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7315,8 +7325,18 @@
 		)
 		(uuid "72a5a5fd-0d80-53c9-b987-80d05dd9e7c4")
 	)
+	(label "GND"
+		(at 83.82 109.22 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "76b3a64d-3d05-5bc0-ac81-40d7fb758afd")
+	)
 	(label "RUN_REQUEST"
-		(at 83.82 322.58 180)
+		(at 215.9 322.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7336,7 +7356,7 @@
 		(uuid "7cfe71d3-2098-5dae-958e-937fc39b5576")
 	)
 	(label "AUDIO_FB"
-		(at 414.02 193.04 180)
+		(at 83.82 236.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7346,7 +7366,7 @@
 		(uuid "7f202b10-7580-5ed0-93a3-597c9aec7684")
 	)
 	(label "VSYS_SWITCHED"
-		(at 215.9 193.04 180)
+		(at 347.98 193.04 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7356,7 +7376,7 @@
 		(uuid "7fe5b6d7-8141-5dc0-a5cd-dd3125cecf50")
 	)
 	(label "RUN_ARMED"
-		(at 149.86 332.74 180)
+		(at 281.94 332.74 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7366,7 +7386,7 @@
 		(uuid "8162030e-1f96-5ba9-b3bc-4f8dc21418f4")
 	)
 	(label "GND"
-		(at 281.94 327.66 180)
+		(at 414.02 327.66 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7376,7 +7396,7 @@
 		(uuid "8856eb49-1d20-5383-9b4a-f35e5c1b86ea")
 	)
 	(label "RADIO_RAW"
-		(at 149.86 149.86 180)
+		(at 215.9 149.86 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7396,7 +7416,7 @@
 		(uuid "8fd27e78-fff7-5b3d-a3e4-24a04424c71d")
 	)
 	(label "RADIO_CFG"
-		(at 215.9 111.76 180)
+		(at 281.94 111.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7406,7 +7426,7 @@
 		(uuid "921c7de2-f94c-5116-867a-42da89b6f9e9")
 	)
 	(label "KILL_GATE"
-		(at 83.82 365.76 180)
+		(at 215.9 365.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7415,18 +7435,8 @@
 		)
 		(uuid "94c15eb3-7c37-52a8-91e1-186644ddb804")
 	)
-	(label "CODEC_EN"
-		(at 83.82 66.04 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "953661a2-fb55-5ea2-bb36-e9b1bcdf78a4")
-	)
 	(label "AUDIO_RAW"
-		(at 480.06 236.22 180)
+		(at 149.86 279.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7446,7 +7456,7 @@
 		(uuid "97c43a78-6557-5c84-adc1-a8f59545b97e")
 	)
 	(label "VSYS_SWITCHED"
-		(at 347.98 180.34 180)
+		(at 480.06 180.34 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7466,7 +7476,7 @@
 		(uuid "98264003-3cc2-5240-a801-53448637b0c4")
 	)
 	(label "GND"
-		(at 149.86 330.2 180)
+		(at 281.94 330.2 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7486,7 +7496,7 @@
 		(uuid "9c2434ce-50a9-56fa-9fd3-0ca912ddc87f")
 	)
 	(label "AUDIO_RAW"
-		(at 83.82 236.22 180)
+		(at 215.9 236.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7496,7 +7506,7 @@
 		(uuid "9c484faa-2d75-58da-a5fb-4aa27e9ec248")
 	)
 	(label "GND"
-		(at 215.9 132.08 180)
+		(at 281.94 132.08 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7526,7 +7536,7 @@
 		(uuid "a06720c9-ee49-58fa-820f-97cfe30d2d1e")
 	)
 	(label "RUN_REQUEST"
-		(at 347.98 281.94 180)
+		(at 480.06 281.94 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7536,7 +7546,7 @@
 		(uuid "a212fde8-a42d-5bb9-8136-e40cba410f59")
 	)
 	(label "AUDIO_FB"
-		(at 347.98 160.02 180)
+		(at 480.06 160.02 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7546,7 +7556,7 @@
 		(uuid "a22a65ee-3d4e-5fa4-b01d-fdc2bce5f330")
 	)
 	(label "SHIP_IRQ"
-		(at 414.02 322.58 180)
+		(at 83.82 365.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7556,7 +7566,7 @@
 		(uuid "a2c03919-7e66-511b-bd3d-6602213a0933")
 	)
 	(label "RUN_ARMED"
-		(at 347.98 279.4 180)
+		(at 480.06 279.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7566,7 +7576,7 @@
 		(uuid "a4e98444-c11b-50cc-b16f-5573a081bab7")
 	)
 	(label "VSYS_SWITCHED"
-		(at 347.98 106.68 180)
+		(at 414.02 106.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7576,7 +7586,7 @@
 		(uuid "a549e0aa-e709-5f8e-9dd9-1865be61f0b7")
 	)
 	(label "VSYS_BLOCKED"
-		(at 215.9 365.76 180)
+		(at 347.98 365.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7586,7 +7596,7 @@
 		(uuid "a6bc927e-6c52-5b9c-b685-73c85fe1ccc5")
 	)
 	(label "GND"
-		(at 281.94 370.84 180)
+		(at 414.02 370.84 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7596,7 +7606,7 @@
 		(uuid "a87bf74f-f9d5-5088-a1fe-58c9d6162f2f")
 	)
 	(label "GND"
-		(at 414.02 109.22 180)
+		(at 480.06 109.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7606,7 +7616,7 @@
 		(uuid "ab186ee6-5975-5422-8942-ef476f766f64")
 	)
 	(label "UV_OK"
-		(at 83.82 279.4 180)
+		(at 215.9 279.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7616,7 +7626,7 @@
 		(uuid "ab3e7705-d697-57d2-8f31-f8688c4b5180")
 	)
 	(label "GND"
-		(at 480.06 238.76 180)
+		(at 149.86 281.94 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7625,8 +7635,18 @@
 		)
 		(uuid "af35d4a2-99c9-59ef-bdf7-0b799ae410c4")
 	)
+	(label "RADIO_CFG3"
+		(at 281.94 149.86 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "afc4615c-ce11-5a8b-a017-eb98facf5bce")
+	)
 	(label "V_ALWAYS_ON"
-		(at 347.98 322.58 180)
+		(at 480.06 322.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7636,7 +7656,7 @@
 		(uuid "b0494e43-62a2-5648-8487-934eea815f69")
 	)
 	(label "V_ALWAYS_ON"
-		(at 149.86 340.36 180)
+		(at 281.94 340.36 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7646,7 +7666,7 @@
 		(uuid "b5e1fb2f-629e-5a18-8631-d58780679dba")
 	)
 	(label "GND"
-		(at 480.06 325.12 180)
+		(at 149.86 368.3 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7656,7 +7676,7 @@
 		(uuid "b847ad21-dd85-5f24-9160-0fb370d81fdd")
 	)
 	(label "V_ALWAYS_ON"
-		(at 215.9 281.94 180)
+		(at 347.98 281.94 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7666,7 +7686,7 @@
 		(uuid "b90931dc-ae1d-5360-8b0f-aec091808afc")
 	)
 	(label "AUDIO_AUX"
-		(at 347.98 154.94 180)
+		(at 480.06 154.94 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7676,7 +7696,7 @@
 		(uuid "b9c61a55-0495-5bed-b68e-615d843a6d70")
 	)
 	(label "AUDIO_EN"
-		(at 480.06 193.04 180)
+		(at 149.86 236.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7686,7 +7706,7 @@
 		(uuid "ba249fba-d0b7-5fad-921e-a4d7be35ed8c")
 	)
 	(label "GND"
-		(at 347.98 238.76 180)
+		(at 480.06 238.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7696,7 +7716,7 @@
 		(uuid "bc441759-41e0-5bbc-ae66-06ad1fcd8547")
 	)
 	(label "RADIO_LX2"
-		(at 215.9 121.92 180)
+		(at 281.94 121.92 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7706,7 +7726,7 @@
 		(uuid "be8a60f7-fd7c-5181-ab6d-47d6ced0dcbb")
 	)
 	(label "VSYS_SWITCHED"
-		(at 83.82 193.04 180)
+		(at 215.9 193.04 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7716,7 +7736,7 @@
 		(uuid "bf205ddb-c1a1-5bf3-b2a7-d1c560bacd3e")
 	)
 	(label "V_ALWAYS_ON"
-		(at 281.94 332.74 180)
+		(at 414.02 332.74 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7726,7 +7746,7 @@
 		(uuid "c071046a-3b3f-5ef2-912e-12ca5ba0df6f")
 	)
 	(label "VSYS_SWITCHED"
-		(at 347.98 177.8 180)
+		(at 480.06 177.8 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7736,7 +7756,7 @@
 		(uuid "c09ed092-8ace-56bd-9a11-6bc99c4dedf3")
 	)
 	(label "GND"
-		(at 347.98 149.86 180)
+		(at 480.06 149.86 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7746,7 +7766,7 @@
 		(uuid "c1243617-fdc7-5dc1-ae51-4900d035bb10")
 	)
 	(label "KILL_GATE"
-		(at 149.86 365.76 180)
+		(at 281.94 365.76 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7756,7 +7776,7 @@
 		(uuid "c2a525ec-b64b-57f4-be4f-eb2ce46932be")
 	)
 	(label "AUDIO_RAW"
-		(at 347.98 193.04 180)
+		(at 480.06 193.04 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7766,7 +7786,7 @@
 		(uuid "c5b04899-509e-55ad-bfb5-4d062281d4a4")
 	)
 	(label "V_ALWAYS_ON"
-		(at 149.86 325.12 180)
+		(at 281.94 325.12 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7786,7 +7806,7 @@
 		(uuid "c9124bb5-36a0-5901-a5ee-d624b8ec902a")
 	)
 	(label "AUDIO_RAW"
-		(at 414.02 236.22 180)
+		(at 83.82 279.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7796,7 +7816,7 @@
 		(uuid "ca87b610-67dd-5988-8919-7f4172d58ff7")
 	)
 	(label "UV_OK"
-		(at 215.9 279.4 180)
+		(at 347.98 279.4 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7806,7 +7826,7 @@
 		(uuid "cc54f563-835b-58a4-b0ec-73615aa0df5d")
 	)
 	(label "GND"
-		(at 480.06 152.4 180)
+		(at 149.86 195.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7825,8 +7845,18 @@
 		)
 		(uuid "cfdfbee5-2ce0-54da-ac06-31e1252515fc")
 	)
+	(label "GND"
+		(at 281.94 109.22 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "d1b74353-e57c-5a56-9161-67e3d3fc6efb")
+	)
 	(label "CODEC_EN"
-		(at 83.82 106.68 180)
+		(at 149.86 106.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7835,18 +7865,8 @@
 		)
 		(uuid "d28ead97-7831-5af6-8a16-7a1f4103a515")
 	)
-	(label "RADIO_EN"
-		(at 215.9 109.22 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "d2fe8476-c7b0-5ba9-b51d-54e9c615eca3")
-	)
 	(label "RADIO_RAW"
-		(at 414.02 106.68 180)
+		(at 480.06 106.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7866,7 +7886,7 @@
 		(uuid "d747be25-dad4-501b-ad5a-d6ba6fe60cfc")
 	)
 	(label "AUDIO_L1"
-		(at 347.98 175.26 180)
+		(at 480.06 175.26 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7876,7 +7896,7 @@
 		(uuid "d7616db5-bef9-596b-9355-d4f322250036")
 	)
 	(label "GND"
-		(at 215.9 124.46 180)
+		(at 281.94 124.46 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7886,7 +7906,7 @@
 		(uuid "d8e3533c-a838-580b-9e8c-4b9f822ac841")
 	)
 	(label "V_RADIO"
-		(at 281.94 368.3 180)
+		(at 414.02 368.3 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7896,7 +7916,7 @@
 		(uuid "ddaddf0e-8394-5bb3-a32d-d433979c8463")
 	)
 	(label "V_ALWAYS_ON"
-		(at 347.98 289.56 180)
+		(at 480.06 289.56 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7906,7 +7926,7 @@
 		(uuid "dec660c0-caad-5e5e-bb00-28050b303d10")
 	)
 	(label "V_ALWAYS_ON"
-		(at 215.9 368.3 180)
+		(at 347.98 368.3 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7916,7 +7936,7 @@
 		(uuid "dee8cfa4-a866-5879-bbbd-0fb20b7987cb")
 	)
 	(label "GND"
-		(at 347.98 157.48 180)
+		(at 480.06 157.48 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7925,8 +7945,18 @@
 		)
 		(uuid "dfed6ea0-ba9f-54da-adc3-32c1379130db")
 	)
+	(label "RADIO_CFG3"
+		(at 281.94 116.84 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e1746b50-2f7e-57bb-ad6b-46bbd7425280")
+	)
 	(label "GND"
-		(at 281.94 195.58 180)
+		(at 414.02 195.58 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7946,7 +7976,7 @@
 		(uuid "e43cb41c-73a5-54f8-bc97-b55469f38e30")
 	)
 	(label "GND"
-		(at 83.82 284.48 180)
+		(at 215.9 284.48 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7956,7 +7986,7 @@
 		(uuid "e699dccb-a219-5dea-9c7e-43171bc47ca1")
 	)
 	(label "AUDIO_RAW"
-		(at 347.98 167.64 180)
+		(at 480.06 167.64 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7966,7 +7996,7 @@
 		(uuid "e7e97af2-15cc-56e6-8abf-36caa4fb818c")
 	)
 	(label "RADIO_RAW"
-		(at 215.9 119.38 180)
+		(at 281.94 119.38 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7976,7 +8006,7 @@
 		(uuid "e9cf95b8-4874-56e4-829a-476abcd7017d")
 	)
 	(label "GND"
-		(at 83.82 368.3 180)
+		(at 215.9 368.3 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7986,7 +8016,7 @@
 		(uuid "e9e1dc19-6bc4-505b-8a6b-a9d88928af7b")
 	)
 	(label "GND"
-		(at 347.98 185.42 180)
+		(at 480.06 185.42 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7996,7 +8026,7 @@
 		(uuid "ebe99897-0fbf-53f5-bae8-f755e8dc39e8")
 	)
 	(label "V_RADIO"
-		(at 281.94 149.86 180)
+		(at 414.02 149.86 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8006,7 +8036,7 @@
 		(uuid "ebea7957-6ba9-52e1-bfa5-c50e28d2f3a5")
 	)
 	(label "V_ALWAYS_ON"
-		(at 149.86 337.82 180)
+		(at 281.94 337.82 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8016,7 +8046,7 @@
 		(uuid "ede0401c-efd2-5ab6-b7cd-b99aab54d6d9")
 	)
 	(label "VSYS_SWITCHED"
-		(at 215.9 129.54 180)
+		(at 281.94 129.54 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8036,7 +8066,7 @@
 		(uuid "f1b62f24-54a7-5b72-aadc-5d3f0bdc16b2")
 	)
 	(label "AUDIO_EN"
-		(at 347.98 182.88 180)
+		(at 480.06 182.88 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8046,7 +8076,7 @@
 		(uuid "f67700bc-e9d1-5664-abfa-9a3035c59cc2")
 	)
 	(label "GND"
-		(at 347.98 109.22 180)
+		(at 414.02 109.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8056,7 +8086,7 @@
 		(uuid "f877f2ca-1e22-5377-8c5d-f12098182830")
 	)
 	(label "AUDIO_PG"
-		(at 281.94 236.22 180)
+		(at 414.02 236.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8065,8 +8095,18 @@
 		)
 		(uuid "f8b1bd9d-5cbd-5bf0-a1c2-3b91793dd888")
 	)
+	(label "CODEC_CFG3"
+		(at 83.82 106.68 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f9520666-c456-5006-8bf1-3d8431682367")
+	)
 	(label "V_AUDIO"
-		(at 215.9 236.22 180)
+		(at 347.98 236.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8076,7 +8116,7 @@
 		(uuid "f966d1d5-ed3a-520c-9669-8de960ca5167")
 	)
 	(label "SHIP_INT_N"
-		(at 281.94 325.12 180)
+		(at 414.02 325.12 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8096,7 +8136,7 @@
 		(uuid "fa6fecee-ccb9-58e1-8cd8-3c171f78eb80")
 	)
 	(label "GND"
-		(at 347.98 368.3 180)
+		(at 480.06 368.3 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8106,7 +8146,7 @@
 		(uuid "fc69baf5-b032-53e8-a2f0-7d19dcd34a64")
 	)
 	(label "RADIO_LX1"
-		(at 281.94 106.68 180)
+		(at 347.98 106.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8257,7 +8297,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 287.02 279.4 0)
+		(at 419.1 279.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8267,7 +8307,7 @@
 		(dnp no)
 		(uuid "014cdb5a-0351-5ebe-aea2-4dc40d100b9b")
 		(property "Reference" "TP201"
-			(at 287.02 276.86 0)
+			(at 419.1 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8277,7 +8317,7 @@
 			)
 		)
 		(property "Value" "UV_OK"
-			(at 297.18 279.4 0)
+			(at 429.26 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8287,7 +8327,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 287.02 279.4 0)
+			(at 419.1 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8298,7 +8338,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 287.02 279.4 0)
+			(at 419.1 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8308,7 +8348,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 287.02 279.4 0)
+			(at 419.1 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8331,7 +8371,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 220.98 279.4 0)
+		(at 287.02 149.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8339,9 +8379,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "180c6d3f-1276-56b1-8f5a-48de58018f79")
-		(property "Reference" "R201"
-			(at 220.98 276.86 0)
+		(uuid "0bf28b3b-ba2a-56bf-8774-761488fb8752")
+		(property "Reference" "R273"
+			(at 287.02 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8350,8 +8390,8 @@
 				)
 			)
 		)
-		(property "Value" "100k"
-			(at 231.14 279.4 0)
+		(property "Value" "16k2 1%"
+			(at 297.18 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8361,7 +8401,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 220.98 279.4 0)
+			(at 287.02 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8372,7 +8412,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 279.4 0)
+			(at 287.02 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8382,7 +8422,161 @@
 			)
 		)
 		(property "Description" ""
-			(at 220.98 279.4 0)
+			(at 287.02 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "520faf26-f44b-5913-af7d-896de8a03432")
+		)
+		(pin "2"
+			(uuid "c96e038d-7f88-5b1c-bf5e-7f5b49a1c2f3")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
+					(reference "R273")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 88.9 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "12ad738b-7fa7-5722-bcbf-c4ff24d7432b")
+		(property "Reference" "R293"
+			(at 88.9 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "16k2 1%"
+			(at 99.06 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 88.9 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 88.9 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "617f92c8-8a48-50b5-b6f0-5787bcefe284")
+		)
+		(pin "2"
+			(uuid "ebb1adf9-5a63-5fd9-a067-6c536b227ad8")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
+					(reference "R293")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 353.06 279.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "180c6d3f-1276-56b1-8f5a-48de58018f79")
+		(property "Reference" "R201"
+			(at 353.06 276.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 363.22 279.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 353.06 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 353.06 279.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 353.06 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8485,7 +8679,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 220.98 193.04 0)
+		(at 353.06 193.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8495,7 +8689,7 @@
 		(dnp no)
 		(uuid "1c514c63-6e0c-586e-b733-56f79c601eb0")
 		(property "Reference" "C283"
-			(at 220.98 190.5 0)
+			(at 353.06 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8505,7 +8699,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 231.14 193.04 0)
+			(at 363.22 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8515,7 +8709,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 220.98 193.04 0)
+			(at 353.06 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8526,7 +8720,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 193.04 0)
+			(at 353.06 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8536,7 +8730,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 220.98 193.04 0)
+			(at 353.06 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8562,7 +8756,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 353.06 106.68 0)
+		(at 419.1 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8572,7 +8766,7 @@
 		(dnp no)
 		(uuid "1dc70dd8-712c-5d0a-b88f-9f07131a5879")
 		(property "Reference" "C270"
-			(at 353.06 104.14 0)
+			(at 419.1 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8582,7 +8776,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 363.22 106.68 0)
+			(at 429.26 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8592,7 +8786,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 353.06 106.68 0)
+			(at 419.1 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8603,7 +8797,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 106.68 0)
+			(at 419.1 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8613,7 +8807,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.06 106.68 0)
+			(at 419.1 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8639,7 +8833,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 287.02 149.86 0)
+		(at 419.1 149.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8649,7 +8843,7 @@
 		(dnp no)
 		(uuid "22b0c34b-50b8-590c-bb5a-244ef0d0387d")
 		(property "Reference" "TP271"
-			(at 287.02 147.32 0)
+			(at 419.1 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8659,7 +8853,7 @@
 			)
 		)
 		(property "Value" "V_RADIO"
-			(at 297.18 149.86 0)
+			(at 429.26 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8669,7 +8863,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 287.02 149.86 0)
+			(at 419.1 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8680,7 +8874,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 287.02 149.86 0)
+			(at 419.1 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8690,7 +8884,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 287.02 149.86 0)
+			(at 419.1 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8713,7 +8907,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 353.06 236.22 0)
+		(at 485.14 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8723,7 +8917,7 @@
 		(dnp no)
 		(uuid "2313b3d3-a4d2-5022-9139-dbcc10cdf3d2")
 		(property "Reference" "C285"
-			(at 353.06 233.68 0)
+			(at 485.14 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8733,7 +8927,7 @@
 			)
 		)
 		(property "Value" "22u"
-			(at 363.22 236.22 0)
+			(at 495.3 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8743,7 +8937,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 353.06 236.22 0)
+			(at 485.14 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8754,7 +8948,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 236.22 0)
+			(at 485.14 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8764,7 +8958,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.06 236.22 0)
+			(at 485.14 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8790,7 +8984,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 287.02 193.04 0)
+		(at 419.1 193.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8800,7 +8994,7 @@
 		(dnp no)
 		(uuid "28a20aee-4e70-5ce7-845b-0eb0c3f5aa29")
 		(property "Reference" "C284"
-			(at 287.02 190.5 0)
+			(at 419.1 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8810,7 +9004,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 297.18 193.04 0)
+			(at 429.26 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8820,7 +9014,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 287.02 193.04 0)
+			(at 419.1 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8831,7 +9025,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 287.02 193.04 0)
+			(at 419.1 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8841,7 +9035,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 287.02 193.04 0)
+			(at 419.1 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8944,7 +9138,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 419.1 279.4 0)
+		(at 88.9 322.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8954,7 +9148,7 @@
 		(dnp no)
 		(uuid "2e4ddd2f-6e14-5452-ad18-fe7844bfe15d")
 		(property "Reference" "C202"
-			(at 419.1 276.86 0)
+			(at 88.9 320.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8964,7 +9158,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 429.26 279.4 0)
+			(at 99.06 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8974,7 +9168,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 419.1 279.4 0)
+			(at 88.9 322.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8985,7 +9179,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 419.1 279.4 0)
+			(at 88.9 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8995,7 +9189,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 419.1 279.4 0)
+			(at 88.9 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9021,7 +9215,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 154.94 149.86 0)
+		(at 220.98 149.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9031,7 +9225,7 @@
 		(dnp no)
 		(uuid "2ee055b9-70c3-5a20-8924-c33f52ad096e")
 		(property "Reference" "R272"
-			(at 154.94 147.32 0)
+			(at 220.98 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9041,7 +9235,7 @@
 			)
 		)
 		(property "Value" "0R_LINK"
-			(at 165.1 149.86 0)
+			(at 231.14 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9051,7 +9245,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 154.94 149.86 0)
+			(at 220.98 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9062,7 +9256,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 149.86 0)
+			(at 220.98 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9072,7 +9266,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 154.94 149.86 0)
+			(at 220.98 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9098,7 +9292,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 220.98 149.86 0)
+		(at 353.06 149.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9108,7 +9302,7 @@
 		(dnp no)
 		(uuid "3483b816-9921-538e-a6d5-516e122527ed")
 		(property "Reference" "TP270"
-			(at 220.98 147.32 0)
+			(at 353.06 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9118,7 +9312,7 @@
 			)
 		)
 		(property "Value" "RADIO_EN"
-			(at 231.14 149.86 0)
+			(at 363.22 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9128,7 +9322,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 220.98 149.86 0)
+			(at 353.06 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9139,7 +9333,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 149.86 0)
+			(at 353.06 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9149,7 +9343,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 220.98 149.86 0)
+			(at 353.06 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9172,7 +9366,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 154.94 365.76 0)
+		(at 287.02 365.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9182,7 +9376,7 @@
 		(dnp no)
 		(uuid "34cba80a-b0bd-5d93-ba0f-88939ea1e1d5")
 		(property "Reference" "TP108"
-			(at 154.94 363.22 0)
+			(at 287.02 363.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9192,7 +9386,7 @@
 			)
 		)
 		(property "Value" "KILL_GATE"
-			(at 165.1 365.76 0)
+			(at 297.18 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9202,7 +9396,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 154.94 365.76 0)
+			(at 287.02 365.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9213,7 +9407,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 365.76 0)
+			(at 287.02 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9223,7 +9417,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 154.94 365.76 0)
+			(at 287.02 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9323,7 +9517,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 485.14 106.68 0)
+		(at 88.9 149.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9333,7 +9527,7 @@
 		(dnp no)
 		(uuid "38a384b3-f4c6-5cd2-ad1b-67119ffebb54")
 		(property "Reference" "R270"
-			(at 485.14 104.14 0)
+			(at 88.9 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9343,7 +9537,7 @@
 			)
 		)
 		(property "Value" "36k5 1%"
-			(at 495.3 106.68 0)
+			(at 99.06 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9353,7 +9547,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 485.14 106.68 0)
+			(at 88.9 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9364,7 +9558,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 485.14 106.68 0)
+			(at 88.9 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9374,7 +9568,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 485.14 106.68 0)
+			(at 88.9 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9504,7 +9698,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port5")
-		(at 88.9 279.4 0)
+		(at 220.98 279.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9514,7 +9708,7 @@
 		(dnp no)
 		(uuid "3be6daa1-55a1-5d5f-9eb5-65c6254c2827")
 		(property "Reference" "U201"
-			(at 88.9 276.86 0)
+			(at 220.98 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9524,7 +9718,7 @@
 			)
 		)
 		(property "Value" "TPS3840DL30DBVR"
-			(at 99.06 279.4 0)
+			(at 231.14 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9534,7 +9728,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 88.9 279.4 0)
+			(at 220.98 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9545,7 +9739,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 279.4 0)
+			(at 220.98 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9555,7 +9749,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 279.4 0)
+			(at 220.98 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9590,7 +9784,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 154.94 236.22 0)
+		(at 287.02 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9600,7 +9794,7 @@
 		(dnp no)
 		(uuid "3f5b4d00-689a-5eb7-ad8c-3bc14c99b32d")
 		(property "Reference" "TP280"
-			(at 154.94 233.68 0)
+			(at 287.02 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9610,7 +9804,7 @@
 			)
 		)
 		(property "Value" "AUDIO_EN"
-			(at 165.1 236.22 0)
+			(at 297.18 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9620,7 +9814,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 154.94 236.22 0)
+			(at 287.02 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9631,7 +9825,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 236.22 0)
+			(at 287.02 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9641,7 +9835,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 154.94 236.22 0)
+			(at 287.02 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9741,7 +9935,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 353.06 322.58 0)
+		(at 485.14 322.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9751,7 +9945,7 @@
 		(dnp no)
 		(uuid "47f3ee63-6b1d-5060-bf10-ff57a9f407bb")
 		(property "Reference" "C204"
-			(at 353.06 320.04 0)
+			(at 485.14 320.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9761,7 +9955,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 363.22 322.58 0)
+			(at 495.3 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9771,7 +9965,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 353.06 322.58 0)
+			(at 485.14 322.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9782,7 +9976,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 322.58 0)
+			(at 485.14 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9792,7 +9986,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.06 322.58 0)
+			(at 485.14 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9818,7 +10012,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 220.98 365.76 0)
+		(at 353.06 365.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9828,7 +10022,7 @@
 		(dnp no)
 		(uuid "51643cf1-51df-5f98-b976-d9d00353bd7b")
 		(property "Reference" "R117"
-			(at 220.98 363.22 0)
+			(at 353.06 363.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9838,7 +10032,7 @@
 			)
 		)
 		(property "Value" "0R_LINK"
-			(at 231.14 365.76 0)
+			(at 363.22 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9848,7 +10042,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 220.98 365.76 0)
+			(at 353.06 365.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9859,7 +10053,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 365.76 0)
+			(at 353.06 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9869,7 +10063,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 220.98 365.76 0)
+			(at 353.06 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9895,7 +10089,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 419.1 106.68 0)
+		(at 485.14 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9905,7 +10099,7 @@
 		(dnp no)
 		(uuid "6343c2b1-932d-5fe1-8ad4-9cf2bed79d26")
 		(property "Reference" "C271"
-			(at 419.1 104.14 0)
+			(at 485.14 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9915,7 +10109,7 @@
 			)
 		)
 		(property "Value" "22u"
-			(at 429.26 106.68 0)
+			(at 495.3 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9925,7 +10119,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 419.1 106.68 0)
+			(at 485.14 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9936,7 +10130,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 419.1 106.68 0)
+			(at 485.14 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9946,7 +10140,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 419.1 106.68 0)
+			(at 485.14 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10049,7 +10243,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 287.02 236.22 0)
+		(at 419.1 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10059,7 +10253,7 @@
 		(dnp no)
 		(uuid "7a523aa0-8732-5e65-8e92-ff276830c8c3")
 		(property "Reference" "TP282"
-			(at 287.02 233.68 0)
+			(at 419.1 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10069,7 +10263,7 @@
 			)
 		)
 		(property "Value" "AUDIO_PG"
-			(at 297.18 236.22 0)
+			(at 429.26 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10079,7 +10273,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 287.02 236.22 0)
+			(at 419.1 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10090,7 +10284,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 287.02 236.22 0)
+			(at 419.1 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10100,7 +10294,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 287.02 236.22 0)
+			(at 419.1 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10123,7 +10317,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 419.1 322.58 0)
+		(at 88.9 365.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10133,7 +10327,7 @@
 		(dnp no)
 		(uuid "80ce585f-697d-5657-846d-e971a1dcd927")
 		(property "Reference" "TP204"
-			(at 419.1 320.04 0)
+			(at 88.9 363.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10143,7 +10337,7 @@
 			)
 		)
 		(property "Value" "SHIP_IRQ"
-			(at 429.26 322.58 0)
+			(at 99.06 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10153,7 +10347,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 419.1 322.58 0)
+			(at 88.9 365.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10164,7 +10358,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 419.1 322.58 0)
+			(at 88.9 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10174,7 +10368,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 419.1 322.58 0)
+			(at 88.9 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10197,7 +10391,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 88.9 149.86 0)
+		(at 154.94 149.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10207,7 +10401,7 @@
 		(dnp no)
 		(uuid "82339c60-a2ad-585b-b379-47ab1230f484")
 		(property "Reference" "R271"
-			(at 88.9 147.32 0)
+			(at 154.94 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10217,7 +10411,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 99.06 149.86 0)
+			(at 165.1 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10227,7 +10421,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 88.9 149.86 0)
+			(at 154.94 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10238,7 +10432,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 149.86 0)
+			(at 154.94 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10248,7 +10442,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 149.86 0)
+			(at 154.94 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10274,7 +10468,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 154.94 279.4 0)
+		(at 287.02 279.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10284,7 +10478,7 @@
 		(dnp no)
 		(uuid "89a9902e-d4dc-5b51-8ea4-6d160e4be132")
 		(property "Reference" "C201"
-			(at 154.94 276.86 0)
+			(at 287.02 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10294,7 +10488,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 165.1 279.4 0)
+			(at 297.18 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10304,7 +10498,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 154.94 279.4 0)
+			(at 287.02 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10315,7 +10509,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 279.4 0)
+			(at 287.02 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10325,7 +10519,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 154.94 279.4 0)
+			(at 287.02 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10351,7 +10545,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 154.94 193.04 0)
+		(at 287.02 193.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10361,7 +10555,7 @@
 		(dnp no)
 		(uuid "8aef2751-bda2-5bce-9d6d-331ae25d2025")
 		(property "Reference" "C282"
-			(at 154.94 190.5 0)
+			(at 287.02 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10371,7 +10565,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 165.1 193.04 0)
+			(at 297.18 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10381,7 +10575,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 154.94 193.04 0)
+			(at 287.02 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10392,7 +10586,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 193.04 0)
+			(at 287.02 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10402,7 +10596,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 154.94 193.04 0)
+			(at 287.02 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10428,7 +10622,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 419.1 236.22 0)
+		(at 88.9 279.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10438,7 +10632,7 @@
 		(dnp no)
 		(uuid "8e4091eb-0195-5786-9ade-daffdbdafa0f")
 		(property "Reference" "C286"
-			(at 419.1 233.68 0)
+			(at 88.9 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10448,7 +10642,7 @@
 			)
 		)
 		(property "Value" "22u"
-			(at 429.26 236.22 0)
+			(at 99.06 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10458,7 +10652,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 419.1 236.22 0)
+			(at 88.9 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10469,7 +10663,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 419.1 236.22 0)
+			(at 88.9 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10479,7 +10673,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 419.1 236.22 0)
+			(at 88.9 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10505,7 +10699,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 419.1 149.86 0)
+		(at 88.9 193.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10515,7 +10709,7 @@
 		(dnp no)
 		(uuid "9319cc79-237f-59cb-a478-9257e8d16d60")
 		(property "Reference" "L280"
-			(at 419.1 147.32 0)
+			(at 88.9 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10525,7 +10719,7 @@
 			)
 		)
 		(property "Value" "1u5"
-			(at 429.26 149.86 0)
+			(at 99.06 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10535,7 +10729,7 @@
 			)
 		)
 		(property "Footprint" "Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm"
-			(at 419.1 149.86 0)
+			(at 88.9 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10546,7 +10740,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 419.1 149.86 0)
+			(at 88.9 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10556,7 +10750,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 419.1 149.86 0)
+			(at 88.9 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10582,7 +10776,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 88.9 193.04 0)
+		(at 220.98 193.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10592,7 +10786,7 @@
 		(dnp no)
 		(uuid "9890d69e-26db-5762-8861-83affd9f5bd6")
 		(property "Reference" "C281"
-			(at 88.9 190.5 0)
+			(at 220.98 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10602,7 +10796,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 99.06 193.04 0)
+			(at 231.14 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10612,7 +10806,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 88.9 193.04 0)
+			(at 220.98 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10623,7 +10817,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 193.04 0)
+			(at 220.98 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10633,7 +10827,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 193.04 0)
+			(at 220.98 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10659,7 +10853,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port11")
-		(at 220.98 106.68 0)
+		(at 287.02 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10669,7 +10863,7 @@
 		(dnp no)
 		(uuid "98e6bdcb-74e5-5644-ae20-ecf2b9002a62")
 		(property "Reference" "U7"
-			(at 220.98 104.14 0)
+			(at 287.02 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10679,7 +10873,7 @@
 			)
 		)
 		(property "Value" "TPS63900DSKR RADIO"
-			(at 231.14 106.68 0)
+			(at 297.18 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10689,7 +10883,7 @@
 			)
 		)
 		(property "Footprint" "OpenRef:TI_DSK0010A_WSON-10"
-			(at 220.98 106.68 0)
+			(at 287.02 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10700,7 +10894,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 106.68 0)
+			(at 287.02 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10710,7 +10904,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 220.98 106.68 0)
+			(at 287.02 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10763,7 +10957,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 220.98 236.22 0)
+		(at 353.06 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10773,7 +10967,7 @@
 		(dnp no)
 		(uuid "a3e38e08-3593-598d-b3c1-b4c162ca3748")
 		(property "Reference" "TP281"
-			(at 220.98 233.68 0)
+			(at 353.06 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10783,7 +10977,7 @@
 			)
 		)
 		(property "Value" "V_AUDIO"
-			(at 231.14 236.22 0)
+			(at 363.22 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10793,7 +10987,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 220.98 236.22 0)
+			(at 353.06 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10804,7 +10998,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 236.22 0)
+			(at 353.06 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10814,7 +11008,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 220.98 236.22 0)
+			(at 353.06 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10837,7 +11031,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 88.9 322.58 0)
+		(at 220.98 322.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10847,7 +11041,7 @@
 		(dnp no)
 		(uuid "a56f272e-5300-54a8-83ad-7647030e040f")
 		(property "Reference" "TP202"
-			(at 88.9 320.04 0)
+			(at 220.98 320.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10857,7 +11051,7 @@
 			)
 		)
 		(property "Value" "RUN_REQUEST"
-			(at 99.06 322.58 0)
+			(at 231.14 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10867,7 +11061,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 88.9 322.58 0)
+			(at 220.98 322.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10878,7 +11072,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 322.58 0)
+			(at 220.98 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10888,7 +11082,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 322.58 0)
+			(at 220.98 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10911,7 +11105,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 287.02 106.68 0)
+		(at 353.06 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10921,7 +11115,7 @@
 		(dnp no)
 		(uuid "a7dd8cbf-aeaf-5713-ae71-b7e8015d9e95")
 		(property "Reference" "L270"
-			(at 287.02 104.14 0)
+			(at 353.06 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10931,7 +11125,7 @@
 			)
 		)
 		(property "Value" "2u2"
-			(at 297.18 106.68 0)
+			(at 363.22 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10941,7 +11135,7 @@
 			)
 		)
 		(property "Footprint" "Inductor_SMD:L_1210_3225Metric"
-			(at 287.02 106.68 0)
+			(at 353.06 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10952,7 +11146,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 287.02 106.68 0)
+			(at 353.06 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10962,7 +11156,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 287.02 106.68 0)
+			(at 353.06 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10988,7 +11182,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 485.14 236.22 0)
+		(at 154.94 279.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10998,7 +11192,7 @@
 		(dnp no)
 		(uuid "ae6e5866-4987-5ec9-b7b0-483da36e19d4")
 		(property "Reference" "C287"
-			(at 485.14 233.68 0)
+			(at 154.94 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11008,7 +11202,7 @@
 			)
 		)
 		(property "Value" "22u"
-			(at 495.3 236.22 0)
+			(at 165.1 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11018,7 +11212,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 485.14 236.22 0)
+			(at 154.94 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11029,7 +11223,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 485.14 236.22 0)
+			(at 154.94 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11039,7 +11233,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 485.14 236.22 0)
+			(at 154.94 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11065,7 +11259,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 220.98 322.58 0)
+		(at 353.06 322.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11075,7 +11269,7 @@
 		(dnp no)
 		(uuid "aea9f6a4-6fd7-5ab3-ac5d-d8736ad31c4a")
 		(property "Reference" "C203"
-			(at 220.98 320.04 0)
+			(at 353.06 320.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11085,7 +11279,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 231.14 322.58 0)
+			(at 363.22 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11095,7 +11289,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 220.98 322.58 0)
+			(at 353.06 322.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11106,7 +11300,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 322.58 0)
+			(at 353.06 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11116,7 +11310,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 220.98 322.58 0)
+			(at 353.06 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11142,7 +11336,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port5")
-		(at 353.06 279.4 0)
+		(at 485.14 279.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11152,7 +11346,7 @@
 		(dnp no)
 		(uuid "b3ca84d6-855e-5664-bf58-7a84e9ae6ede")
 		(property "Reference" "U202"
-			(at 353.06 276.86 0)
+			(at 485.14 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11162,7 +11356,7 @@
 			)
 		)
 		(property "Value" "SN74LVC1G08DCKR"
-			(at 363.22 279.4 0)
+			(at 495.3 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11172,7 +11366,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-353_SC-70-5"
-			(at 353.06 279.4 0)
+			(at 485.14 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11183,7 +11377,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 279.4 0)
+			(at 485.14 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11193,7 +11387,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.06 279.4 0)
+			(at 485.14 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11305,7 +11499,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port5")
-		(at 287.02 322.58 0)
+		(at 419.1 322.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11315,7 +11509,7 @@
 		(dnp no)
 		(uuid "c0651e37-9181-585b-a5ac-c726dde1a53b")
 		(property "Reference" "U204"
-			(at 287.02 320.04 0)
+			(at 419.1 320.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11325,7 +11519,7 @@
 			)
 		)
 		(property "Value" "SN74LVC1G14DCKR"
-			(at 297.18 322.58 0)
+			(at 429.26 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11335,7 +11529,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-353_SC-70-5"
-			(at 287.02 322.58 0)
+			(at 419.1 322.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11346,7 +11540,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 287.02 322.58 0)
+			(at 419.1 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11356,7 +11550,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 287.02 322.58 0)
+			(at 419.1 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11391,7 +11585,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 485.14 279.4 0)
+		(at 154.94 322.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11401,7 +11595,7 @@
 		(dnp no)
 		(uuid "c74c1091-21b9-5bb4-a7ec-eebf037a324b")
 		(property "Reference" "R202"
-			(at 485.14 276.86 0)
+			(at 154.94 320.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11411,7 +11605,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 495.3 279.4 0)
+			(at 165.1 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11421,7 +11615,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 485.14 279.4 0)
+			(at 154.94 322.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11432,7 +11626,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 485.14 279.4 0)
+			(at 154.94 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11442,7 +11636,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 485.14 279.4 0)
+			(at 154.94 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11468,7 +11662,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port3")
-		(at 485.14 322.58 0)
+		(at 154.94 365.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11478,7 +11672,7 @@
 		(dnp no)
 		(uuid "cc74e3de-6104-5557-b3e4-544d56df951e")
 		(property "Reference" "Q102"
-			(at 485.14 320.04 0)
+			(at 154.94 363.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11488,7 +11682,7 @@
 			)
 		)
 		(property "Value" "2N7002K-7"
-			(at 495.3 322.58 0)
+			(at 165.1 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11498,7 +11692,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 485.14 322.58 0)
+			(at 154.94 365.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11509,7 +11703,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 485.14 322.58 0)
+			(at 154.94 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11519,7 +11713,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 485.14 322.58 0)
+			(at 154.94 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11548,7 +11742,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port8")
-		(at 154.94 322.58 0)
+		(at 287.02 322.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11558,7 +11752,7 @@
 		(dnp no)
 		(uuid "ceb15255-9e86-593b-9ff5-711342f48a19")
 		(property "Reference" "U203"
-			(at 154.94 320.04 0)
+			(at 287.02 320.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11568,7 +11762,7 @@
 			)
 		)
 		(property "Value" "SN74LVC1G74DCUR"
-			(at 165.1 322.58 0)
+			(at 297.18 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11578,7 +11772,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
-			(at 154.94 322.58 0)
+			(at 287.02 322.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11589,7 +11783,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 322.58 0)
+			(at 287.02 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11599,7 +11793,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 154.94 322.58 0)
+			(at 287.02 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11643,7 +11837,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port5")
-		(at 287.02 365.76 0)
+		(at 419.1 365.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11653,7 +11847,7 @@
 		(dnp no)
 		(uuid "cfa70a35-eae1-5fcf-a42e-dd0890d81ea9")
 		(property "Reference" "U205"
-			(at 287.02 363.22 0)
+			(at 419.1 363.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11663,7 +11857,7 @@
 			)
 		)
 		(property "Value" "TPS3840DL30DBVR"
-			(at 297.18 365.76 0)
+			(at 429.26 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11673,7 +11867,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 287.02 365.76 0)
+			(at 419.1 365.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11684,7 +11878,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 287.02 365.76 0)
+			(at 419.1 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11694,7 +11888,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 287.02 365.76 0)
+			(at 419.1 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11729,7 +11923,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 88.9 106.68 0)
+		(at 154.94 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11739,7 +11933,7 @@
 		(dnp no)
 		(uuid "d32b0d85-cca4-5e66-b7b3-4f18214cc26c")
 		(property "Reference" "TP290"
-			(at 88.9 104.14 0)
+			(at 154.94 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11749,7 +11943,7 @@
 			)
 		)
 		(property "Value" "CODEC_EN"
-			(at 99.06 106.68 0)
+			(at 165.1 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11759,7 +11953,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 88.9 106.68 0)
+			(at 154.94 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11770,7 +11964,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 106.68 0)
+			(at 154.94 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11780,7 +11974,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 106.68 0)
+			(at 154.94 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11803,7 +11997,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 88.9 365.76 0)
+		(at 220.98 365.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11813,7 +12007,7 @@
 		(dnp no)
 		(uuid "e0acd743-3b78-5e55-ac78-10fcb64de7b9")
 		(property "Reference" "R106"
-			(at 88.9 363.22 0)
+			(at 220.98 363.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11823,7 +12017,7 @@
 			)
 		)
 		(property "Value" "1M"
-			(at 99.06 365.76 0)
+			(at 231.14 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11833,7 +12027,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 88.9 365.76 0)
+			(at 220.98 365.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11844,7 +12038,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 365.76 0)
+			(at 220.98 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11854,7 +12048,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 365.76 0)
+			(at 220.98 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11880,7 +12074,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 485.14 193.04 0)
+		(at 154.94 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11890,7 +12084,7 @@
 		(dnp no)
 		(uuid "e731c9c4-fe57-50a5-9723-7a8d5a2c4d8c")
 		(property "Reference" "R282"
-			(at 485.14 190.5 0)
+			(at 154.94 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11900,7 +12094,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 495.3 193.04 0)
+			(at 165.1 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11910,7 +12104,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 485.14 193.04 0)
+			(at 154.94 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11921,7 +12115,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 485.14 193.04 0)
+			(at 154.94 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11931,7 +12125,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 485.14 193.04 0)
+			(at 154.94 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11957,7 +12151,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port15")
-		(at 353.06 149.86 0)
+		(at 485.14 149.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11967,7 +12161,7 @@
 		(dnp no)
 		(uuid "ed4d7282-854d-582e-aac9-5f456d23b9b9")
 		(property "Reference" "U8"
-			(at 353.06 147.32 0)
+			(at 485.14 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11977,7 +12171,7 @@
 			)
 		)
 		(property "Value" "TPS63070RNMR"
-			(at 363.22 149.86 0)
+			(at 495.3 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11987,7 +12181,7 @@
 			)
 		)
 		(property "Footprint" "OpenRef:TI_RNM0015A"
-			(at 353.06 149.86 0)
+			(at 485.14 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11998,7 +12192,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 149.86 0)
+			(at 485.14 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12008,7 +12202,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.06 149.86 0)
+			(at 485.14 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12073,7 +12267,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 419.1 193.04 0)
+		(at 88.9 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12083,7 +12277,7 @@
 		(dnp no)
 		(uuid "ef807c79-c170-5e72-9731-6124245b3cb4")
 		(property "Reference" "R281"
-			(at 419.1 190.5 0)
+			(at 88.9 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12093,7 +12287,7 @@
 			)
 		)
 		(property "Value" "150k 1%"
-			(at 429.26 193.04 0)
+			(at 99.06 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12103,7 +12297,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 419.1 193.04 0)
+			(at 88.9 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12114,7 +12308,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 419.1 193.04 0)
+			(at 88.9 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12124,7 +12318,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 419.1 193.04 0)
+			(at 88.9 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12150,7 +12344,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 485.14 149.86 0)
+		(at 154.94 193.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12160,7 +12354,7 @@
 		(dnp no)
 		(uuid "f0d424bb-eac4-5d81-a99f-4e58e7c17398")
 		(property "Reference" "C280"
-			(at 485.14 147.32 0)
+			(at 154.94 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12170,7 +12364,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 495.3 149.86 0)
+			(at 165.1 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12180,7 +12374,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 485.14 149.86 0)
+			(at 154.94 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12191,7 +12385,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 485.14 149.86 0)
+			(at 154.94 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12201,7 +12395,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 485.14 149.86 0)
+			(at 154.94 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12227,7 +12421,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 353.06 193.04 0)
+		(at 485.14 193.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12237,7 +12431,7 @@
 		(dnp no)
 		(uuid "fc54500e-0542-53f4-9f0b-5fcd3e82c094")
 		(property "Reference" "R280"
-			(at 353.06 190.5 0)
+			(at 485.14 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12247,7 +12441,7 @@
 			)
 		)
 		(property "Value" "470k 1%"
-			(at 363.22 193.04 0)
+			(at 495.3 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12257,7 +12451,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 353.06 193.04 0)
+			(at 485.14 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12268,7 +12462,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 193.04 0)
+			(at 485.14 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12278,7 +12472,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.06 193.04 0)
+			(at 485.14 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12304,7 +12498,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 154.94 106.68 0)
+		(at 220.98 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12314,7 +12508,7 @@
 		(dnp no)
 		(uuid "fc6bcbf8-9517-58fd-8103-9d35da5dff52")
 		(property "Reference" "TP291"
-			(at 154.94 104.14 0)
+			(at 220.98 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12324,7 +12518,7 @@
 			)
 		)
 		(property "Value" "V_CODEC"
-			(at 165.1 106.68 0)
+			(at 231.14 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12334,7 +12528,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 154.94 106.68 0)
+			(at 220.98 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12345,7 +12539,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 106.68 0)
+			(at 220.98 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12355,7 +12549,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 154.94 106.68 0)
+			(at 220.98 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12378,7 +12572,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 88.9 236.22 0)
+		(at 220.98 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12388,7 +12582,7 @@
 		(dnp no)
 		(uuid "fe14708d-c199-54c4-ac68-c03145eae57e")
 		(property "Reference" "R283"
-			(at 88.9 233.68 0)
+			(at 220.98 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12398,7 +12592,7 @@
 			)
 		)
 		(property "Value" "0R_LINK"
-			(at 99.06 236.22 0)
+			(at 231.14 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12408,7 +12602,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 88.9 236.22 0)
+			(at 220.98 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12419,7 +12613,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 236.22 0)
+			(at 220.98 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12429,7 +12623,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 88.9 236.22 0)
+			(at 220.98 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12455,7 +12649,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 353.06 365.76 0)
+		(at 485.14 365.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12465,7 +12659,7 @@
 		(dnp no)
 		(uuid "fe97413e-6587-59b4-acdf-943c247e8703")
 		(property "Reference" "C205"
-			(at 353.06 363.22 0)
+			(at 485.14 363.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12475,7 +12669,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 363.22 365.76 0)
+			(at 495.3 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12485,7 +12679,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 353.06 365.76 0)
+			(at 485.14 365.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12496,7 +12690,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 365.76 0)
+			(at 485.14 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12506,7 +12700,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.06 365.76 0)
+			(at 485.14 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

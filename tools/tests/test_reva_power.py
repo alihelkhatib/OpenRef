@@ -55,11 +55,12 @@ def test_regulator_configuration():
     for ref, n, rail in (("U7", 270, "RADIO"), ("U9", 290, "CODEC")):
         en = rail + "_EN"
         g = "GND"
-        assert SUPERVISOR[ref][2] == (en, en, rail+"_CFG", g, g, rail+"_RAW",
+        assert SUPERVISOR[ref][2] == (en, g, rail+"_CFG", g, rail+"_CFG3", rail+"_RAW",
                                      rail+"_LX2", g, rail+"_LX1", "VSYS_SWITCHED", g)
         assert SUPERVISOR[f"R{n}"][0] == "36k5 1%"
         assert SUPERVISOR[f"R{n}"][2] == (rail+"_CFG", g)
         assert SUPERVISOR[f"R{n+1}"][2] == (en, g)
+        assert SUPERVISOR[f"R{n+3}"][:3:2] == ("16k2 1%", (rail+"_CFG3",g))
         assert SUPERVISOR[f"R{n+2}"][2] == (rail+"_RAW", "V_"+rail)
         assert SUPERVISOR[f"L{n}"][2] == (rail+"_LX1", rail+"_LX2")
 
