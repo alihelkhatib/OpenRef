@@ -7060,10 +7060,6 @@
 		(uuid "eb8edc98-fc26-5e65-b51c-90f85d196e6a")
 	)
 	(no_connect
-		(at 96.52 91.44)
-		(uuid "f0f2e485-f137-56cd-bede-4490fc8a0562")
-	)
-	(no_connect
 		(at 96.52 322.58)
 		(uuid "f3dde9a7-f043-578e-915d-ec566387a036")
 	)
@@ -7081,7 +7077,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 91.44) (xy 35.56 91.44)
+			(xy 30.48 101.6) (xy 35.56 101.6)
 		)
 		(stroke
 			(width 0)
@@ -7091,7 +7087,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 71.12) (xy 35.56 71.12)
+			(xy 30.48 81.28) (xy 35.56 81.28)
 		)
 		(stroke
 			(width 0)
@@ -7101,7 +7097,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 101.6) (xy 35.56 101.6)
+			(xy 30.48 111.76) (xy 35.56 111.76)
 		)
 		(stroke
 			(width 0)
@@ -7111,7 +7107,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 96.52) (xy 35.56 96.52)
+			(xy 30.48 106.68) (xy 35.56 106.68)
 		)
 		(stroke
 			(width 0)
@@ -7121,7 +7117,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 86.36) (xy 35.56 86.36)
+			(xy 30.48 96.52) (xy 35.56 96.52)
 		)
 		(stroke
 			(width 0)
@@ -7161,6 +7157,16 @@
 	)
 	(wire
 		(pts
+			(xy 30.48 71.12) (xy 35.56 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72919711-1742-5270-984a-5e681458b6ba")
+	)
+	(wire
+		(pts
 			(xy 30.48 45.72) (xy 35.56 45.72)
 		)
 		(stroke
@@ -7181,7 +7187,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 76.2) (xy 35.56 76.2)
+			(xy 30.48 86.36) (xy 35.56 86.36)
 		)
 		(stroke
 			(width 0)
@@ -7231,7 +7237,17 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 81.28) (xy 35.56 81.28)
+			(xy 30.48 76.2) (xy 35.56 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1a6c1dd-afe8-5c76-a152-b7e0421d5ff0")
+	)
+	(wire
+		(pts
+			(xy 30.48 91.44) (xy 35.56 91.44)
 		)
 		(stroke
 			(width 0)
@@ -7330,7 +7346,7 @@
 		(uuid "0cebf21a-f1bb-51ba-b2f8-72e34d4f0dcc")
 	)
 	(label "SAI1_SCK_A"
-		(at 35.56 86.36 0)
+		(at 35.56 96.52 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7580,7 +7596,7 @@
 		(uuid "3472ce99-1ec7-5068-9107-16c98f8e661f")
 	)
 	(label "SAI1_SD_A"
-		(at 35.56 91.44 0)
+		(at 35.56 101.6 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7650,7 +7666,7 @@
 		(uuid "37fa780e-a150-5795-b0b7-4cc83f2115c8")
 	)
 	(label "GND"
-		(at 35.56 71.12 0)
+		(at 35.56 81.28 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7658,6 +7674,16 @@
 			(justify left bottom)
 		)
 		(uuid "3bad9bc0-5bd1-5bfb-a520-7ff06b7861d6")
+	)
+	(label "CODEC_MUTE_REQUEST_N"
+		(at 35.56 71.12 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "3cf3a04d-f6a0-5d30-9097-324285cb14e0")
 	)
 	(label "CODEC_I2C_SCL"
 		(at 35.56 55.88 0)
@@ -7840,7 +7866,7 @@
 		(uuid "5bd7c704-f5b6-5bcf-83f5-3cde20597ad2")
 	)
 	(label "SAI1_SD_B"
-		(at 35.56 96.52 0)
+		(at 35.56 106.68 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7970,7 +7996,7 @@
 		(uuid "70a9883d-0ccc-5a03-a1c6-ca6bad4fc5c1")
 	)
 	(label "V_AUDIO"
-		(at 35.56 101.6 0)
+		(at 35.56 111.76 0)
 		(effects
 			(font
 				(size 1 1)
@@ -8160,7 +8186,7 @@
 		(uuid "90607119-63e1-5236-ba16-238ceb006e85")
 	)
 	(label "RADIO_RESET_REQ_N_A"
-		(at 35.56 76.2 0)
+		(at 35.56 86.36 0)
 		(effects
 			(font
 				(size 1 1)
@@ -8509,6 +8535,16 @@
 		)
 		(uuid "d43827b2-2ddf-5490-b00e-8bf1240c3cb6")
 	)
+	(label "CODEC_PG"
+		(at 35.56 76.2 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "d45dadb0-d9e6-5370-b28e-5d2b10a9bc4e")
+	)
 	(label "BOOT0"
 		(at 96.52 373.38 180)
 		(effects
@@ -8710,7 +8746,7 @@
 		(uuid "efe4327a-855d-52e9-8105-efea4dbcb511")
 	)
 	(label "SAI1_FS_A"
-		(at 35.56 81.28 0)
+		(at 35.56 91.44 0)
 		(effects
 			(font
 				(size 1 1)
@@ -8779,6 +8815,16 @@
 		)
 		(uuid "fba80921-8194-52a4-9543-c7f8d1790e1b")
 	)
+	(label "CODEC_PG"
+		(at 96.52 91.44 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "fc32ffba-829e-577b-84fa-4d18553a3889")
+	)
 	(label "AUD_CIPO_A"
 		(at 96.52 337.82 180)
 		(effects
@@ -8809,6 +8855,16 @@
 		)
 		(uuid "1048039f-b9af-555b-b99c-a5e334f1138b")
 	)
+	(hierarchical_label "CODEC_MUTE_REQUEST_N"
+		(shape output)
+		(at 30.48 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "21689bbf-3e6c-5687-af3d-d47fb16be63b")
+	)
 	(hierarchical_label "AUD_CSN_A"
 		(shape input)
 		(at 30.48 35.56 0)
@@ -8821,7 +8877,7 @@
 	)
 	(hierarchical_label "RADIO_RESET_REQ_N_A"
 		(shape output)
-		(at 30.48 76.2 0)
+		(at 30.48 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8851,13 +8907,23 @@
 	)
 	(hierarchical_label "GND"
 		(shape bidirectional)
-		(at 30.48 71.12 0)
+		(at 30.48 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
 		(uuid "5300a009-124e-59a8-bc29-107777fd2f9e")
+	)
+	(hierarchical_label "CODEC_PG"
+		(shape input)
+		(at 30.48 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "543e8d27-b6e3-52ae-9296-327cd989f525")
 	)
 	(hierarchical_label "AUD_REQ_N_A"
 		(shape output)
@@ -8871,7 +8937,7 @@
 	)
 	(hierarchical_label "SAI1_SD_B"
 		(shape input)
-		(at 30.48 96.52 0)
+		(at 30.48 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8881,7 +8947,7 @@
 	)
 	(hierarchical_label "SAI1_FS_A"
 		(shape output)
-		(at 30.48 81.28 0)
+		(at 30.48 91.44 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8901,7 +8967,7 @@
 	)
 	(hierarchical_label "SAI1_SD_A"
 		(shape output)
-		(at 30.48 91.44 0)
+		(at 30.48 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8911,7 +8977,7 @@
 	)
 	(hierarchical_label "SAI1_SCK_A"
 		(shape output)
-		(at 30.48 86.36 0)
+		(at 30.48 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8941,7 +9007,7 @@
 	)
 	(hierarchical_label "V_AUDIO"
 		(shape input)
-		(at 30.48 101.6 0)
+		(at 30.48 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)

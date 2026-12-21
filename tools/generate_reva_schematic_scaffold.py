@@ -127,10 +127,10 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
 
 if __package__:
     from .reva_link import PARTS as LINK
-    from .reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio, reva_mcu, reva_haptic, reva_regulators
+    from .reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio, reva_mcu, reva_haptic, reva_regulators, reva_codec
 else:
     from reva_link import PARTS as LINK
-    from reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio, reva_mcu, reva_haptic, reva_regulators
+    from reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio, reva_mcu, reva_haptic, reva_regulators, reva_codec
 
 
 def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[str, str]]) -> str:
@@ -146,7 +146,7 @@ def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[s
         if sheet_id == "05":
             schematic(lines, path)
         else:
-            schematic(lines, path, {"01": PARTS, "02": SUPERVISOR | reva_radio.RESET | reva_regulators.ENABLE_PARTS, "06": CONTROLS | reva_haptic.PARTS, "07": LINK,
+            schematic(lines, path, {"01": PARTS, "02": SUPERVISOR | reva_radio.RESET | reva_regulators.ENABLE_PARTS | reva_codec.SAFETY_PARTS, "06": CONTROLS | reva_haptic.PARTS, "07": LINK,
                                     "04": reva_mcu.PARTS, "03": reva_radio.PARTS, "08": reva_radio.PORT}[sheet_id])
     for index, pin in enumerate(pins):
         y = 25.4 + index * 5.08

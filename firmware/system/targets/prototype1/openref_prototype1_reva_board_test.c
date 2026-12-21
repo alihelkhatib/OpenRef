@@ -26,7 +26,12 @@ static bool configure_gpio(
     fixture_t *fixture = context;
     assert(pin.port <= OPENREF_REVA_PORT_H && pin.index < 16u);
     assert(mode == OPENREF_REVA_GPIO_OUTPUT_OPEN_DRAIN ||
-        mode == OPENREF_REVA_GPIO_OUTPUT_PUSH_PULL);
+        mode == OPENREF_REVA_GPIO_OUTPUT_PUSH_PULL ||
+        (mode == OPENREF_REVA_GPIO_INPUT && pin.port == OPENREF_REVA_PORT_C && pin.index == 1u));
+    if (pin.port == OPENREF_REVA_PORT_D && pin.index == 1u) {
+        assert(mode == OPENREF_REVA_GPIO_OUTPUT_PUSH_PULL);
+        assert(!initial_high);
+    }
     fixture->configured++;
     fixture->levels[pin.port][pin.index] = initial_high;
     return true;
@@ -46,7 +51,8 @@ static bool write_gpio(void *context, openref_reva_pin_t pin, bool high)
 static bool read_gpio(void *context, openref_reva_pin_t pin, bool *high)
 {
     fixture_t *fixture = context;
-    *high = fixture->levels[pin.port][pin.index];
+    *high = pin.port == OPENREF_REVA_PORT_C && pin.index == 1u ?
+        !fixture->rail_lost : fixture->levels[pin.port][pin.index];
     return true;
 }
 
@@ -85,11 +91,6 @@ static bool feed_watchdog(void *context)
     return true;
 }
 
-static bool codec_power_good(void *context)
-{
-    return !((fixture_t *)context)->rail_lost;
-}
-
 static openref_prototype1_reva_backend_t make_backend(fixture_t *fixture)
 {
     openref_prototype1_reva_backend_t backend = {
@@ -101,7 +102,6 @@ static openref_prototype1_reva_backend_t make_backend(fixture_t *fixture)
         set_network,
         configure_watchdog,
         feed_watchdog,
-        codec_power_good,
         fixture,
     };
     return backend;
@@ -120,7 +120,7 @@ static void test_boot_state_and_hal_mapping(void)
     assert(openref_prototype1_reva_board_init(
         &board, make_backend(&fixture)));
     assert(board.initialized);
-    assert(fixture.configured == 6u);
+    assert(fixture.configured == 7u);
     assert(!level(&fixture, OPENREF_REVA_PIN_CODEC_RESET_N));
     assert(!level(&fixture, OPENREF_REVA_PIN_CODEC_MUTE_REQUEST_N));
     assert(level(&fixture, OPENREF_REVA_PIN_AUD_REQ_N));

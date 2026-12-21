@@ -16,10 +16,12 @@ AUDIO = AUDIO | reva_codec.PARTS | reva_codec.BUS_PARTS | reva_codec.CONTROL_PAR
 def check(path):
     expected = {}
     radio = reva_radio.PARTS | reva_radio.PORT | reva_radio.RESET
-    for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO | reva_link.PARTS | radio | reva_mcu.PARTS | reva_haptic.PARTS | reva_regulators.ENABLE_PARTS).items():
+    for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO | reva_link.PARTS | radio | reva_mcu.PARTS | reva_haptic.PARTS | reva_regulators.ENABLE_PARTS | reva_codec.SAFETY_PARTS).items():
         for pin, name in enumerate(part[2], 1):
             if name:
-                if ref in reva_haptic.PARTS:
+                if ref in reva_codec.SAFETY_PARTS:
+                    expected[ref, str(pin)] = reva_codec.safety_path(name)
+                elif ref in reva_haptic.PARTS:
                     expected[ref, str(pin)] = reva_haptic.net_path(name)
                 elif ref in reva_mcu.PARTS:
                     expected[ref, str(pin)] = reva_mcu.net_path(name)

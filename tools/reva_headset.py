@@ -45,7 +45,7 @@ for i, source in enumerate(PORT[:2]):
 
 
 def net_path(name):
-    return ("/" if name in (G, VC, "V_AUDIO", "SAI1_SCK_A", "SAI1_FS_A", "SAI1_SD_A", "SAI1_SD_B", "CODEC_I2C_SCL", "CODEC_I2C_SDA", "CODEC_IRQ_N") else "/05_codec_headset/") + name
+    return ("/" if name in (G, VC, "V_AUDIO", "SAI1_SCK_A", "SAI1_FS_A", "SAI1_SD_A", "SAI1_SD_B", "CODEC_I2C_SCL", "CODEC_I2C_SDA", "CODEC_IRQ_N", "CODEC_MUTE_N") else "/05_codec_headset/") + name
 
 
 def uid(key):

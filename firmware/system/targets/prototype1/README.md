@@ -66,10 +66,11 @@ configuration first mutes playback.
 The [TAC5111 pin table](https://www.ti.com/lit/ds/symlink/tac5111.pdf)
 has no dedicated reset input. The legacy PD0 name `CODEC_RESET_N` denotes a
 request to the board power sequencer. Releasing PD0 alone cannot authorize
-power. The sequencer must default off even when PD0 floats. Its implementation
-and rail monitoring are pending. Supply `codec_power_good` from independent
-rail feedback. GPIO readback alone cannot confirm either supply. After rail
-loss restart sequencing and verify codec registers again before playback.
+power. TP290 remains the codec supply enable on the first bench board.
+PC1 samples the independent rail-good supervisor after R292. PD1 is
+push-pull with an external pull-down, and the hardware gate requires
+both valid codec voltage and a high PD1 request. After rail loss restart
+sequencing and verify codec registers again before playback.
 
 Use `openref_watchdog_driver` as the only path to the target hardware-watchdog
 feed operation. Register every communication-critical task with its portable

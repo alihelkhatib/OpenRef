@@ -45,6 +45,28 @@ CONTROL_PARTS = {
     "R507": ("4k7",R,(CTRL[1],AUDIO),37.5,59.2,0),
     "R508": ("47k",R,(CTRL[2],AUDIO),26.5,78.4,90),
 }
+PG, MREQ, MUTE = "CODEC_PG", "CODEC_MUTE_REQUEST_N", "CODEC_MUTE_N"
+LOCAL_PG, LOCAL_REQ = "CODEC_PG_LOCAL", "CODEC_MUTE_LOCAL"
+SAFETY_PARTS = {
+    "U15": ("TPS3840DL30DBVR","Package_TO_SOT_SMD:SOT-23-5",
+            (LOCAL_PG,V,G,None,None),65.25,35.35,0),
+    "U16": ("TXU0202DCUR","Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            (LOCAL_PG,G,AUDIO,PG,MREQ,V,V,LOCAL_REQ),65.4,38.65,0),
+    "U17": ("SN74LVC1G08DCKR","Package_TO_SOT_SMD:SOT-353_SC-70-5",
+            (LOCAL_REQ,LOCAL_PG,G,MUTE,V),60.9,35.7,180),
+    "C519": ("100n",C,(V,G),64.3,31.8,0),
+    "C520": ("100n",C,(AUDIO,G),65.8,41.25,0),
+    "C521": ("100n",C,(V,G),68.6,40.95,0),
+    "C522": ("100n",C,(V,G),60.7,38.4,0),
+    "R509": ("47k",R,(LOCAL_PG,V),61.9,33.4,0),
+    "R510": ("47k",R,(MREQ,G),68.5,36.55,0),
+    "R511": ("47k",R,(PG,G),24.4,68.7,0),
+    "TP523": (PG,TP,(PG,),24.6,65.8,0),
+}
+
+
+def safety_path(name):
+    return ("/" if name in (PG,MREQ,MUTE,V,AUDIO,G) else "/02_power_sequence/") + name
 
 
 def place(board,add,pcb,resolve):
@@ -152,4 +174,58 @@ def place_control(board,add,pcb,resolve):
     route.connect(resolve(AUDIO),[p for p in groups[AUDIO] if p not in pullups]+[(272,719,1)],.2)
     route.connect(resolve(AUDIO),[(272,719,1),(293,692,1)],.2)
     route.connect(resolve(AUDIO),[(292,620,1),(288,685,1)],.2)
+    route.returns("/GND",groups[G])
+
+
+def place_safety(board,add,pcb):
+    from reva_escape import Escape
+    groups,endpoint = rear_parts(board,add,pcb,safety_path,SAFETY_PARTS)
+    feedback = board.FindFootprintByReference("U1").FindPadByNumber("27")
+    feedback.SetNet(board.FindNet(safety_path(PG)))
+    groups[PG].append(endpoint("U1",27))
+    route = Escape(board,pcb,serial=True)
+    gnd = endpoint("U15",3)
+    route.draw("/GND",[gnd,(642,330,1),(642,330,2)],.2)
+    groups[G].remove(gnd)
+    gnd = endpoint("U16",2)
+    route.draw("/GND",[gnd,(630,390,1),(630,390,2)],.2)
+    groups[G].remove(gnd)
+    gnd = endpoint("U17",3)
+    route.draw("/GND",[gnd,(619,373,1),(619,373,2)],.2)
+    groups[G].remove(gnd)
+    for name,pin,xy in [(LOCAL_REQ,1,(628,347)),(LOCAL_PG,2,(626,360))]:
+        gate = endpoint("U17",pin)
+        route.draw(safety_path(name),[gate,(*xy,1),(*xy,2)],.16)
+        groups[name].remove(gate)
+        groups[name].append((*xy,2))
+    monitor = endpoint("U15",1)
+    route.draw(safety_path(LOCAL_PG),[monitor,(626,360,1)],.16)
+    groups[LOCAL_PG].remove(monitor)
+    audio_in = endpoint("U16",3)
+    route.draw(safety_path(AUDIO),[audio_in,(650,384,1),(650,384,2)],.2)
+    groups[AUDIO].remove(audio_in)
+    groups[AUDIO].insert(0,(650,384,2))
+    local_in = endpoint("U16",1)
+    route.draw(safety_path(LOCAL_PG),[local_in,(648,398,1),(648,398,2)],.16)
+    groups[LOCAL_PG].remove(local_in)
+    groups[LOCAL_PG].append((648,398,2))
+    status = endpoint("U16",4)
+    route.draw(safety_path(PG),[status,(630,379,1),(630,379,2)],.16)
+    groups[PG].remove(status)
+    groups[PG].insert(0,(630,379,2))
+    request = endpoint("U16",8)
+    route.draw(safety_path(LOCAL_REQ),[request,(678,395,1),(678,395,2)],.16)
+    groups[LOCAL_REQ].remove(request)
+    groups[LOCAL_REQ].insert(0,(678,395,2))
+    route.connect(safety_path(V),[*groups[V],(705,384,1)],.2)
+    for name in (MUTE,LOCAL_REQ,LOCAL_PG,MREQ,PG):
+        points = groups[name]
+        if name == MUTE:
+            points.append(endpoint("TP511"))
+        if name == MREQ:
+            points.append(endpoint("TP415"))
+        route.connect(safety_path(name),points,.16)
+
+    route.connect(safety_path(AUDIO),[*groups[AUDIO],endpoint("C513")],.2)
+    route.connect(safety_path(AUDIO),[(297,715,1),(313,711,1)],.2)
     route.returns("/GND",groups[G])

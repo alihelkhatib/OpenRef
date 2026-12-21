@@ -68,7 +68,7 @@ mixed-signal fixture access and routed analog connections to the headset
 network. Review the reference bypass loops and analog pair symmetry with
 the final stackup. U12 provides the rear-side SAI translation. Verify
 both power-off cases and BCLK/data timing at the connected fixture pads.
-U13 and U14 are rear-side control interfaces near the left edge. Check
+U13 and U14 are rear-side control interfaces near the left edge. U15–U17 sit near the mute network. TP523 is the rear-side rail-good probe near the STM32. Check
 I²C rise and fall times and IRQ response at the enclosed-board test pads.
 In1.Cu
 extends under U2 and the conducted port to Y=101.5 mm between X=24 and

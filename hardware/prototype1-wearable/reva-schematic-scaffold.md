@@ -137,8 +137,14 @@ corresponding translator output isolated. U13 buffers I²C with 4.7 kΩ
 pull-ups on the MCU side and an internal current source on the codec side.
 Keep external pull-ups off TP520 and TP521. U14 isolates the codec IRQ,
 and R508 holds the MCU input high if either rail is absent.
-Rail feedback and automatic mute control remain open. Use a dummy
-earpiece load and verify mute and gain before headset testing.
+U15 senses the post-link V_CODEC rail. Its nominal 3.0 V threshold drives
+U16 rail-good feedback to STM32 PC1 at TP523. R511 holds the feedback
+low when U16 is high impedance. U16 also translates the PD1 playback
+request. R510 defaults that request low. U17 requires both the request
+and valid V_CODEC before releasing the mute. U6 retains its pull-down.
+With a dummy load, verify mute through cold start, rail sag, codec link
+removal and MCU reset. Codec power enable still uses TP290.
+PD0 remains a fixture signal.
 [TAC5111 datasheet](https://www.ti.com/lit/ds/symlink/tac5111.pdf)
 [TXU0304 datasheet](https://www.ti.com/lit/ds/symlink/txu0304.pdf)
 [TCA9800 datasheet](https://www.ti.com/lit/ds/symlink/tca9800.pdf)
@@ -153,9 +159,8 @@ enclosure mount and vibration performance need physical validation.
 [TXU0101 datasheet](https://www.ti.com/lit/ds/symlink/txu0101.pdf)
 [TPS22919 datasheet](https://www.ti.com/lit/ds/symlink/tps22919.pdf)
 
-KiCad ERC reports one `label_dangling` error. This is the executable
-work list, not waivers and not a passing ERC result. Any other ERC class is an
-unexpected regression.
+KiCad ERC reports zero open hierarchical boundaries for the captured
+evaluation circuit. The board still requires first-article measurements.
 
 The machine-readable state is in `reva-schematic-scaffold.json`. Its validator
 binds the hierarchy to SHA-256 digests of the two controlling contracts,

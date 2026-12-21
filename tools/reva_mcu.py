@@ -1,10 +1,10 @@
 """H563 LDO digital bring-up subset. Package numbers per DS14258 Fig 10."""
 if __package__:
-    from .reva_codec import SAI, CTRL
+    from .reva_codec import SAI, CTRL, PG
     from .reva_radio import B as BUS
 else:
     from reva_radio import B as BUS
-    from reva_codec import SAI, CTRL
+    from reva_codec import SAI, CTRL, PG
 
 G, V, VC = "GND", "V_AUDIO", "VCAP"
 TP = "TestPoint:TestPoint_Pad_D1.0mm"
@@ -12,7 +12,7 @@ R = "Resistor_SMD:R_0402_1005Metric"
 C = "Capacitor_SMD:C_0402_1005Metric"
 signals = dict(zip((41,135,125,25,124,65,66), (s+"_A" for s in BUS)))
 signals.update({70:VC,142:VC,138:"BOOT0",105:"SWDIO",109:"SWCLK",
-                77:"AUDIO_UART_TX",78:"AUDIO_UART_RX",32:"VREF_PLUS"})
+                77:"AUDIO_UART_TX",78:"AUDIO_UART_RX",32:"VREF_PLUS",27:PG})
 signals.update(dict(enumerate(("SAI1_MCLK_A","SAI1_SD_B","SAI1_FS_A","SAI1_SCK_A","SAI1_SD_A"),1)))
 signals.update({139:"CODEC_I2C_SCL",140:"CODEC_I2C_SDA",46:"CODEC_IRQ_N",
                 114:"CODEC_RESET_N",115:"CODEC_MUTE_REQUEST_N",26:"MIC_BIAS_SENSE",
@@ -53,7 +53,7 @@ for i,(pin,x,y) in enumerate(fixture):
 
 
 def net_path(name):
-    return ("/" if name in (G,V,*SAI,*CTRL) or name.endswith("_A") and name[:-2] in BUS
+    return ("/" if name in (G,V,PG,"CODEC_MUTE_REQUEST_N",*SAI,*CTRL) or name.endswith("_A") and name[:-2] in BUS
             else "/04_audio_processor/") + name
 
 
@@ -69,7 +69,7 @@ def place(board,add,p):
             fp.SetOrientationDegrees(rot)
         fp.Reference().SetVisible(False)
         for pin,name in enumerate(names,1):
-            if not name:
+            if not name or name == PG:
                 continue
             path = net_path(name)
             net = board.FindNet(path)

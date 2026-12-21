@@ -6,11 +6,11 @@
   "source_contracts": {
     "electrical_interface_contract": {
       "path": "hardware/prototype1-wearable/electrical-interface-contract.json",
-      "sha256": "04dc7c6b37ad39be5b44d50357eb39c4ecb02bccc0fb7d0d7e1e8325dcf2e174"
+      "sha256": "2d634f8dac9c474346858ba84f4b776bbb17521ac85b790960df48435dcfced5"
     },
     "schematic_connectivity": {
       "path": "hardware/prototype1-wearable/schematic-connectivity.json",
-      "sha256": "bf18bd6bdbdf9632ef72819e11690f21b5b1ec0cf4d969d8309de7313d78427a"
+      "sha256": "4683be6e94e1ab9203782472ce9e69fb456c08d9313152cb9657fdb260aaeffb"
     }
   },
   "sheets": [
@@ -80,6 +80,14 @@
         },
         {
           "name": "CODEC_MUTE_N",
+          "shape": "output"
+        },
+        {
+          "name": "CODEC_MUTE_REQUEST_N",
+          "shape": "input"
+        },
+        {
+          "name": "CODEC_PG",
           "shape": "output"
         },
         {
@@ -226,6 +234,14 @@
         },
         {
           "name": "CODEC_IRQ_N",
+          "shape": "input"
+        },
+        {
+          "name": "CODEC_MUTE_REQUEST_N",
+          "shape": "output"
+        },
+        {
+          "name": "CODEC_PG",
           "shape": "input"
         },
         {
@@ -431,7 +447,7 @@
       ]
     }
   ],
-  "open_boundary_count": 1,
+  "open_boundary_count": 0,
   "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
   "release_blockers": [
     "replace every explicit child-sheet open boundary with reviewed component-level circuitry",

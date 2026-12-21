@@ -43,6 +43,7 @@ typedef enum {
 #define OPENREF_REVA_PIN_CODEC_I2C_SCL ((openref_reva_pin_t){OPENREF_REVA_PORT_B, 8u})
 #define OPENREF_REVA_PIN_CODEC_I2C_SDA ((openref_reva_pin_t){OPENREF_REVA_PORT_B, 9u})
 #define OPENREF_REVA_PIN_CODEC_RESET_N ((openref_reva_pin_t){OPENREF_REVA_PORT_D, 0u})
+#define OPENREF_REVA_PIN_CODEC_PG ((openref_reva_pin_t){OPENREF_REVA_PORT_C, 1u})
 #define OPENREF_REVA_PIN_CODEC_MUTE_REQUEST_N ((openref_reva_pin_t){OPENREF_REVA_PORT_D, 1u})
 #define OPENREF_REVA_PIN_AUDIO_CAPTURE_READY ((openref_reva_pin_t){OPENREF_REVA_PORT_E, 7u})
 #define OPENREF_REVA_PIN_PLAYBACK_COMMIT ((openref_reva_pin_t){OPENREF_REVA_PORT_E, 8u})
@@ -82,7 +83,7 @@ typedef struct {
     openref_reva_logical_gate_fn set_radio_tx_permit;
     openref_watchdog_configure_fn configure_watchdog;
     openref_watchdog_feed_fn feed_watchdog;
-    bool (*codec_power_good)(void *context);
+
     void *context;
 } openref_prototype1_reva_backend_t;
 

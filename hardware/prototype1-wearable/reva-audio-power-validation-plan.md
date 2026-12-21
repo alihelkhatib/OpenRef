@@ -33,9 +33,9 @@ fixture IDs and scope files with each result.
 |---|---|---|
 | 1 | Pack entry and ship switch | Scope TP101, TP105 and TP110. Confirm the hardware power button starts the ship rail and a long press turns it off. |
 | 2 | Runtime undervoltage interlock | Scope TP201, TP112 and TP113. With a held request at TP202, verify a supply dip disables the runtime rail and recovery requires a new request edge. |
-| 3 | Separate regulator bring-up | Omit R272, R283 and R292. Command TP270, TP280 and TP290 independently. Check startup, default off and shutdown at C271, C284 and C291 before fitting each current link. |
+| 3 | Separate regulator bring-up | Omit R272, R283 and R292 and leave R274 and R284 unpopulated for independent testing. Command TP270, TP280 and TP290 independently. Check startup, default off and shutdown at C271, C284 and C291 before fitting each current link. |
 | 4 | Processor fixture | Verify SWD with U4/U5 disabled. Monitor TP301 and TP309 while checking U205 reset release and assertion. Keep the radio held in reset with R308 during unrelated work. |
-| 5 | Codec fixture | Observe SAI at TP516–519 and access codec control at TP520–522. Isolate the corresponding U12 output before driving a connected SAI pad from a fixture. Begin with hardware mute asserted at TP511 and a differential dummy load. Check bias at TP515 before linking it to TP505. Scope TP506/TP508 and both earpiece outputs through enable, mute and supply removal. |
+| 5 | Codec fixture | Observe SAI at TP516–519 and access codec control at TP520–522. Isolate the corresponding U12 output before driving a connected SAI pad from a fixture. Begin with hardware mute asserted at TP511 and a differential dummy load. Check bias at TP515 before linking it to TP505. Scope TP523, TP511 and both earpiece outputs through enable, mute and supply removal. Confirm rail-good drops and hardware mute asserts during a codec-only dip with the MCU still running. |
 
 The first four stages use current-limited supplies and incrementally populated
 loads. The codec stage uses an isolated digital fixture with compatible
