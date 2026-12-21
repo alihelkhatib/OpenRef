@@ -36,8 +36,7 @@ independent of J501 and belongs on the removable harness drawing.
 TP501–504 follow J501 order. R505 ties MIC_RETURN to board ground for
 the passive electret fixture. Remove it before testing a separately referenced
 source and verify its return path. C502/C503 couple MIC_P and MIC_RETURN
-to TP513/514 respectively. These pads stop before U3 and need an external
-input termination for fixture measurements. Verify the provisional 1 µF
+to U3 IN1P/IN1M at TP513/514. Verify the provisional 1 µF
 values against the selected input impedance and low-frequency response.
 Leave TP505 disconnected from bias until the
 microphone wiring, allowable bias and current are confirmed. R501 provides
@@ -45,7 +44,8 @@ microphone wiring, allowable bias and current are confirmed. R501 provides
 and TP508/509 bracket the two 47 ohm output resistors before the mute stage.
 U6 now selects grounded mute or the resistor outputs. D501 protects the
 four harness conductors in the evaluation design. TP510, TP511 and TP512
-expose V_CODEC, CODEC_MUTE_N and ground. The codec and always-on control
+expose V_CODEC, CODEC_MUTE_N and ground. TP515 exposes codec MICBIAS
+separately from TP505. The digital link and automatic enable and mute
 paths remain incomplete. Start with a 32 ohm dummy load. Recheck
 impedance, bias, fault thresholds and acoustic calibration for each headset
 change before human use.

@@ -117,6 +117,16 @@ Start with U4/U5 disabled and verify V_AUDIO, VCAP, BOOT0, reset, SWD
 and a fixture UART exchange before enabling the processor link.
 [STM32H563 datasheet](https://www.st.com/resource/en/datasheet/stm32h563zi.pdf)
 
+U3 connects IN1P/IN1M to the microphone coupling capacitors and
+OUT1P/OUT1M to the differential earpiece mute network. AVDD and IOVDD
+share V_CODEC. ADDR is grounded. TP515 is MICBIAS and TP505 is the separate
+connector bias injection point. Fit an external jumper only after checking
+bias and microphone DC conditions. TP516–522 expose BCLK, FSYNC, DOUT,
+DIN, SCL, SDA and IRQ, in that order. The STM32 digital connection,
+powered-off isolation, rail feedback and automatic mute control are still
+open. Use a dummy earpiece load and verify mute and gain before headset
+testing. [TAC5111 datasheet](https://www.ti.com/lit/ds/symlink/tac5111.pdf)
+
 KiCad ERC reports seven `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.

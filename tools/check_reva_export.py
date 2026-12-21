@@ -7,6 +7,8 @@ from reva_headset import PARTS as AUDIO, net_path as audio_path
 import reva_link
 import reva_radio
 import reva_mcu
+import reva_codec
+AUDIO = AUDIO | reva_codec.PARTS
 
 
 def check(path):

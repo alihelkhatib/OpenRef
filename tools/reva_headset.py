@@ -55,7 +55,7 @@ def uid(key):
 def symbols():
     font = '(effects (font (size 1 1)))'
     library = []
-    for count in (1, 2, 3, 4, 5, 6, 8, 10, 11, 15, 16, 48, 144):
+    for count in (1, 2, 3, 4, 5, 6, 8, 10, 11, 15, 16, 25, 48, 144):
         name = f"Port{count}"
         pins = " ".join(
             f'(pin passive line (at -5.08 {-i*2.54} 0) (length 2.54) '
@@ -70,10 +70,19 @@ def symbols():
 
 def schematic(lines, path, parts=PARTS):
     font = '(effects (font (size 1 1)))'
+    if parts is PARTS:
+        if __package__:
+            from .reva_codec import PARTS as codec
+        else:
+            from reva_codec import PARTS as codec
+        parts = PARTS | codec
     lines[-1] = "(lib_symbols " + symbols() + ")"
     for i, (ref, (value, footprint, nets, *_)) in enumerate(parts.items()):
         x, y = 76.2 + 50.8*(i%3), 63.5 + 20.32*(i//3)
-        if parts is not PARTS:
+        if "U3" in parts and i >= len(PARTS):
+            j = i - len(PARTS)
+            x,y = (269.24, 63.5) if not j else (330.2 + 66.04*((j-1)%3), 63.5 + 22.86*((j-1)//3))
+        elif "U3" not in parts:
             x, y = 101.6 + 76.2*(i%4), 91.44 + 33.02*(i//4)
             if "U1" in parts:
                 x, y = (101.6, 25.4) if not i else (177.8 + 66.04*((i-1)%6), 55.88 + 30.48*((i-1)//6))
@@ -83,7 +92,7 @@ def schematic(lines, path, parts=PARTS):
                 y += 15.24*(i//4)
             if "U8" in parts:
                 x, y = 88.9 + 66.04*(i%7), 63.5 + 43.18*(i//7)
-        if parts is PARTS and i >= 13:
+        if "U3" in parts and 13 <= i < len(PARTS):
             y += 12.7 + (i//3-4)*12.7
         bom = "no" if ref.startswith("TP") or ref == "J101" else "yes"
         lines.append(f'''(symbol (lib_id "OpenRef:Port{len(nets)}") (at {x} {y} 0)

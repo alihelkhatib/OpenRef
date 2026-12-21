@@ -5,13 +5,15 @@ import numpy as np
 
 
 class Escape:
-    def __init__(self, board, pcb, mcu=False):
+    def __init__(self, board, pcb, mcu=False, codec=False):
         self.board, self.pcb = board, pcb
         self.mcu = mcu
+        self.codec = codec
+        min_y = 220 if codec else 470 if mcu else 510
         self.layers = [pcb.F_Cu, pcb.B_Cu, pcb.In2_Cu]
         self.fixed = np.zeros((3, 720, 1020), dtype=bool)
         self.via = np.zeros(self.fixed.shape[1:], dtype=bool)
-        if not mcu:
+        if not mcu and not codec:
             # Leave translator A-side escape channels and MCU pin field free.
             self.fixed[0,260:525,500:741] = True
             self.via[260:525,500:741] = True
@@ -26,12 +28,12 @@ class Escape:
                 box = p.GetBoundingBox()
                 pos = p.GetPosition()
                 x, y = pos.x/1e5, pos.y/1e5
-                if y < (470 if mcu else 510):
+                if y < min_y:
                     continue
                 w, h = box.GetWidth()/2e5, box.GetHeight()/2e5
                 self.mark(p.GetNetname(), x,y,w,h,int(fp.IsFlipped()))
         for t in board.GetTracks():
-            if max(t.GetStart().y,t.GetEnd().y) < (47000000 if mcu else 51000000):
+            if max(t.GetStart().y,t.GetEnd().y) < min_y*100000:
                 continue
             if isinstance(t, pcb.PCB_VIA):
                 point = t.GetPosition()
@@ -159,7 +161,10 @@ class Escape:
                 u,v,l = b
                 if local and d > 480:
                     continue
-                if self.mcu:
+                if self.codec:
+                    if not (475<=u<=698 and 225<=v<=495):
+                        continue
+                elif self.mcu:
                     if not (248<=u<=605 and 470<=v<=770):
                         continue
                 elif not (275 <= u <= 677 and 520 <= v <= 1010) or (v>855 and u>475):
