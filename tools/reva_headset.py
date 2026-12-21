@@ -45,7 +45,7 @@ for i, source in enumerate(PORT[:2]):
 
 
 def net_path(name):
-    return ("/" if name in (G, VC, "V_AUDIO", "SAI1_SCK_A", "SAI1_FS_A", "SAI1_SD_A", "SAI1_SD_B") else "/05_codec_headset/") + name
+    return ("/" if name in (G, VC, "V_AUDIO", "SAI1_SCK_A", "SAI1_FS_A", "SAI1_SD_A", "SAI1_SD_B", "CODEC_I2C_SCL", "CODEC_I2C_SDA", "CODEC_IRQ_N") else "/05_codec_headset/") + name
 
 
 def uid(key):
@@ -72,16 +72,16 @@ def schematic(lines, path, parts=PARTS):
     font = '(effects (font (size 1 1)))'
     if parts is PARTS:
         if __package__:
-            from .reva_codec import PARTS as codec, BUS_PARTS
+            from .reva_codec import PARTS as codec, BUS_PARTS, CONTROL_PARTS
         else:
-            from reva_codec import PARTS as codec, BUS_PARTS
-        parts = PARTS | codec | BUS_PARTS
+            from reva_codec import PARTS as codec, BUS_PARTS, CONTROL_PARTS
+        parts = PARTS | codec | BUS_PARTS | CONTROL_PARTS
     lines[-1] = "(lib_symbols " + symbols() + ")"
     for i, (ref, (value, footprint, nets, *_)) in enumerate(parts.items()):
         x, y = 76.2 + 50.8*(i%3), 63.5 + 20.32*(i//3)
         if "U3" in parts and i >= len(PARTS):
             j = i - len(PARTS)
-            x,y = (269.24, 63.5) if not j else (330.2 + 66.04*((j-1)%3), 63.5 + 22.86*((j-1)//3))
+            x,y = (269.24, 63.5) if not j else (330.2 + 60.96*((j-1)%4), 63.5 + 40.64*((j-1)//4))
         elif "U3" not in parts:
             x, y = 101.6 + 76.2*(i%4), 91.44 + 33.02*(i//4)
             if "U1" in parts:

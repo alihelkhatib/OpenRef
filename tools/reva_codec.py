@@ -30,6 +30,21 @@ BUS_PARTS = {
     "C513": ("100n",C,(AUDIO,G),56.8,53.25,0),
     "C514": ("100n",C,(V,G),67.9,49.1,0),
 }
+CTRL = ("CODEC_I2C_SCL", "CODEC_I2C_SDA", "CODEC_IRQ_N")
+R = "Resistor_SMD:R_0402_1005Metric"
+SC70 = "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+CONTROL_PARTS = {
+    "U13": ("TCA9800DGKR","Package_SO:VSSOP-8_3x3mm_P0.65mm",
+            (AUDIO,*CTRL[:2],G,None,digital[5],digital[4],V),24.55,74.2,0),
+    "U14": ("TXU0101DCKR",SC70,(V,G,digital[6],CTRL[2],AUDIO,AUDIO),24,80.4,0),
+    "C515": ("100n",C,(AUDIO,G),21.5,71.45,90),
+    "C516": ("100n",C,(V,G),25.1,71.4,0),
+    "C517": ("100n",C,(V,G),21.7,80.7,90),
+    "C518": ("100n",C,(AUDIO,G),26.6,80.45,90),
+    "R506": ("4k7",R,(CTRL[0],AUDIO),34,59.6,0),
+    "R507": ("4k7",R,(CTRL[1],AUDIO),37.5,59.2,0),
+    "R508": ("47k",R,(CTRL[2],AUDIO),26.5,78.4,90),
+}
 
 
 def place(board,add,pcb,resolve):
@@ -71,22 +86,31 @@ def place(board,add,pcb,resolve):
     route.returns("/GND", groups[G])
 
 
-def place_bus(board,add,pcb,resolve):
-    from reva_escape import Escape
-    groups = {}
-    def endpoint(ref, number):
+def rear_parts(board,add,pcb,resolve,parts):
+    def endpoint(ref, number=1):
         pad = board.FindFootprintByReference(ref).FindPadByNumber(str(number))
         pos = pad.GetPosition()
         return (round(pos.x/1e5),round(pos.y/1e5),int(pad.IsOnLayer(pcb.B_Cu)))
-    for ref,(value,lib,nets,x,y,rot) in BUS_PARTS.items():
+    groups = {}
+    for ref,(value,lib,nets,x,y,rot) in parts.items():
         fp = add(board,ref,value,*lib.split(":"),x,y)
         fp.Flip(fp.GetPosition(),pcb.FLIP_DIRECTION_TOP_BOTTOM)
         fp.SetOrientationDegrees(rot)
         fp.Reference().SetVisible(False)
         for pin,name in enumerate(nets,1):
             if name:
-                fp.FindPadByNumber(str(pin)).SetNet(board.FindNet(resolve(name)))
+                net = board.FindNet(resolve(name))
+                if not net:
+                    net = pcb.NETINFO_ITEM(board,resolve(name))
+                    board.Add(net)
+                fp.FindPadByNumber(str(pin)).SetNet(net)
                 groups.setdefault(name,[]).append(endpoint(ref,pin))
+    return groups,endpoint
+
+
+def place_bus(board,add,pcb,resolve):
+    from reva_escape import Escape
+    groups,endpoint = rear_parts(board,add,pcb,resolve,BUS_PARTS)
     route = Escape(board,pcb,serial=True)
     launches = [(671,516),(664,509),(662,496),(673,502)]
     for i in range(4):
@@ -102,4 +126,30 @@ def place_bus(board,add,pcb,resolve):
         route.connect(resolve(name),[(*launches[i],2),endpoint(f"TP{516+i}",1)],.16)
     route.connect(resolve(AUDIO),[*groups[AUDIO],(402,532,2)],.2)
     route.connect(resolve(AUDIO),[(368,525,1),(395,530,1)],.2)
+    route.returns("/GND",groups[G])
+
+
+def place_control(board,add,pcb,resolve):
+    from reva_escape import Escape
+    groups,endpoint = rear_parts(board,add,pcb,resolve,CONTROL_PARTS)
+    route = Escape(board,pcb,serial=True)
+    gnd = endpoint("U13",4)
+    route.draw("/GND",[gnd,(214,731,1),(214,731,2)],.2)
+    groups[G].remove(gnd)
+    point = endpoint("C516",2)
+    groups[G].remove(point)
+    route.draw("/GND",[point,(256,706,1),(256,706,2)],.2)
+    for name,xy in [(digital[4],(255,746)),(digital[5],(247,738))]:
+        route.draw(resolve(name),[groups[name][0],(*xy,1),(*xy,2)],.16)
+        groups[name][0] = (*xy,2)
+    for i,name in reversed(list(enumerate(digital[4:],520))):
+        route.connect(resolve(name),[*groups[name],endpoint(f"TP{i}")],.16)
+    for i,name in enumerate(CTRL,411):
+        route.connect(resolve(name),[*groups[name],endpoint(f"TP{i}")],.16)
+    route.connect(resolve(V),[*groups[V],endpoint("C514")],.2)
+    pullups = [endpoint("R506",2),endpoint("R507",2)]
+    route.returns(resolve(AUDIO),pullups)
+    route.connect(resolve(AUDIO),[p for p in groups[AUDIO] if p not in pullups]+[(272,719,1)],.2)
+    route.connect(resolve(AUDIO),[(272,719,1),(293,692,1)],.2)
+    route.connect(resolve(AUDIO),[(292,620,1),(288,685,1)],.2)
     route.returns("/GND",groups[G])

@@ -6740,7 +6740,7 @@
 		)
 	)
 	(no_connect
-		(at 457.2 190.5)
+		(at 386.08 238.76)
 		(uuid "01ff519c-8401-571b-8e34-b09fdf9a9cba")
 	)
 	(no_connect
@@ -6764,6 +6764,10 @@
 		(uuid "27aef805-d467-5073-9dff-930183531a34")
 	)
 	(no_connect
+		(at 325.12 276.86)
+		(uuid "3dc044a3-a705-571e-ae25-0964f828a2df")
+	)
+	(no_connect
 		(at 264.16 91.44)
 		(uuid "9fb5b448-2822-5e86-bae7-cd2e10ea0b8d")
 	)
@@ -6772,12 +6776,12 @@
 		(uuid "dc2c8da4-2b8f-5dec-953b-b2583e381353")
 	)
 	(no_connect
-		(at 457.2 198.12)
+		(at 386.08 246.38)
 		(uuid "dfac6a04-1481-50bc-96fa-34d7aefe191e")
 	)
 	(wire
 		(pts
-			(xy 30.48 45.72) (xy 35.56 45.72)
+			(xy 30.48 60.96) (xy 35.56 60.96)
 		)
 		(stroke
 			(width 0)
@@ -6787,7 +6791,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 40.64) (xy 35.56 40.64)
+			(xy 30.48 55.88) (xy 35.56 55.88)
 		)
 		(stroke
 			(width 0)
@@ -6803,17 +6807,17 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2883ffec-36aa-5678-9093-60cbf484d22a")
+		(uuid "1b3887c5-9912-5233-9206-0e8e0e4ad1a0")
 	)
 	(wire
 		(pts
-			(xy 30.48 60.96) (xy 35.56 60.96)
+			(xy 30.48 45.72) (xy 35.56 45.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6ce5be6c-7d3b-51ad-bf46-b4079bebda37")
+		(uuid "2883ffec-36aa-5678-9093-60cbf484d22a")
 	)
 	(wire
 		(pts
@@ -6823,17 +6827,17 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a15ef85a-5493-5d38-a867-911da6981480")
+		(uuid "2b81be99-9506-5abf-9c60-a2cf621fcfdd")
 	)
 	(wire
 		(pts
-			(xy 30.48 55.88) (xy 35.56 55.88)
+			(xy 30.48 76.2) (xy 35.56 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e1f8c4ba-2aef-5ec9-8f19-0cdd357eedf3")
+		(uuid "6ce5be6c-7d3b-51ad-bf46-b4079bebda37")
 	)
 	(wire
 		(pts
@@ -6843,11 +6847,41 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f7584696-6292-5dd4-9844-7c1d14daad70")
+		(uuid "a15ef85a-5493-5d38-a867-911da6981480")
 	)
 	(wire
 		(pts
 			(xy 30.48 25.4) (xy 35.56 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad745d6a-ef26-5d4b-91f5-a07b5ab948c2")
+	)
+	(wire
+		(pts
+			(xy 30.48 71.12) (xy 35.56 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1f8c4ba-2aef-5ec9-8f19-0cdd357eedf3")
+	)
+	(wire
+		(pts
+			(xy 30.48 66.04) (xy 35.56 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7584696-6292-5dd4-9844-7c1d14daad70")
+	)
+	(wire
+		(pts
+			(xy 30.48 40.64) (xy 35.56 40.64)
 		)
 		(stroke
 			(width 0)
@@ -6865,6 +6899,16 @@
 		)
 		(uuid "017ee7e4-96f3-5d38-a44b-5593912f2eb1")
 	)
+	(label "V_AUDIO"
+		(at 325.12 266.7 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "056cb33a-602d-57e7-9deb-35d7d7176e6d")
+	)
 	(label "IN1P"
 		(at 71.12 259.08 180)
 		(effects
@@ -6876,7 +6920,7 @@
 		(uuid "06413026-7f5b-53ee-9ece-ad047048eef6")
 	)
 	(label "SAI1_SCK_A"
-		(at 457.2 180.34 180)
+		(at 386.08 228.6 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6896,7 +6940,7 @@
 		(uuid "06ec6638-e3d5-54ef-9599-4b34786e0a58")
 	)
 	(label "V_CODEC"
-		(at 391.16 200.66 180)
+		(at 508 226.06 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6906,7 +6950,7 @@
 		(uuid "07320433-fb2e-5e3c-83e5-d9154236d300")
 	)
 	(label "CODEC_FSYNC"
-		(at 457.2 205.74 180)
+		(at 386.08 254 180)
 		(effects
 			(font
 				(size 1 1)
@@ -6926,7 +6970,7 @@
 		(uuid "0a3914fa-739a-5736-850e-2ec633fa5b4d")
 	)
 	(label "V_AUDIO"
-		(at 35.56 55.88 0)
+		(at 35.56 71.12 0)
 		(effects
 			(font
 				(size 1 1)
@@ -6946,7 +6990,7 @@
 		(uuid "0a3fa887-a825-513d-8843-7d8195dc3de7")
 	)
 	(label "SAI1_SD_A"
-		(at 35.56 45.72 0)
+		(at 35.56 60.96 0)
 		(effects
 			(font
 				(size 1 1)
@@ -6954,6 +6998,16 @@
 			(justify left bottom)
 		)
 		(uuid "0ad40e37-f4e3-580f-8fa3-a8825dd3c93d")
+	)
+	(label "CODEC_I2C_SDA"
+		(at 508 307.34 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "0ba03fc5-762a-5c49-a688-ae3da4003372")
 	)
 	(label "DAC_P"
 		(at 264.16 111.76 180)
@@ -7016,7 +7070,7 @@
 		(uuid "22da6c23-8693-59f7-be7b-a9d6f6076eb7")
 	)
 	(label "SAI1_SD_B"
-		(at 457.2 187.96 180)
+		(at 386.08 236.22 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7044,6 +7098,16 @@
 			(justify right bottom)
 		)
 		(uuid "2ba2b2cb-fe4f-5e42-9f0a-5365289892aa")
+	)
+	(label "GND"
+		(at 325.12 309.88 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "2ddc09a9-2665-5f94-a675-3f0d89ed721a")
 	)
 	(label "GND"
 		(at 121.92 175.26 180)
@@ -7076,7 +7140,7 @@
 		(uuid "3195aff5-8471-5537-b0c8-f8bee6518c24")
 	)
 	(label "VREF"
-		(at 325.12 86.36 180)
+		(at 508 63.5 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7086,7 +7150,7 @@
 		(uuid "319dc065-1a22-5c3f-8147-7d8368d7b886")
 	)
 	(label "CODEC_SCL"
-		(at 457.2 154.94 180)
+		(at 447.04 185.42 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7095,8 +7159,18 @@
 		)
 		(uuid "31f2a2cf-3d79-56cb-80b9-e858c9af6430")
 	)
+	(label "V_AUDIO"
+		(at 508 309.88 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "354dffba-ec20-50e4-acfd-c17d1b7060a4")
+	)
 	(label "V_CODEC"
-		(at 391.16 109.22 180)
+		(at 508 104.14 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7106,7 +7180,7 @@
 		(uuid "3578fbd7-69b4-5f8e-8947-03580ca86457")
 	)
 	(label "GND"
-		(at 457.2 66.04 180)
+		(at 447.04 66.04 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7126,7 +7200,7 @@
 		(uuid "3ac9ddda-6292-5447-a39a-a4ab6b7236f0")
 	)
 	(label "CODEC_MUTE_N"
-		(at 35.56 25.4 0)
+		(at 35.56 40.64 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7135,8 +7209,18 @@
 		)
 		(uuid "3ba94262-adec-502d-a891-a07e40325bac")
 	)
+	(label "CODEC_IRQ_N"
+		(at 386.08 274.32 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "3ca2cce7-7fd8-5b6c-9092-5511ada34dc8")
+	)
 	(label "GND"
-		(at 325.12 88.9 180)
+		(at 508 66.04 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7156,7 +7240,7 @@
 		(uuid "3debb0bf-23ea-524d-b078-5c419e729151")
 	)
 	(label "GND"
-		(at 325.12 203.2 180)
+		(at 447.04 228.6 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7166,7 +7250,7 @@
 		(uuid "3e62efa6-217c-5fca-b311-d8110149689b")
 	)
 	(label "DREG"
-		(at 391.16 63.5 180)
+		(at 386.08 63.5 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7176,7 +7260,7 @@
 		(uuid "3ede2e2b-ba1c-5bad-a3ce-dd88384308d2")
 	)
 	(label "CODEC_FSYNC"
-		(at 457.2 132.08 180)
+		(at 508 144.78 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7196,7 +7280,7 @@
 		(uuid "595b0975-6f39-5093-9b4a-d2806558ce37")
 	)
 	(label "SAI1_FS_A"
-		(at 35.56 35.56 0)
+		(at 35.56 50.8 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7216,7 +7300,7 @@
 		(uuid "59ecf6a1-b82f-59a3-b3be-799bf74cf9dd")
 	)
 	(label "GND"
-		(at 325.12 111.76 180)
+		(at 447.04 106.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7226,7 +7310,7 @@
 		(uuid "5a37b205-4b0b-521e-92be-c322376368cf")
 	)
 	(label "GND"
-		(at 391.16 66.04 180)
+		(at 386.08 66.04 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7236,7 +7320,7 @@
 		(uuid "5c028012-1363-51e2-845f-0c9d8c802a0c")
 	)
 	(label "GND"
-		(at 35.56 30.48 0)
+		(at 35.56 45.72 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7305,8 +7389,18 @@
 		)
 		(uuid "655e0502-68c6-5395-b0e3-2a51fd9c8161")
 	)
+	(label "CODEC_I2C_SDA"
+		(at 325.12 271.78 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "672ce446-5b6d-5d3c-89c5-c954bd6e01f1")
+	)
 	(label "GND"
-		(at 457.2 88.9 180)
+		(at 386.08 106.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7314,6 +7408,16 @@
 			(justify right bottom)
 		)
 		(uuid "6a48cd36-8ce9-5e0a-a07a-8483a67781ef")
+	)
+	(label "GND"
+		(at 447.04 269.24 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "6bf72b69-65b0-5b82-8c98-87f30ac91ee5")
 	)
 	(label "CODEC_MUTE_N"
 		(at 121.92 190.5 180)
@@ -7335,8 +7439,18 @@
 		)
 		(uuid "6edc0e5f-0b79-5ac0-955b-463846fdfefe")
 	)
+	(label "GND"
+		(at 325.12 274.32 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "6fd80d7e-401b-56f1-a566-22dc3ca1e0c1")
+	)
 	(label "VREF"
-		(at 457.2 63.5 180)
+		(at 447.04 63.5 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7344,6 +7458,16 @@
 			(justify right bottom)
 		)
 		(uuid "70b18e7a-1ab6-5ee7-8b78-7230bfc38abf")
+	)
+	(label "V_AUDIO"
+		(at 325.12 350.52 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "70f67e95-3553-556b-8926-a6ebad9a7e61")
 	)
 	(label "GND"
 		(at 121.92 193.04 180)
@@ -7356,7 +7480,7 @@
 		(uuid "72151fd3-7c8f-56c0-ab72-c57abf11a3ac")
 	)
 	(label "CODEC_BCLK"
-		(at 457.2 208.28 180)
+		(at 386.08 256.54 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7376,7 +7500,7 @@
 		(uuid "739c3f79-a6b1-5030-99bb-9aebb9f71375")
 	)
 	(label "CODEC_BCLK"
-		(at 391.16 132.08 180)
+		(at 447.04 144.78 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7384,6 +7508,16 @@
 			(justify right bottom)
 		)
 		(uuid "746699e8-0886-582e-b9dc-21bf300e27bd")
+	)
+	(label "CODEC_I2C_SCL"
+		(at 325.12 269.24 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "74681e2c-83db-5d97-a8b1-74747297ae1e")
 	)
 	(label "MIC_P"
 		(at 71.12 63.5 180)
@@ -7395,6 +7529,16 @@
 		)
 		(uuid "75dba595-5688-50f6-9cb7-be80de500450")
 	)
+	(label "CODEC_IRQ_N"
+		(at 325.12 347.98 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "75ef8950-c2b2-5a3f-9173-2dbbc69b0a46")
+	)
 	(label "DAC_N"
 		(at 121.92 124.46 180)
 		(effects
@@ -7404,6 +7548,16 @@
 			(justify right bottom)
 		)
 		(uuid "792a5ba4-497b-5c26-86b1-357c5924174a")
+	)
+	(label "CODEC_I2C_SDA"
+		(at 35.56 30.48 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "79b0dd36-25f9-5e37-89e3-6c2137104097")
 	)
 	(label "DAC_P"
 		(at 121.92 104.14 180)
@@ -7415,8 +7569,28 @@
 		)
 		(uuid "79c70cb4-fd94-504f-a759-9be69eb4f572")
 	)
+	(label "V_AUDIO"
+		(at 386.08 279.4 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "79e5eed7-c64f-54a5-8ebb-a5022c89d0f0")
+	)
 	(label "V_CODEC"
-		(at 457.2 195.58 180)
+		(at 386.08 266.7 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "7e0240a7-1140-5123-9fe9-fbd5155dfd60")
+	)
+	(label "V_CODEC"
+		(at 386.08 243.84 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7436,7 +7610,7 @@
 		(uuid "8507522b-50e6-5603-b5d6-9c53e4b35393")
 	)
 	(label "V_CODEC"
-		(at 325.12 109.22 180)
+		(at 447.04 104.14 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7456,7 +7630,7 @@
 		(uuid "87c8be24-2a9b-599f-af61-0c8aaccf8868")
 	)
 	(label "V_CODEC"
-		(at 35.56 60.96 0)
+		(at 35.56 76.2 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7475,8 +7649,18 @@
 		)
 		(uuid "8e0d9be9-8bf9-5579-a87a-032a72a7b40d")
 	)
+	(label "CODEC_IRQ"
+		(at 386.08 271.78 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "8f2fa21d-baba-50f8-a60c-ef0160360902")
+	)
 	(label "CODEC_DOUT"
-		(at 457.2 200.66 180)
+		(at 386.08 248.92 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7486,7 +7670,7 @@
 		(uuid "9d1600b0-ec0f-5016-a1af-387e318f1c69")
 	)
 	(label "CODEC_IRQ"
-		(at 391.16 177.8 180)
+		(at 325.12 226.06 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7496,7 +7680,7 @@
 		(uuid "9d6fbedb-2035-5d3b-9d11-0f45f43ab9d3")
 	)
 	(label "GND"
-		(at 391.16 111.76 180)
+		(at 508 106.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7506,7 +7690,7 @@
 		(uuid "9e16b570-42ad-5fb8-b1b9-9029c09ad0d6")
 	)
 	(label "V_CODEC"
-		(at 457.2 86.36 180)
+		(at 386.08 104.14 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7536,7 +7720,7 @@
 		(uuid "9ff3295a-2189-5152-b5b7-4f94ce2392f5")
 	)
 	(label "SAI1_SD_B"
-		(at 35.56 50.8 0)
+		(at 35.56 66.04 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7546,7 +7730,7 @@
 		(uuid "a1a05d05-d421-5942-acea-db337f29a559")
 	)
 	(label "CODEC_DIN"
-		(at 457.2 203.2 180)
+		(at 386.08 251.46 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7554,6 +7738,16 @@
 			(justify right bottom)
 		)
 		(uuid "a27cb95d-188f-5e6b-aba6-225650f6b723")
+	)
+	(label "CODEC_IRQ_N"
+		(at 35.56 35.56 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "a2f87236-86db-571d-ac97-8b3423ebb3fc")
 	)
 	(label "GND"
 		(at 121.92 162.56 180)
@@ -7566,7 +7760,7 @@
 		(uuid "a374360c-c433-5f2b-8b04-b204ca658f69")
 	)
 	(label "GND"
-		(at 391.16 88.9 180)
+		(at 325.12 106.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7576,7 +7770,7 @@
 		(uuid "a46f7566-63b6-540c-a188-a98c1dc93165")
 	)
 	(label "GND"
-		(at 457.2 111.76 180)
+		(at 325.12 147.32 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7586,7 +7780,7 @@
 		(uuid "a5125fb8-faa6-5e50-95f8-0aef3cacaf98")
 	)
 	(label "MICBIAS"
-		(at 457.2 109.22 180)
+		(at 325.12 144.78 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7635,6 +7829,16 @@
 		)
 		(uuid "a81faa4d-1e8f-5ff5-a01d-27e3578b8dc5")
 	)
+	(label "V_AUDIO"
+		(at 386.08 307.34 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "a870d25d-6def-5886-a66f-dfd81a8b9498")
+	)
 	(label "MIC_RETURN"
 		(at 172.72 256.54 180)
 		(effects
@@ -7675,6 +7879,16 @@
 		)
 		(uuid "b33ad964-d1aa-5c59-a901-cbd720d791d4")
 	)
+	(label "V_AUDIO"
+		(at 447.04 309.88 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b400ef20-ddbb-5e2e-b145-1f58d686a6bd")
+	)
 	(label "EAR_N"
 		(at 121.92 167.64 180)
 		(effects
@@ -7706,7 +7920,7 @@
 		(uuid "b6ebeea3-111b-505e-abc4-780be9abba0b")
 	)
 	(label "V_CODEC"
-		(at 391.16 86.36 180)
+		(at 325.12 104.14 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7715,8 +7929,28 @@
 		)
 		(uuid "b71349ab-2809-5384-a76e-a073565c0414")
 	)
+	(label "GND"
+		(at 386.08 309.88 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b77a1fb5-30a4-5184-a013-f7146ec5ea03")
+	)
+	(label "V_AUDIO"
+		(at 447.04 266.7 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b875fc19-6e60-5d9c-8e31-40afe5d331fa")
+	)
 	(label "CODEC_SDA"
-		(at 325.12 177.8 180)
+		(at 508 185.42 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7755,8 +7989,18 @@
 		)
 		(uuid "bcec6d52-e222-508f-8a8d-696740cf4a9d")
 	)
+	(label "CODEC_SDA"
+		(at 325.12 279.4 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "bdf73e71-4d7a-5703-9e2b-c0f5d67ea3b1")
+	)
 	(label "CODEC_DIN"
-		(at 391.16 154.94 180)
+		(at 386.08 185.42 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7776,7 +8020,7 @@
 		(uuid "c00283e4-e7ea-58fc-9148-c771111eedd0")
 	)
 	(label "SAI1_SCK_A"
-		(at 35.56 40.64 0)
+		(at 35.56 55.88 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7786,7 +8030,7 @@
 		(uuid "c15950c4-bf42-5c5e-8a8f-4e2c9bda6b70")
 	)
 	(label "SAI1_SD_A"
-		(at 457.2 185.42 180)
+		(at 386.08 233.68 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7794,6 +8038,16 @@
 			(justify right bottom)
 		)
 		(uuid "c2cedf0a-b0c2-5299-ab55-72552d0b2c6f")
+	)
+	(label "V_AUDIO"
+		(at 386.08 276.86 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "c458e011-f373-5a17-aacb-25c89282b5d7")
 	)
 	(label "MIC_RETURN"
 		(at 172.72 223.52 180)
@@ -7806,7 +8060,7 @@
 		(uuid "c4f3f3c3-b490-522d-bcd4-3543201c3ceb")
 	)
 	(label "SAI1_FS_A"
-		(at 457.2 182.88 180)
+		(at 386.08 231.14 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7814,6 +8068,16 @@
 			(justify right bottom)
 		)
 		(uuid "c60b4756-20f7-599c-9d15-d099a9d1c3f8")
+	)
+	(label "V_CODEC"
+		(at 325.12 284.48 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "c85898a8-0bf0-5b00-940a-c69e941007d6")
 	)
 	(label "MUTE_IN_N"
 		(at 71.12 144.78 180)
@@ -7865,6 +8129,16 @@
 		)
 		(uuid "d3ef5a0e-c4a0-5363-ac22-ea4f34956ae8")
 	)
+	(label "CODEC_I2C_SCL"
+		(at 447.04 307.34 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "d42ec0b3-7617-5c37-83ac-7e49195fea60")
+	)
 	(label "DAC_N"
 		(at 264.16 109.22 180)
 		(effects
@@ -7906,7 +8180,7 @@
 		(uuid "dabc03c7-e336-5ffd-bad7-b48b7277f3f5")
 	)
 	(label "GND"
-		(at 391.16 203.2 180)
+		(at 508 228.6 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7914,6 +8188,16 @@
 			(justify right bottom)
 		)
 		(uuid "dbbdac6a-a9a7-5bc4-9b4a-befa4b177b3b")
+	)
+	(label "V_CODEC"
+		(at 325.12 307.34 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "dc6b1e60-de79-50ba-8a5d-c3d9c8ff3452")
 	)
 	(label "EAR_P"
 		(at 121.92 172.72 180)
@@ -7926,7 +8210,7 @@
 		(uuid "dee400ed-29ca-58bf-a65c-646bcfd50465")
 	)
 	(label "V_AUDIO"
-		(at 457.2 177.8 180)
+		(at 386.08 226.06 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7935,8 +8219,18 @@
 		)
 		(uuid "dfaa0d3c-72b9-571a-84ac-7631e8fb925c")
 	)
+	(label "V_CODEC"
+		(at 508 266.7 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "dfb94c06-b2e8-563a-9057-1ea12b2eb498")
+	)
 	(label "CODEC_DOUT"
-		(at 325.12 154.94 180)
+		(at 325.12 185.42 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7946,7 +8240,7 @@
 		(uuid "e0019416-d029-53be-97d2-a51f7ebf7951")
 	)
 	(label "GND"
-		(at 457.2 193.04 180)
+		(at 386.08 241.3 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7986,7 +8280,7 @@
 		(uuid "e71f721b-cd9f-525d-847a-7b6753e93ffd")
 	)
 	(label "V_AUDIO"
-		(at 325.12 200.66 180)
+		(at 447.04 226.06 180)
 		(effects
 			(font
 				(size 1 1)
@@ -7996,7 +8290,7 @@
 		(uuid "e83b6b3e-779e-582b-90b1-0fe7c987ecc8")
 	)
 	(label "V_CODEC"
-		(at 457.2 210.82 180)
+		(at 386.08 259.08 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8005,8 +8299,18 @@
 		)
 		(uuid "ee749d5c-81ba-5c7a-afda-9d22800823ab")
 	)
+	(label "CODEC_I2C_SCL"
+		(at 35.56 25.4 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0c3687a-0745-5bc8-9182-6de4d2550c7a")
+	)
 	(label "MICBIAS"
-		(at 325.12 132.08 180)
+		(at 386.08 144.78 180)
 		(effects
 			(font
 				(size 1 1)
@@ -8024,6 +8328,26 @@
 			(justify right bottom)
 		)
 		(uuid "f30f1aac-e875-5a85-92c3-8aea037be006")
+	)
+	(label "CODEC_SCL"
+		(at 325.12 281.94 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f4737aec-8417-57b8-be63-6284e979918e")
+	)
+	(label "GND"
+		(at 386.08 269.24 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f4cdefd0-f12a-5253-ba6e-b719269f4ed9")
 	)
 	(label "MIC_P"
 		(at 71.12 256.54 180)
@@ -8055,6 +8379,16 @@
 		)
 		(uuid "f7adf19c-35bb-594a-bbe0-12821c73a387")
 	)
+	(label "GND"
+		(at 508 269.24 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f852d428-2437-5469-a8d6-ed3a7db650dd")
+	)
 	(label "MUTE_IN_P"
 		(at 172.72 160.02 180)
 		(effects
@@ -8077,7 +8411,7 @@
 	)
 	(hierarchical_label "CODEC_MUTE_N"
 		(shape input)
-		(at 30.48 25.4 0)
+		(at 30.48 40.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8087,7 +8421,7 @@
 	)
 	(hierarchical_label "V_CODEC"
 		(shape input)
-		(at 30.48 60.96 0)
+		(at 30.48 76.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8097,7 +8431,7 @@
 	)
 	(hierarchical_label "V_AUDIO"
 		(shape input)
-		(at 30.48 55.88 0)
+		(at 30.48 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8107,7 +8441,7 @@
 	)
 	(hierarchical_label "GND"
 		(shape bidirectional)
-		(at 30.48 30.48 0)
+		(at 30.48 45.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8117,7 +8451,7 @@
 	)
 	(hierarchical_label "SAI1_SD_B"
 		(shape output)
-		(at 30.48 50.8 0)
+		(at 30.48 66.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8127,7 +8461,7 @@
 	)
 	(hierarchical_label "SAI1_SCK_A"
 		(shape input)
-		(at 30.48 40.64 0)
+		(at 30.48 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8135,9 +8469,29 @@
 		)
 		(uuid "981665f0-0562-53da-acdd-fe600f23a15b")
 	)
+	(hierarchical_label "CODEC_IRQ_N"
+		(shape output)
+		(at 30.48 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "985a1d46-fc27-55ed-a568-13151103defe")
+	)
+	(hierarchical_label "CODEC_I2C_SDA"
+		(shape input)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "afa5734b-4668-59aa-974c-6ccb1e41460f")
+	)
 	(hierarchical_label "SAI1_SD_A"
 		(shape input)
-		(at 30.48 45.72 0)
+		(at 30.48 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8145,9 +8499,19 @@
 		)
 		(uuid "ca49b6bf-ed72-50cf-b8ea-59538ed169b7")
 	)
+	(hierarchical_label "CODEC_I2C_SCL"
+		(shape input)
+		(at 30.48 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "cf1dabe3-96cd-5526-b873-b79789d2ace5")
+	)
 	(hierarchical_label "SAI1_FS_A"
 		(shape input)
-		(at 30.48 35.56 0)
+		(at 30.48 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8157,7 +8521,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 462.28 132.08 0)
+		(at 513.08 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8167,7 +8531,7 @@
 		(dnp no)
 		(uuid "0397ee31-f7e2-5f2a-a27f-62471c6ef3c0")
 		(property "Reference" "TP517"
-			(at 462.28 129.54 0)
+			(at 513.08 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8177,7 +8541,7 @@
 			)
 		)
 		(property "Value" "CODEC_FSYNC"
-			(at 472.44 132.08 0)
+			(at 523.24 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8187,7 +8551,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 462.28 132.08 0)
+			(at 513.08 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8198,7 +8562,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 462.28 132.08 0)
+			(at 513.08 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8208,7 +8572,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 462.28 132.08 0)
+			(at 513.08 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8305,7 +8669,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 396.24 154.94 0)
+		(at 391.16 185.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8315,7 +8679,7 @@
 		(dnp no)
 		(uuid "06ce8400-a452-54fc-b2a5-07881f025208")
 		(property "Reference" "TP519"
-			(at 396.24 152.4 0)
+			(at 391.16 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8325,7 +8689,7 @@
 			)
 		)
 		(property "Value" "CODEC_DIN"
-			(at 406.4 154.94 0)
+			(at 401.32 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8335,7 +8699,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 396.24 154.94 0)
+			(at 391.16 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8346,7 +8710,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 154.94 0)
+			(at 391.16 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8356,7 +8720,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 396.24 154.94 0)
+			(at 391.16 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8379,7 +8743,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 396.24 86.36 0)
+		(at 330.2 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8389,7 +8753,7 @@
 		(dnp no)
 		(uuid "11eedbc7-5ae0-58dc-88ef-b25cff1985f3")
 		(property "Reference" "C508"
-			(at 396.24 83.82 0)
+			(at 330.2 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8399,7 +8763,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 406.4 86.36 0)
+			(at 340.36 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8409,7 +8773,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 396.24 86.36 0)
+			(at 330.2 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8420,7 +8784,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 86.36 0)
+			(at 330.2 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8430,7 +8794,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 396.24 86.36 0)
+			(at 330.2 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8449,6 +8813,83 @@
 			(project "kicad"
 				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
 					(reference "C508")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 452.12 307.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "12afc546-cc3d-580c-ad98-71d6a18dfec3")
+		(property "Reference" "R506"
+			(at 452.12 304.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "4k7"
+			(at 462.28 307.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 452.12 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 452.12 307.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 452.12 307.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ccf59b0c-d8d6-5155-8475-e9eff17e2f7e")
+		)
+		(pin "2"
+			(uuid "465f3440-850e-579c-8267-9d1e3cc8e8a5")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "R506")
 					(unit 1)
 				)
 			)
@@ -8532,8 +8973,8 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenRef:Port14")
-		(at 462.28 177.8 0)
+		(lib_id "OpenRef:Port2")
+		(at 391.16 307.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8541,9 +8982,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "20ec1f2e-6fe6-5d09-89ae-719e52746204")
-		(property "Reference" "U12"
-			(at 462.28 175.26 0)
+		(uuid "1d9f78bc-293b-51a6-a343-16a77592587b")
+		(property "Reference" "C518"
+			(at 391.16 304.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8552,8 +8993,8 @@
 				)
 			)
 		)
-		(property "Value" "TXU0304PWR"
-			(at 472.44 177.8 0)
+		(property "Value" "100n"
+			(at 401.32 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8562,8 +9003,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
-			(at 462.28 177.8 0)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 391.16 307.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8574,7 +9015,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 462.28 177.8 0)
+			(at 391.16 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8584,7 +9025,84 @@
 			)
 		)
 		(property "Description" ""
-			(at 462.28 177.8 0)
+			(at 391.16 307.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3e260d6a-7c45-5b61-9437-df0a5cc84f2d")
+		)
+		(pin "2"
+			(uuid "a09da1af-e0b4-544b-82b6-bd75f2f296b3")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "C518")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port14")
+		(at 391.16 226.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "20ec1f2e-6fe6-5d09-89ae-719e52746204")
+		(property "Reference" "U12"
+			(at 391.16 223.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "TXU0304PWR"
+			(at 401.32 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
+			(at 391.16 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 391.16 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8829,18 +9347,18 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenRef:Port1")
-		(at 462.28 154.94 0)
+		(lib_id "OpenRef:Port2")
+		(at 330.2 307.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "379b5b13-e4dd-523e-931f-55dacc7356db")
-		(property "Reference" "TP520"
-			(at 462.28 152.4 0)
+		(uuid "36c12c60-b616-5c62-afe1-bf5676b02158")
+		(property "Reference" "C517"
+			(at 330.2 304.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8849,8 +9367,8 @@
 				)
 			)
 		)
-		(property "Value" "CODEC_SCL"
-			(at 472.44 154.94 0)
+		(property "Value" "100n"
+			(at 340.36 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8859,8 +9377,8 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 462.28 154.94 0)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 330.2 307.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8871,7 +9389,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 462.28 154.94 0)
+			(at 330.2 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8881,7 +9399,84 @@
 			)
 		)
 		(property "Description" ""
-			(at 462.28 154.94 0)
+			(at 330.2 307.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4c4dba2c-6a6c-5102-8661-8e386f40b103")
+		)
+		(pin "2"
+			(uuid "465477bf-3051-54b6-9cd3-5b3bc2d6bf3c")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "C517")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port1")
+		(at 452.12 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "379b5b13-e4dd-523e-931f-55dacc7356db")
+		(property "Reference" "TP520"
+			(at 452.12 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "CODEC_SCL"
+			(at 462.28 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 452.12 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 452.12 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 452.12 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8904,7 +9499,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 330.2 109.22 0)
+		(at 452.12 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8914,7 +9509,7 @@
 		(dnp no)
 		(uuid "38dbecd1-4e5e-5b4e-9930-692009a22a1c")
 		(property "Reference" "C510"
-			(at 330.2 106.68 0)
+			(at 452.12 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8924,7 +9519,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 340.36 109.22 0)
+			(at 462.28 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8934,7 +9529,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 330.2 109.22 0)
+			(at 452.12 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8945,7 +9540,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 109.22 0)
+			(at 452.12 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8955,7 +9550,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 330.2 109.22 0)
+			(at 452.12 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9055,7 +9650,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 396.24 177.8 0)
+		(at 330.2 226.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9065,7 +9660,7 @@
 		(dnp no)
 		(uuid "4533ff4a-bce8-5f0a-867b-aed0e73ba06c")
 		(property "Reference" "TP522"
-			(at 396.24 175.26 0)
+			(at 330.2 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9075,7 +9670,7 @@
 			)
 		)
 		(property "Value" "CODEC_IRQ"
-			(at 406.4 177.8 0)
+			(at 340.36 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9085,7 +9680,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 396.24 177.8 0)
+			(at 330.2 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9096,7 +9691,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 177.8 0)
+			(at 330.2 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9106,7 +9701,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 396.24 177.8 0)
+			(at 330.2 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9428,7 +10023,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 462.28 63.5 0)
+		(at 452.12 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9438,7 +10033,7 @@
 		(dnp no)
 		(uuid "4ec250a0-d40d-5e1d-b86c-53642fa2761d")
 		(property "Reference" "C506"
-			(at 462.28 60.96 0)
+			(at 452.12 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9448,7 +10043,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 472.44 63.5 0)
+			(at 462.28 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9458,7 +10053,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 462.28 63.5 0)
+			(at 452.12 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9469,7 +10064,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 462.28 63.5 0)
+			(at 452.12 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9479,7 +10074,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 462.28 63.5 0)
+			(at 452.12 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9505,7 +10100,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 330.2 86.36 0)
+		(at 513.08 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9515,7 +10110,7 @@
 		(dnp no)
 		(uuid "527b07c0-6448-5f58-8b3f-09b02b459cfd")
 		(property "Reference" "C507"
-			(at 330.2 83.82 0)
+			(at 513.08 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9525,7 +10120,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 340.36 86.36 0)
+			(at 523.24 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9535,7 +10130,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 330.2 86.36 0)
+			(at 513.08 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9546,7 +10141,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 86.36 0)
+			(at 513.08 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9556,7 +10151,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 330.2 86.36 0)
+			(at 513.08 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9659,7 +10254,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 396.24 109.22 0)
+		(at 513.08 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9669,7 +10264,7 @@
 		(dnp no)
 		(uuid "5f45b6da-51f4-5a7d-9058-08f479d9baac")
 		(property "Reference" "C511"
-			(at 396.24 106.68 0)
+			(at 513.08 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9679,7 +10274,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 406.4 109.22 0)
+			(at 523.24 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9689,7 +10284,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 396.24 109.22 0)
+			(at 513.08 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9700,7 +10295,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 109.22 0)
+			(at 513.08 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9710,7 +10305,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 396.24 109.22 0)
+			(at 513.08 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9810,7 +10405,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port1")
-		(at 396.24 132.08 0)
+		(at 452.12 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9820,7 +10415,7 @@
 		(dnp no)
 		(uuid "683e8c02-05b9-5811-ba58-5759793f80a0")
 		(property "Reference" "TP516"
-			(at 396.24 129.54 0)
+			(at 452.12 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9830,7 +10425,7 @@
 			)
 		)
 		(property "Value" "CODEC_BCLK"
-			(at 406.4 132.08 0)
+			(at 462.28 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9840,7 +10435,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 396.24 132.08 0)
+			(at 452.12 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9851,7 +10446,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 132.08 0)
+			(at 452.12 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9861,7 +10456,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 396.24 132.08 0)
+			(at 452.12 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9884,7 +10479,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 396.24 63.5 0)
+		(at 391.16 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9894,7 +10489,7 @@
 		(dnp no)
 		(uuid "683eb997-9ebd-571b-8e3c-080ea3bfe02b")
 		(property "Reference" "C505"
-			(at 396.24 60.96 0)
+			(at 391.16 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9904,7 +10499,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 406.4 63.5 0)
+			(at 401.32 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9914,7 +10509,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 396.24 63.5 0)
+			(at 391.16 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9925,7 +10520,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 63.5 0)
+			(at 391.16 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9935,7 +10530,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 396.24 63.5 0)
+			(at 391.16 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10035,7 +10630,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 330.2 200.66 0)
+		(at 452.12 226.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10045,7 +10640,7 @@
 		(dnp no)
 		(uuid "7b561ca0-2306-5e3f-8400-2fd2659a4551")
 		(property "Reference" "C513"
-			(at 330.2 198.12 0)
+			(at 452.12 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10055,7 +10650,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 340.36 200.66 0)
+			(at 462.28 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10065,7 +10660,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 330.2 200.66 0)
+			(at 452.12 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10076,7 +10671,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 200.66 0)
+			(at 452.12 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10086,7 +10681,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 330.2 200.66 0)
+			(at 452.12 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10111,18 +10706,18 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenRef:Port1")
-		(at 330.2 177.8 0)
+		(lib_id "OpenRef:Port2")
+		(at 330.2 347.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "899b41f0-58ae-50c4-95a5-8d446d3da8aa")
-		(property "Reference" "TP521"
-			(at 330.2 175.26 0)
+		(uuid "86f3b9ff-e22c-572b-8902-5ef112808488")
+		(property "Reference" "R508"
+			(at 330.2 345.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10131,8 +10726,8 @@
 				)
 			)
 		)
-		(property "Value" "CODEC_SDA"
-			(at 340.36 177.8 0)
+		(property "Value" "47k"
+			(at 340.36 347.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10141,8 +10736,8 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 330.2 177.8 0)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 330.2 347.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10153,7 +10748,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 177.8 0)
+			(at 330.2 347.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10163,7 +10758,84 @@
 			)
 		)
 		(property "Description" ""
-			(at 330.2 177.8 0)
+			(at 330.2 347.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b650872d-9292-5125-9df4-336bac3d7abb")
+		)
+		(pin "2"
+			(uuid "bcba971f-46cd-554a-9a79-b195c84237a7")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "R508")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port1")
+		(at 513.08 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "899b41f0-58ae-50c4-95a5-8d446d3da8aa")
+		(property "Reference" "TP521"
+			(at 513.08 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "CODEC_SDA"
+			(at 523.24 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 513.08 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 513.08 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 513.08 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10263,7 +10935,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 462.28 109.22 0)
+		(at 330.2 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10273,7 +10945,7 @@
 		(dnp no)
 		(uuid "99bf89e9-3ffc-5923-8a57-877d6e0989e3")
 		(property "Reference" "C512"
-			(at 462.28 106.68 0)
+			(at 330.2 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10283,7 +10955,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 472.44 109.22 0)
+			(at 340.36 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10293,7 +10965,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 462.28 109.22 0)
+			(at 330.2 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10304,7 +10976,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 462.28 109.22 0)
+			(at 330.2 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10314,7 +10986,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 462.28 109.22 0)
+			(at 330.2 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10491,7 +11163,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 396.24 200.66 0)
+		(at 513.08 226.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10501,7 +11173,7 @@
 		(dnp no)
 		(uuid "a252bb0c-21aa-5a13-85a8-d31bb46ebf9c")
 		(property "Reference" "C514"
-			(at 396.24 198.12 0)
+			(at 513.08 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10511,7 +11183,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 406.4 200.66 0)
+			(at 523.24 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10521,7 +11193,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 396.24 200.66 0)
+			(at 513.08 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10532,7 +11204,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 200.66 0)
+			(at 513.08 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10542,7 +11214,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 396.24 200.66 0)
+			(at 513.08 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10568,7 +11240,7 @@
 	)
 	(symbol
 		(lib_id "OpenRef:Port2")
-		(at 462.28 86.36 0)
+		(at 513.08 266.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10576,9 +11248,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b45b35df-40f3-5488-a8fd-bf880613af7b")
-		(property "Reference" "C509"
-			(at 462.28 83.82 0)
+		(uuid "a64f0e2c-d217-5322-97c0-425171c4bb27")
+		(property "Reference" "C516"
+			(at 513.08 264.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10587,8 +11259,8 @@
 				)
 			)
 		)
-		(property "Value" "10u"
-			(at 472.44 86.36 0)
+		(property "Value" "100n"
+			(at 523.24 266.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10597,8 +11269,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 462.28 86.36 0)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 513.08 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10609,7 +11281,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 462.28 86.36 0)
+			(at 513.08 266.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10619,7 +11291,161 @@
 			)
 		)
 		(property "Description" ""
-			(at 462.28 86.36 0)
+			(at 513.08 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e7450a05-9c17-5548-b3b5-351c6205252d")
+		)
+		(pin "2"
+			(uuid "0def0214-28f9-59c8-81b9-981e05315cbd")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "C516")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 452.12 266.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a861c410-a9c0-508c-bab5-eb9cf1a24246")
+		(property "Reference" "C515"
+			(at 452.12 264.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 462.28 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 452.12 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 452.12 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 452.12 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3f4076f1-b0b5-5c9d-86c8-27d5dc26d17d")
+		)
+		(pin "2"
+			(uuid "9079c950-ee4a-5599-b7d1-a5b933109e02")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "C515")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 391.16 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b45b35df-40f3-5488-a8fd-bf880613af7b")
+		(property "Reference" "C509"
+			(at 391.16 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "10u"
+			(at 401.32 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 391.16 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 391.16 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10795,18 +11621,18 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenRef:Port1")
-		(at 330.2 132.08 0)
+		(lib_id "OpenRef:Port2")
+		(at 513.08 307.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bd1834c2-c749-5d41-81b2-da0cb9a88b37")
-		(property "Reference" "TP515"
-			(at 330.2 129.54 0)
+		(uuid "bb185f08-ff74-5ae2-8515-98b1bac55eee")
+		(property "Reference" "R507"
+			(at 513.08 304.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10815,8 +11641,8 @@
 				)
 			)
 		)
-		(property "Value" "MICBIAS"
-			(at 340.36 132.08 0)
+		(property "Value" "4k7"
+			(at 523.24 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10825,8 +11651,8 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 330.2 132.08 0)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 513.08 307.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10837,7 +11663,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 132.08 0)
+			(at 513.08 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10847,7 +11673,84 @@
 			)
 		)
 		(property "Description" ""
-			(at 330.2 132.08 0)
+			(at 513.08 307.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3b3b7447-b803-5109-85e5-2d8f4ba97042")
+		)
+		(pin "2"
+			(uuid "35bee5c0-9aac-5ad3-a51d-6981bf2ca090")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "R507")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port1")
+		(at 391.16 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bd1834c2-c749-5d41-81b2-da0cb9a88b37")
+		(property "Reference" "TP515"
+			(at 391.16 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "MICBIAS"
+			(at 401.32 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 391.16 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 391.16 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11091,6 +11994,95 @@
 			(project "kicad"
 				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
 					(reference "R502")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port6")
+		(at 391.16 266.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ca926778-5566-5328-ad94-882ae73fa365")
+		(property "Reference" "U14"
+			(at 391.16 264.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "TXU0101DCKR"
+			(at 401.32 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 391.16 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 391.16 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1ff43e64-2a22-5c84-a03a-58d10697c14a")
+		)
+		(pin "2"
+			(uuid "6d61545d-ec31-5049-8cca-5526ddb0fea3")
+		)
+		(pin "3"
+			(uuid "efe477fa-d023-58a4-b8f7-68efb307aaae")
+		)
+		(pin "4"
+			(uuid "66faa071-0888-5d67-bdfa-52dad96f02cf")
+		)
+		(pin "5"
+			(uuid "7be69b6a-0905-5db5-a9ab-89cc54d08738")
+		)
+		(pin "6"
+			(uuid "d8f94620-3e43-5781-a9d4-a2274f89896e")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "U14")
 					(unit 1)
 				)
 			)
@@ -11643,18 +12635,18 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenRef:Port1")
-		(at 330.2 154.94 0)
+		(lib_id "OpenRef:Port8")
+		(at 330.2 266.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "eebcbfc5-7ed0-57c3-9c8c-21c53c7b91a9")
-		(property "Reference" "TP518"
-			(at 330.2 152.4 0)
+		(uuid "e6e29c19-3b5f-55a2-9b59-9ee56f1ff291")
+		(property "Reference" "U13"
+			(at 330.2 264.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11663,8 +12655,8 @@
 				)
 			)
 		)
-		(property "Value" "CODEC_DOUT"
-			(at 340.36 154.94 0)
+		(property "Value" "TCA9800DGKR"
+			(at 340.36 266.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11673,8 +12665,8 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 330.2 154.94 0)
+		(property "Footprint" "Package_SO:VSSOP-8_3x3mm_P0.65mm"
+			(at 330.2 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11685,7 +12677,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 154.94 0)
+			(at 330.2 266.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11695,7 +12687,102 @@
 			)
 		)
 		(property "Description" ""
-			(at 330.2 154.94 0)
+			(at 330.2 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "61a26449-62e2-5d62-9a5d-6ba856d4cc6a")
+		)
+		(pin "2"
+			(uuid "27b81186-fe93-55e5-af7e-2c65239db486")
+		)
+		(pin "3"
+			(uuid "d0d3b73a-9719-565e-b556-96fb6fd4b064")
+		)
+		(pin "4"
+			(uuid "80660de2-7d52-5f28-80db-f446a60901f9")
+		)
+		(pin "5"
+			(uuid "5f4f8d3d-9dde-51cb-98b7-5d7cc8daf4c3")
+		)
+		(pin "6"
+			(uuid "097a58f0-63d1-5dde-9afa-4601e67aa9b8")
+		)
+		(pin "7"
+			(uuid "b8c5a373-922e-5d76-b689-c1239f4d3b55")
+		)
+		(pin "8"
+			(uuid "b0dd96c5-f451-5842-a090-358b4ee2bb67")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/f7d43d74-d49c-5a8e-b090-51b3baefdc9a"
+					(reference "U13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port1")
+		(at 330.2 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eebcbfc5-7ed0-57c3-9c8c-21c53c7b91a9")
+		(property "Reference" "TP518"
+			(at 330.2 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "CODEC_DOUT"
+			(at 340.36 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 330.2 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 330.2 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

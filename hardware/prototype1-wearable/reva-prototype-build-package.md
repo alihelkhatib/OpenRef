@@ -39,6 +39,7 @@ product-frozen by this list.
 | 2 | `SN74AXC4T245PWR` | interprocessor domain isolation | Rev-A evaluation selection |
 | 1 | `TAC5111IRGER` | mono microphone/earpiece codec | Rev-A evaluation selection |
 | 1 | `TXU0304PWR` | U12 isolated SAI clock, frame and bidirectional data | verify powered-off behavior and timing |
+| 1 each | `TCA9800DGKR`, `TXU0101DCKR` | U13 I²C, U14 codec IRQ isolation | start at 100 kHz I²C and check both power-off cases |
 | 1 | `TS5A22364DGSR` | fail-safe differential audio mute | Rev-A evaluation selection |
 | 1 | `TPD4E02B04DQAR` | headset-entry ESD | Rev-A evaluation selection |
 | 2 | `ERJ-2RKF47R0X` | fixed earpiece series ceiling | fixture value; tuning down forbidden without retest |

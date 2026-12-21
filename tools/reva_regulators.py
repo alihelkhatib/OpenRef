@@ -49,6 +49,31 @@ PARTS.update({
 for i in range(3):
     PARTS[f"C{285+i}"] = ("22u", c, (RAW, G), 66.5+2*i, 83, -90)
 
+ENABLE_PARTS = {
+    "R274": ("10k", tiny, (VIN,"RADIO_EN"), 41,75.7,0),
+    "R284": ("10k", tiny, (VIN,"AUDIO_EN"), 57,73.9,0),
+}
+
+
+def place_enables(board,add,pcb,resolve):
+    from reva_escape import Escape
+    endpoints = []
+    for ref,(value,lib,nets,x,y,angle) in ENABLE_PARTS.items():
+        fp = add(board,ref,value,*lib.split(":"),x,y,rotation=angle)
+        fp.Reference().SetVisible(False)
+        pads = []
+        for i,signal in enumerate(nets,1):
+            pad = fp.FindPadByNumber(str(i))
+            pad.SetNet(board.FindNet(resolve(signal)))
+            pos = pad.GetPosition()
+            pads.append((round(pos.x/1e5),round(pos.y/1e5),0))
+        endpoints.append(pads)
+    route = Escape(board,pcb,serial=True)
+    for pads,signal,tp in zip(endpoints,("RADIO_EN","AUDIO_EN"),[(430,753,0),(567,758,0)]):
+        route.connect(resolve(signal),[pads[1],tp],.16)
+    route.connect(resolve(VIN),[endpoints[0][0],(480,751,1)],.2)
+    route.connect(resolve(VIN),[endpoints[1][0],(604,766,2)],.2)
+
 
 def place(board, add, pcb, resolve):
     def net(name):

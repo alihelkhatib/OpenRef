@@ -6,11 +6,11 @@
   "source_contracts": {
     "electrical_interface_contract": {
       "path": "hardware/prototype1-wearable/electrical-interface-contract.json",
-      "sha256": "f310efab82467ecd92964b49a8902488cf0c85dcbe38d7463256315d576fa7b4"
+      "sha256": "04dc7c6b37ad39be5b44d50357eb39c4ecb02bccc0fb7d0d7e1e8325dcf2e174"
     },
     "schematic_connectivity": {
       "path": "hardware/prototype1-wearable/schematic-connectivity.json",
-      "sha256": "b0c6c16b786306949dabba0acc5b06352613a954f019d12b06c29fe78f217c90"
+      "sha256": "bf18bd6bdbdf9632ef72819e11690f21b5b1ec0cf4d969d8309de7313d78427a"
     }
   },
   "sheets": [
@@ -76,7 +76,7 @@
       "interfaces": [
         {
           "name": "AUDIO_EN",
-          "shape": "output"
+          "shape": "bidirectional"
         },
         {
           "name": "CODEC_MUTE_N",
@@ -88,7 +88,7 @@
         },
         {
           "name": "RADIO_EN",
-          "shape": "output"
+          "shape": "bidirectional"
         },
         {
           "name": "RADIO_RESET_N",
@@ -170,10 +170,6 @@
           "shape": "output"
         },
         {
-          "name": "RADIO_EN",
-          "shape": "input"
-        },
-        {
           "name": "RADIO_RESET_N",
           "shape": "input"
         },
@@ -197,10 +193,6 @@
       "path": "kicad/sheets/04_audio_processor.kicad_sch",
       "interfaces": [
         {
-          "name": "AUDIO_EN",
-          "shape": "input"
-        },
-        {
           "name": "AUD_CIPO_A",
           "shape": "output"
         },
@@ -222,6 +214,18 @@
         },
         {
           "name": "AUD_SCLK_A",
+          "shape": "input"
+        },
+        {
+          "name": "CODEC_I2C_SCL",
+          "shape": "output"
+        },
+        {
+          "name": "CODEC_I2C_SDA",
+          "shape": "output"
+        },
+        {
+          "name": "CODEC_IRQ_N",
           "shape": "input"
         },
         {
@@ -259,6 +263,18 @@
       "name": "codec_headset",
       "path": "kicad/sheets/05_codec_headset.kicad_sch",
       "interfaces": [
+        {
+          "name": "CODEC_I2C_SCL",
+          "shape": "input"
+        },
+        {
+          "name": "CODEC_I2C_SDA",
+          "shape": "input"
+        },
+        {
+          "name": "CODEC_IRQ_N",
+          "shape": "output"
+        },
         {
           "name": "CODEC_MUTE_N",
           "shape": "input"
@@ -415,7 +431,7 @@
       ]
     }
   ],
-  "open_boundary_count": 3,
+  "open_boundary_count": 1,
   "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
   "release_blockers": [
     "replace every explicit child-sheet open boundary with reviewed component-level circuitry",

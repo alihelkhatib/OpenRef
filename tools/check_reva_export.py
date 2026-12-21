@@ -8,14 +8,15 @@ import reva_link
 import reva_radio
 import reva_mcu
 import reva_haptic
+import reva_regulators
 import reva_codec
-AUDIO = AUDIO | reva_codec.PARTS | reva_codec.BUS_PARTS
+AUDIO = AUDIO | reva_codec.PARTS | reva_codec.BUS_PARTS | reva_codec.CONTROL_PARTS
 
 
 def check(path):
     expected = {}
     radio = reva_radio.PARTS | reva_radio.PORT | reva_radio.RESET
-    for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO | reva_link.PARTS | radio | reva_mcu.PARTS | reva_haptic.PARTS).items():
+    for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO | reva_link.PARTS | radio | reva_mcu.PARTS | reva_haptic.PARTS | reva_regulators.ENABLE_PARTS).items():
         for pin, name in enumerate(part[2], 1):
             if name:
                 if ref in reva_haptic.PARTS:

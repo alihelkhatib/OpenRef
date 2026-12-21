@@ -94,6 +94,8 @@ class Escape:
             x,y,z = point
             for _,dx,dy in offsets:
                 u,v = x+dx,y+dy
+                if not (0 <= u < self.via.shape[0] and 0 <= v < self.via.shape[1]):
+                    continue
                 if self.via[u,v] or (name == "/V_AUDIO" and not (268<u<496 and 505<v<736)):
                     continue
                 goal = u,v,z
@@ -166,7 +168,7 @@ class Escape:
                 if local and d > 480:
                     continue
                 if self.serial:
-                    if not (258<=u<=712 and 307<=v<=664):
+                    if not (208<=u<=712 and 307<=v<=849):
                         continue
                 elif self.haptic:
                     if not (275<=u<=707 and 480<=v<=1010) or v>850 and u>483:

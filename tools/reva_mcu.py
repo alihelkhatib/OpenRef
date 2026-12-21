@@ -1,10 +1,10 @@
 """H563 LDO digital bring-up subset. Package numbers per DS14258 Fig 10."""
 if __package__:
-    from .reva_codec import SAI
+    from .reva_codec import SAI, CTRL
     from .reva_radio import B as BUS
 else:
     from reva_radio import B as BUS
-    from reva_codec import SAI
+    from reva_codec import SAI, CTRL
 
 G, V, VC = "GND", "V_AUDIO", "VCAP"
 TP = "TestPoint:TestPoint_Pad_D1.0mm"
@@ -53,7 +53,7 @@ for i,(pin,x,y) in enumerate(fixture):
 
 
 def net_path(name):
-    return ("/" if name in (G,V,*SAI) or name.endswith("_A") and name[:-2] in BUS
+    return ("/" if name in (G,V,*SAI,*CTRL) or name.endswith("_A") and name[:-2] in BUS
             else "/04_audio_processor/") + name
 
 

@@ -7751,6 +7751,16 @@
 		)
 		(uuid "921c7de2-f94c-5116-867a-42da89b6f9e9")
 	)
+	(label "VSYS_SWITCHED"
+		(at 149.86 408.94 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "92b1bdb0-d5ac-53c8-95ac-9cb3666cf1b6")
+	)
 	(label "KILL_GATE"
 		(at 215.9 365.76 180)
 		(effects
@@ -7911,6 +7921,16 @@
 		)
 		(uuid "a549e0aa-e709-5f8e-9dd9-1865be61f0b7")
 	)
+	(label "RADIO_EN"
+		(at 83.82 411.48 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "a5edf46a-7589-5e84-864f-fe84acec0714")
+	)
 	(label "VSYS_BLOCKED"
 		(at 347.98 365.76 180)
 		(effects
@@ -8010,6 +8030,16 @@
 			(justify right bottom)
 		)
 		(uuid "b90931dc-ae1d-5360-8b0f-aec091808afc")
+	)
+	(label "AUDIO_EN"
+		(at 149.86 411.48 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "b935b6df-681b-562b-8a41-da86317094fb")
 	)
 	(label "AUDIO_AUX"
 		(at 480.06 154.94 180)
@@ -8200,6 +8230,16 @@
 			(justify right bottom)
 		)
 		(uuid "d365a249-1749-5d5b-b610-bcaa3408d267")
+	)
+	(label "VSYS_SWITCHED"
+		(at 83.82 408.94 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "d5756c4d-cfe5-512d-b968-8e9fe1fe41d2")
 	)
 	(label "RADIO_EN"
 		(at 35.56 40.64 0)
@@ -8552,7 +8592,7 @@
 		(uuid "54c7f64a-56c4-5473-8eb1-f22f4dfc8b02")
 	)
 	(hierarchical_label "RADIO_EN"
-		(shape output)
+		(shape bidirectional)
 		(at 30.48 40.64 0)
 		(effects
 			(font
@@ -8572,7 +8612,7 @@
 		(uuid "6a069346-cd41-57d8-98ff-6207f997bb65")
 	)
 	(hierarchical_label "AUDIO_EN"
-		(shape output)
+		(shape bidirectional)
 		(at 30.48 25.4 0)
 		(effects
 			(font
@@ -8690,6 +8730,83 @@
 			(project "kicad"
 				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
 					(reference "TP201")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 88.9 408.94 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "094ddf3f-9e56-535b-b70f-efa40a79db0e")
+		(property "Reference" "R274"
+			(at 88.9 406.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 99.06 408.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 88.9 408.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 408.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 88.9 408.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f08062b8-b966-508f-9862-fc17a4ce05ae")
+		)
+		(pin "2"
+			(uuid "b219cb96-4ddf-5230-940e-7bb0b4b30e0d")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
+					(reference "R274")
 					(unit 1)
 				)
 			)
@@ -10636,6 +10753,83 @@
 			(project "kicad"
 				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
 					(reference "TP282")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 154.94 408.94 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7d7ea3a4-77f3-5791-8b3e-9fd8d1800aed")
+		(property "Reference" "R284"
+			(at 154.94 406.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 165.1 408.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 154.94 408.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 408.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 154.94 408.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5511dbb3-555b-5eaf-9063-001bda3885ce")
+		)
+		(pin "2"
+			(uuid "624e43ba-7997-59bf-a6d6-2b18de894697")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
+					(reference "R284")
 					(unit 1)
 				)
 			)

@@ -41,8 +41,9 @@ else:
 AUDIO_BUS = {n+"_A" for n in reva_radio.B}
 SHARED.update(AUDIO_BUS)
 CAPTURED["04"] = AUDIO_BUS | {G, "V_AUDIO"} | set(reva_codec.SAI)
-CAPTURED["05"].update((*reva_codec.SAI, "V_AUDIO"))
-SHARED.update(reva_codec.SAI)
+CAPTURED["04"].update(reva_codec.CTRL)
+CAPTURED["05"].update((*reva_codec.SAI, *reva_codec.CTRL, "V_AUDIO"))
+SHARED.update((*reva_codec.SAI, *reva_codec.CTRL))
 CAPTURED["07"].update(AUDIO_BUS)
 RADIO_BUS = {n+"_B" for n in reva_radio.B}
 SHARED.update(RADIO_BUS | {reva_radio.RF})

@@ -6764,10 +6764,6 @@
 		(uuid "348163ad-1aaf-5e0a-841b-228060c64db7")
 	)
 	(no_connect
-		(at 35.56 66.04)
-		(uuid "3d09df2c-e15f-50a8-ad10-7d364bbd126b")
-	)
-	(no_connect
 		(at 96.52 134.62)
 		(uuid "4f1b04cc-d3d8-5a01-9982-e73ccf22f487")
 	)
@@ -6871,17 +6867,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 66.04) (xy 35.56 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "76d1744b-7d30-5fd4-8191-065b80a083be")
-	)
-	(wire
-		(pts
-			(xy 30.48 86.36) (xy 35.56 86.36)
+			(xy 30.48 81.28) (xy 35.56 81.28)
 		)
 		(stroke
 			(width 0)
@@ -6901,7 +6887,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 76.2) (xy 35.56 76.2)
+			(xy 30.48 71.12) (xy 35.56 71.12)
 		)
 		(stroke
 			(width 0)
@@ -6931,7 +6917,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 71.12) (xy 35.56 71.12)
+			(xy 30.48 66.04) (xy 35.56 66.04)
 		)
 		(stroke
 			(width 0)
@@ -6941,7 +6927,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 81.28) (xy 35.56 81.28)
+			(xy 30.48 76.2) (xy 35.56 76.2)
 		)
 		(stroke
 			(width 0)
@@ -6950,7 +6936,7 @@
 		(uuid "ee880465-8a07-598e-ac29-af6b0d503385")
 	)
 	(label "RADIO_RESET_N"
-		(at 35.56 71.12 0)
+		(at 35.56 66.04 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7010,7 +6996,7 @@
 		(uuid "1511712f-839e-568b-92bf-68f6b8215c7f")
 	)
 	(label "V_RADIO"
-		(at 35.56 86.36 0)
+		(at 35.56 81.28 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7620,7 +7606,7 @@
 		(uuid "e8316600-52f2-576d-91d2-d36a797540f2")
 	)
 	(label "RADIO_RESET_REQ_N_B"
-		(at 35.56 76.2 0)
+		(at 35.56 71.12 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7670,7 +7656,7 @@
 		(uuid "f36140ef-3af1-5bc2-824d-ab8e37385543")
 	)
 	(label "RF_50OHM"
-		(at 35.56 81.28 0)
+		(at 35.56 76.2 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7689,19 +7675,9 @@
 		)
 		(uuid "f3e0b8fe-12f6-59b0-8810-036ed10247a5")
 	)
-	(hierarchical_label "RADIO_EN"
-		(shape input)
-		(at 30.48 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "01b1ce8f-4508-5292-92e3-c5f66435433b")
-	)
 	(hierarchical_label "RADIO_RESET_N"
 		(shape input)
-		(at 30.48 71.12 0)
+		(at 30.48 66.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7731,7 +7707,7 @@
 	)
 	(hierarchical_label "RADIO_RESET_REQ_N_B"
 		(shape input)
-		(at 30.48 76.2 0)
+		(at 30.48 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7781,7 +7757,7 @@
 	)
 	(hierarchical_label "RF_50OHM"
 		(shape bidirectional)
-		(at 30.48 81.28 0)
+		(at 30.48 76.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7801,7 +7777,7 @@
 	)
 	(hierarchical_label "V_RADIO"
 		(shape input)
-		(at 30.48 86.36 0)
+		(at 30.48 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)

@@ -59,7 +59,11 @@ U7 and U9 follow [TPS63900 tables 7-2 and 7-3](https://www.ti.com/lit/ds/symlink
 EN has its own pulled-down bench request. SEL stays low and selects 3.3 V
 via 16.2 kΩ at CFG3. CFG1 at 36.5 kΩ and grounded CFG2 also program 3.3 V
 for the alternate selection and leave the programmable input current limit
-disabled. Verify both edges of EN on the bench before attaching loads.
+disabled. Fit R274 and R284 to start their respective radio and audio
+regulators when the supervised runtime switch brings up VSYS_SWITCHED.
+Omit either 10 kΩ resistor for separate bench enable injection at TP270
+or TP280. The 100 kΩ pull-downs hold the enables low with the links
+removed. The links support bench startup. They bypass idle power policy.
 
 | Rail | Enable | Removable link | Load-side probe |
 |---|---|---|---|
@@ -129,11 +133,15 @@ DIN, SCL, SDA and IRQ, in that order. U12 connects STM32 SAI clock, frame,
 and transmit data to U3 and returns codec DOUT to the STM32. The two
 domains supply their own side of U12. Use BCLK as the codec clock source
 for this fixture population. Drive TP516–519 externally only with the
-corresponding translator output isolated. Codec I²C and IRQ isolation,
-rail feedback and automatic mute control remain open. Use a dummy
+corresponding translator output isolated. U13 buffers I²C with 4.7 kΩ
+pull-ups on the MCU side and an internal current source on the codec side.
+Keep external pull-ups off TP520 and TP521. U14 isolates the codec IRQ,
+and R508 holds the MCU input high if either rail is absent.
+Rail feedback and automatic mute control remain open. Use a dummy
 earpiece load and verify mute and gain before headset testing.
 [TAC5111 datasheet](https://www.ti.com/lit/ds/symlink/tac5111.pdf)
 [TXU0304 datasheet](https://www.ti.com/lit/ds/symlink/txu0304.pdf)
+[TCA9800 datasheet](https://www.ti.com/lit/ds/symlink/tca9800.pdf)
 
 Sheet 06 routes HAPTIC_EN through U11 from V_RADIO to the switched input
 supply domain. R602 and R601 hold the input and switch command low.
@@ -145,7 +153,7 @@ enclosure mount and vibration performance need physical validation.
 [TXU0101 datasheet](https://www.ti.com/lit/ds/symlink/txu0101.pdf)
 [TPS22919 datasheet](https://www.ti.com/lit/ds/symlink/tps22919.pdf)
 
-KiCad ERC reports three `label_dangling` errors. Those errors are the executable
+KiCad ERC reports one `label_dangling` error. This is the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 
