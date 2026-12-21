@@ -108,7 +108,16 @@ R308 holds RESETn low. Verify the external reset driver and remove the hold
 link before debug. Never drive RESETn high from the fixture. Sheet 08
 provides a conducted connector only. Maintain RF inhibit for digital testing.
 
-KiCad ERC reports 15 `label_dangling` errors. Those errors are the executable
+Sheet 04 routes U1 power, debug and the isolated A side of the link.
+Its LDO supply scheme follows figures 10 and 22 of DS14258. Pins 70 and
+142 share VCAP and each has a local 2.2 µF capacitor. Use the internal
+oscillator for initial debug. The crystal networks remain open. Codec,
+gauge and timing signals have fixture pads pending downstream circuits.
+Start with U4/U5 disabled and verify V_AUDIO, VCAP, BOOT0, reset, SWD
+and a fixture UART exchange before enabling the processor link.
+[STM32H563 datasheet](https://www.st.com/resource/en/datasheet/stm32h563zi.pdf)
+
+KiCad ERC reports seven `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 

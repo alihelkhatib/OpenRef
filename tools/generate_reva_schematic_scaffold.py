@@ -104,12 +104,15 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
             interfaces[sheet_id][path["net"]] = shape
 
     for signal in reva_radio.B:
+        audio = interfaces["04"].pop(signal)
+        interfaces["04"][signal+"_A"] = audio
+        interfaces["07"][signal+"_A"] = "output" if audio == "input" else "input"
         shape = interfaces["03"].pop(signal)
         interfaces["03"][signal+"_B"] = shape
         interfaces["07"][signal+"_B"] = "output" if shape == "input" else "input"
     interfaces["03"]["RF_50OHM"] = "bidirectional"
     interfaces["08"]["RF_50OHM"] = "bidirectional"
-    for sheet_id in ("01", "02", "03", "05", "06", "07", "08"):
+    for sheet_id in ("01", "02", "03", "04", "05", "06", "07", "08"):
         interfaces[sheet_id]["GND"] = "bidirectional"
 
     return {
@@ -123,17 +126,17 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
 
 if __package__:
     from .reva_link import PARTS as LINK
-    from .reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio
+    from .reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio, reva_mcu
 else:
     from reva_link import PARTS as LINK
-    from reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio
+    from reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio, reva_mcu
 
 
 def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[str, str]]) -> str:
     sheet_id = sheet["id"]
     file_uuid = stable_uuid(f"file/sheet/{sheet_id}")
     lines = header(file_uuid, f"OpenRef Rev-A {sheet_id} {sheet['name']}", str(int(sheet_id) + 1))
-    if sheet_id in ("01", "02", "03", "05", "06", "07", "08"):
+    if sheet_id in ("01", "02", "03", "04", "05", "06", "07", "08"):
         if __package__:
             from .reva_headset import schematic
         else:
@@ -143,7 +146,7 @@ def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[s
             schematic(lines, path)
         else:
             schematic(lines, path, {"01": PARTS, "02": SUPERVISOR, "06": CONTROLS, "07": LINK,
-                                    "03": reva_radio.PARTS, "08": reva_radio.PORT}[sheet_id])
+                                    "04": reva_mcu.PARTS, "03": reva_radio.PARTS, "08": reva_radio.PORT}[sheet_id])
     for index, pin in enumerate(pins):
         y = 25.4 + index * 5.08
         label_uuid = stable_uuid(f"sheet/{sheet_id}/label/{pin['name']}")
@@ -184,7 +187,7 @@ def render_root(contract: dict, interfaces: dict[str, list[dict[str, str]]]) -> 
         x = 20.32 + column * 120.65
         y = 20.32 + row * 88.9
         width = 88.9
-        height = 69.85
+        height = 76.2 if sheet_id == "07" else 69.85
         sheet_uuid = stable_uuid(f"root/sheet/{sheet_id}")
         lines.extend([
             f"  (sheet (at {x:.2f} {y:.2f}) (size {width:.2f} {height:.2f})",

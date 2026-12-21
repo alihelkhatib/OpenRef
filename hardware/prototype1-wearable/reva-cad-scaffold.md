@@ -59,7 +59,9 @@ SW2 moved from (67, 74) to (67, 70.5) mm. Use the new centre for the
 recessed power plunger study. SW1 stays at (67, 46) mm.
 
 Sheet 07 includes local translator breakout routing. The U1 envelope moved
-0.75 mm left for fixture access. U1 and U3 still lack routing. In1.Cu
+0.75 mm left for fixture access. U1 has rear-side bypass capacitors
+and fixture pads, plus an In2.Cu V_AUDIO plane. Confirm rear component
+height and probe access with the battery removed. U3 still lacks routing. In1.Cu
 extends under U2 and the conducted port to Y=101.5 mm between X=24 and
 49 mm. In2.Cu carries distribution and signal escapes. The radio layout
 uses NumPy in KiCad Python. Check the bus lengths, layer changes and

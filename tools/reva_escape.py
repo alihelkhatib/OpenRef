@@ -5,12 +5,20 @@ import numpy as np
 
 
 class Escape:
-    def __init__(self, board, pcb):
+    def __init__(self, board, pcb, mcu=False):
         self.board, self.pcb = board, pcb
+        self.mcu = mcu
         self.layers = [pcb.F_Cu, pcb.B_Cu, pcb.In2_Cu]
         self.fixed = np.zeros((3, 720, 1020), dtype=bool)
         self.via = np.zeros(self.fixed.shape[1:], dtype=bool)
+        if not mcu:
+            # Leave translator A-side escape channels and MCU pin field free.
+            self.fixed[0,260:525,500:741] = True
+            self.via[260:525,500:741] = True
+            for y in (533,553,573,593,673,693,713):
+                self.fixed[1:,501:515,y-6:y+7] = True
         self.copper = {}
+        self.taps = {}
         for fp in board.GetFootprints():
             for p in fp.Pads():
                 if not p.GetNumber():
@@ -18,12 +26,12 @@ class Escape:
                 box = p.GetBoundingBox()
                 pos = p.GetPosition()
                 x, y = pos.x/1e5, pos.y/1e5
-                if y < 510:
+                if y < (470 if mcu else 510):
                     continue
                 w, h = box.GetWidth()/2e5, box.GetHeight()/2e5
-                self.mark(p.GetNetname(), x,y,w,h,0)
+                self.mark(p.GetNetname(), x,y,w,h,int(fp.IsFlipped()))
         for t in board.GetTracks():
-            if max(t.GetStart().y,t.GetEnd().y) < 51000000:
+            if max(t.GetStart().y,t.GetEnd().y) < (47000000 if mcu else 51000000):
                 continue
             if isinstance(t, pcb.PCB_VIA):
                 point = t.GetPosition()
@@ -66,13 +74,45 @@ class Escape:
             item.SetNet(self.board.FindNet(name))
             self.board.Add(item)
 
-    def connect(self,name,points,width):
-
+    def blocked(self,name):
         mask = self.fixed.copy()
         for net, items in self.copper.items():
             if name != net:
                 for item in items:
                     mask[item] = True
+        return mask
+
+    def returns(self,name,points):
+        mask = self.blocked(name)
+        taps = self.taps.setdefault(name,[])
+        offsets = sorted((dx*dx+dy*dy,dx,dy) for dx in range(-27,28) for dy in range(-27,28))
+        for point in points:
+            x,y,z = point
+            for _,dx,dy in offsets:
+                u,v = x+dx,y+dy
+                if self.via[u,v] or (name == "/V_AUDIO" and not (268<u<496 and 505<v<736)):
+                    continue
+                goal = u,v,z
+                path = self.search(name,point,goal,mask,local=True)
+                if path:
+                    self.draw(name,[*path,(u,v,2)],.2)
+                    taps.append((u,v))
+                    break
+            else:
+                for u,v in sorted(taps,key=lambda t:abs(t[0]-x)+abs(t[1]-y)):
+                    if abs(u-x)+abs(v-y)>65:
+                        break
+                    path = self.search(name,point,(u,v,z),mask,local=True)
+                    if path:
+                        self.draw(name,path,.2)
+                        break
+                else:
+                    raise ValueError(f"No plane escape {name} {point}")
+                if not path:
+                    raise ValueError(f"No tap {name} {point}")
+
+    def connect(self,name,points,width):
+        mask = self.blocked(name)
         connected = [points.pop(0)]
         while points:
             _,start,goal = min((abs(x-u)+abs(y-v),(x,y,z),(u,v,l))
@@ -82,12 +122,20 @@ class Escape:
             connected.append(goal)
             points.remove(goal)
 
-    def search(self,name,start,goal,mask):
+    def search(self,name,start,goal,mask,local=False):
         gx,gy,gz = goal
         if mask[gz,gx,gy] or mask[start[2],start[0],start[1]]:
             raise ValueError(f"blocked endpoint {name} goal={mask[gz,gx,gy]}")
         queue = [(0,0,start)]
         prev, cost = {}, {start:0}
+        starts = {start}
+        if self.mcu and start[0] == 507 and start[2] == 2:
+            for z in (0,1):
+                point = (*start[:2], z)
+                if not mask[z,point[0],point[1]]:
+                    heappush(queue,(0,0,point))
+                    cost[point] = 0
+                    starts.add(point)
         moves = [(1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)]
         while queue:
             _,d,a = heappop(queue)
@@ -96,20 +144,25 @@ class Escape:
             if a == goal:
                 path = [a]
                 step = None
-                while a != start:
+                while a not in starts:
                     b = prev[a]
                     delta = tuple(i-j for i,j in zip(a,b))
                     if step and delta != step:
                         path.append(a)
                     a,step = b,delta
-                return [start,*reversed(path)]
+                return [a,*reversed(path)]
             x,y,z = a
             choices = [(x+dx,y+dy,z) for dx,dy in moves]
-            if not self.via[x,y] and not mask[0,x,y] and not mask[1,x,y] and not mask[2,x,y]:
+            if not local and not self.via[x,y] and not mask[0,x,y] and not mask[1,x,y] and not mask[2,x,y]:
                 choices.extend((x,y,l) for l in range(3) if l!=z)
             for b in choices:
                 u,v,l = b
-                if not (275 <= u <= 677 and 520 <= v <= 1010) or (v>855 and u>475):
+                if local and d > 480:
+                    continue
+                if self.mcu:
+                    if not (248<=u<=605 and 470<=v<=770):
+                        continue
+                elif not (275 <= u <= 677 and 520 <= v <= 1010) or (v>855 and u>475):
                     continue
                 if mask[l,u,v]:
                     continue
@@ -122,4 +175,5 @@ class Escape:
                 prev[b], cost[b] = a,nd
                 dx,dy = abs(u-gx),abs(v-gy)
                 heappush(queue,(nd+12*max(dx,dy)+5*min(dx,dy),nd,b))
-        raise ValueError(f"No escape {len(cost)} nodes for {name} {start} to {goal}")
+        if not local:
+            raise ValueError(f"No escape {len(cost)} nodes for {name} {start} to {goal}")

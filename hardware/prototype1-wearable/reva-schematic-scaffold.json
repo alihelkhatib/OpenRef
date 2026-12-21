@@ -201,31 +201,35 @@
           "shape": "input"
         },
         {
-          "name": "AUD_CIPO",
+          "name": "AUD_CIPO_A",
           "shape": "output"
         },
         {
-          "name": "AUD_COPI",
+          "name": "AUD_COPI_A",
           "shape": "input"
         },
         {
-          "name": "AUD_CSN",
+          "name": "AUD_CSN_A",
           "shape": "input"
         },
         {
-          "name": "AUD_REQ_N",
+          "name": "AUD_REQ_N_A",
           "shape": "output"
         },
         {
-          "name": "AUD_RESET_N",
+          "name": "AUD_RESET_N_A",
           "shape": "input"
         },
         {
-          "name": "AUD_SCLK",
+          "name": "AUD_SCLK_A",
           "shape": "input"
         },
         {
-          "name": "RADIO_RESET_REQ_N",
+          "name": "GND",
+          "shape": "bidirectional"
+        },
+        {
+          "name": "RADIO_RESET_REQ_N_A",
           "shape": "output"
         },
         {
@@ -286,7 +290,15 @@
       "path": "kicad/sheets/07_processor_link_test.kicad_sch",
       "interfaces": [
         {
+          "name": "AUD_CIPO_A",
+          "shape": "input"
+        },
+        {
           "name": "AUD_CIPO_B",
+          "shape": "output"
+        },
+        {
+          "name": "AUD_COPI_A",
           "shape": "output"
         },
         {
@@ -294,7 +306,15 @@
           "shape": "input"
         },
         {
+          "name": "AUD_CSN_A",
+          "shape": "output"
+        },
+        {
           "name": "AUD_CSN_B",
+          "shape": "input"
+        },
+        {
+          "name": "AUD_REQ_N_A",
           "shape": "input"
         },
         {
@@ -302,8 +322,16 @@
           "shape": "output"
         },
         {
+          "name": "AUD_RESET_N_A",
+          "shape": "output"
+        },
+        {
           "name": "AUD_RESET_N_B",
           "shape": "input"
+        },
+        {
+          "name": "AUD_SCLK_A",
+          "shape": "output"
         },
         {
           "name": "AUD_SCLK_B",
@@ -312,6 +340,10 @@
         {
           "name": "GND",
           "shape": "bidirectional"
+        },
+        {
+          "name": "RADIO_RESET_REQ_N_A",
+          "shape": "input"
         },
         {
           "name": "RADIO_RESET_REQ_N_B",
@@ -343,7 +375,7 @@
       ]
     }
   ],
-  "open_boundary_count": 15,
+  "open_boundary_count": 7,
   "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
   "release_blockers": [
     "replace every explicit child-sheet open boundary with reviewed component-level circuitry",

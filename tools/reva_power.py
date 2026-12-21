@@ -35,9 +35,13 @@ def net_path(name):
     return ("/" if name in SHARED else "/01_pack_entry/") + name
 PAD = "TestPoint:TestPoint_Pad_D1.0mm"
 if __package__:
-    from . import reva_regulators, reva_radio
+    from . import reva_regulators, reva_radio, reva_mcu
 else:
-    import reva_regulators, reva_radio
+    import reva_regulators, reva_radio, reva_mcu
+AUDIO_BUS = {n+"_A" for n in reva_radio.B}
+SHARED.update(AUDIO_BUS)
+CAPTURED["04"] = AUDIO_BUS | {G, "V_AUDIO"}
+CAPTURED["07"].update(AUDIO_BUS)
 RADIO_BUS = {n+"_B" for n in reva_radio.B}
 SHARED.update(RADIO_BUS | {reva_radio.RF})
 CAPTURED["03"] = RADIO_BUS | {G, "V_RADIO", "RADIO_RESET_N", "HAPTIC_EN", reva_radio.RF}
