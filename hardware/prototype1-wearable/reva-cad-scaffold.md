@@ -90,6 +90,13 @@ covers the uniform line. Verify the fabricated width with the board
 house and measure the assembled U.FL and resistor launch. Keep the
 eventual antenna matching network on an exclusive selection path.
 [JLCPCB calculation parameters](https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator)
+Reproduce the calculation with `python tools/model_reva_rf_feed.py`
+in an environment with NumPy and SciPy.
+
+The haptic test branch stays at the right edge below SW1. Route HAPTIC_EN
+from the radio to U11 and keep In1.Cu as the return reference. U10, R603,
+D601 and TP602/603 form the switched load path. Locate the actuator and
+its cable using the final enclosure mockup.
 U7 and U9 have ground stitching outside the exposed pads. Review the stack,
 return continuity and signal integrity before any high-speed test. U6 selects
 grounded mute or the U3 DAC output through the series resistors.

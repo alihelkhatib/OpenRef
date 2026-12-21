@@ -130,7 +130,17 @@ powered-off isolation, rail feedback and automatic mute control are still
 open. Use a dummy earpiece load and verify mute and gain before headset
 testing. [TAC5111 datasheet](https://www.ti.com/lit/ds/symlink/tac5111.pdf)
 
-KiCad ERC reports six `label_dangling` errors. Those errors are the executable
+Sheet 06 routes HAPTIC_EN through U11 from V_RADIO to the switched input
+supply domain. R602 and R601 hold the input and switch command low.
+U10 switches VSYS_SWITCHED through removable link R603 to TP602. D601
+provides the flyback path to TP603 ground. The fixture output follows the
+switched supply voltage. Use a current-limited resistive load first, then
+verify flyback and inrush with a rated actuator. The actuator voltage,
+enclosure mount and vibration performance need physical validation.
+[TXU0101 datasheet](https://www.ti.com/lit/ds/symlink/txu0101.pdf)
+[TPS22919 datasheet](https://www.ti.com/lit/ds/symlink/tps22919.pdf)
+
+KiCad ERC reports three `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 

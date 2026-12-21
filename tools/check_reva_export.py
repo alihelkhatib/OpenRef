@@ -7,6 +7,7 @@ from reva_headset import PARTS as AUDIO, net_path as audio_path
 import reva_link
 import reva_radio
 import reva_mcu
+import reva_haptic
 import reva_codec
 AUDIO = AUDIO | reva_codec.PARTS
 
@@ -14,10 +15,12 @@ AUDIO = AUDIO | reva_codec.PARTS
 def check(path):
     expected = {}
     radio = reva_radio.PARTS | reva_radio.PORT | reva_radio.RESET
-    for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO | reva_link.PARTS | radio | reva_mcu.PARTS).items():
+    for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO | reva_link.PARTS | radio | reva_mcu.PARTS | reva_haptic.PARTS).items():
         for pin, name in enumerate(part[2], 1):
             if name:
-                if ref in reva_mcu.PARTS:
+                if ref in reva_haptic.PARTS:
+                    expected[ref, str(pin)] = reva_haptic.net_path(name)
+                elif ref in reva_mcu.PARTS:
                     expected[ref, str(pin)] = reva_mcu.net_path(name)
                 elif ref in radio:
                     expected[ref, str(pin)] = reva_radio.net_path(name)

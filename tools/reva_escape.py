@@ -5,15 +5,16 @@ import numpy as np
 
 
 class Escape:
-    def __init__(self, board, pcb, mcu=False, codec=False):
+    def __init__(self, board, pcb, mcu=False, codec=False, haptic=False):
         self.board, self.pcb = board, pcb
         self.mcu = mcu
         self.codec = codec
-        min_y = 220 if codec else 470 if mcu else 510
+        self.haptic = haptic
+        min_y = 220 if codec or haptic else 470 if mcu else 510
         self.layers = [pcb.F_Cu, pcb.B_Cu, pcb.In2_Cu]
         self.fixed = np.zeros((3, 720, 1020), dtype=bool)
         self.via = np.zeros(self.fixed.shape[1:], dtype=bool)
-        if not mcu and not codec:
+        if not (mcu or codec or haptic):
             # Leave translator A-side escape channels and MCU pin field free.
             self.fixed[0,260:525,500:741] = True
             self.via[260:525,500:741] = True
@@ -161,7 +162,10 @@ class Escape:
                 u,v,l = b
                 if local and d > 480:
                     continue
-                if self.codec:
+                if self.haptic:
+                    if not (275<=u<=707 and 480<=v<=1010) or v>850 and u>483:
+                        continue
+                elif self.codec:
                     if not (475<=u<=698 and 225<=v<=495):
                         continue
                 elif self.mcu:

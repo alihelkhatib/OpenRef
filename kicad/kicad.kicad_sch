@@ -17,14 +17,6 @@
 		(uuid "180c4b48-12dc-5fe1-ad2f-d9673f607777")
 	)
 	(no_connect
-		(at 140.97 121.92)
-		(uuid "34f7467c-680b-5a7b-8f98-dba74797161e")
-	)
-	(no_connect
-		(at 140.97 116.84)
-		(uuid "4e7f4ea9-479c-5710-87b4-1aa9ae608447")
-	)
-	(no_connect
 		(at 20.32 294.64)
 		(uuid "55ce5221-d347-5411-ad7e-a2c8f432f34b")
 	)
@@ -51,10 +43,6 @@
 	(no_connect
 		(at 109.22 132.08)
 		(uuid "b346a50f-5d2b-5750-bac8-390b5c873889")
-	)
-	(no_connect
-		(at 109.22 231.14)
-		(uuid "c9331565-3201-5015-9b33-4893c264b632")
 	)
 	(no_connect
 		(at 109.22 121.92)
@@ -178,6 +166,16 @@
 		)
 		(uuid "2f1118f2-b5da-5f07-8b9a-c9a4a874cdc1")
 	)
+	(label "VSYS_SWITCHED"
+		(at 140.97 121.92 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "34f7467c-680b-5a7b-8f98-dba74797161e")
+	)
 	(label "SHIP_KILL_N"
 		(at 20.32 33.02 0)
 		(effects
@@ -217,6 +215,16 @@
 			(justify left bottom)
 		)
 		(uuid "3c988131-8c18-5c47-86d7-2767761ea5bc")
+	)
+	(label "V_RADIO"
+		(at 140.97 127 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ca9860e-2715-5670-a08f-cfaf18920bc5")
 	)
 	(label "SYSTEM_EN"
 		(at 20.32 38.1 0)
@@ -267,6 +275,16 @@
 			(justify left bottom)
 		)
 		(uuid "4b897c77-aa84-54ff-a3a4-83b971950574")
+	)
+	(label "HAPTIC_EN"
+		(at 140.97 116.84 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "4e7f4ea9-479c-5710-87b4-1aa9ae608447")
 	)
 	(label "V_CODEC"
 		(at 109.22 157.48 0)
@@ -568,6 +586,16 @@
 		)
 		(uuid "c7de3ba9-570b-5073-8ef4-8982b0df043a")
 	)
+	(label "HAPTIC_EN"
+		(at 109.22 231.14 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9331565-3201-5015-9b33-4893c264b632")
+	)
 	(label "SHIP_INT_N"
 		(at 20.32 116.84 0)
 		(effects
@@ -762,6 +790,15 @@
 		(pin "V_HAPTIC" bidirectional
 			(at 229.87 127 0)
 			(uuid "3d153efb-e65d-54ac-9a19-f441c9c6550d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "V_RADIO" input
+			(at 140.97 127 180)
+			(uuid "17fd2da5-8049-59c0-bab5-ecc7ed8f343e")
 			(effects
 				(font
 					(size 1.27 1.27)

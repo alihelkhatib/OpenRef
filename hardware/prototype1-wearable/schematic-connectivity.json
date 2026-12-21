@@ -13,7 +13,7 @@
     {"id": "RADIO_REG", "sheet": "02", "role": "radio-domain regulator with enable", "selection": "evaluation_selected_not_qualified", "mpn": "TPS63900DSKR"},
     {"id": "AUDIO_REG", "sheet": "02", "role": "audio-domain regulator with enable and power good", "selection": "evaluation_selected_not_qualified", "mpn": "TPS63070RNMR"},
     {"id": "CODEC_REG", "sheet": "02", "role": "independent codec-domain regulator with enable", "selection": "evaluation_selected_not_qualified", "mpn": "TPS63900DSKR"},
-    {"id": "HAPTIC_SWITCH", "sheet": "06", "role": "switched haptic supply and flyback/transient containment", "selection": "pending", "design_input_ids": ["DI-005"]},
+    {"id": "HAPTIC_SWITCH", "sheet": "06", "role": "switched haptic supply and flyback/transient containment", "selection": "evaluation_selected_not_qualified", "mpn": "TPS22919DCKR", "design_input_ids": ["DI-005"]},
     {"id": "FGM230", "sheet": "03", "role": "FGM230SB27HGN3 radio and network processor", "selection": "selected"},
     {"id": "RADIO_DEBUG", "sheet": "03", "role": "fixture SWD, reset and diagnostic UART", "selection": "interface_selected"},
     {"id": "AUDIO_PROCESSOR", "sheet": "04", "role": "LC3, mixing and audio I/O processor", "selection": "evaluation_selected_not_qualified", "mpn": "STM32H563ZIT6"},
@@ -36,7 +36,7 @@
     {"net": "VSYS_BLOCKED", "source": "INPUT_PROTECTION", "sinks": ["SYSTEM_SWITCH", "ALWAYS_ON"], "current_link": true, "test_point": true},
     {"net": "V_ALWAYS_ON", "source": "INPUT_PROTECTION", "sinks": ["ALWAYS_ON"], "current_link": true, "test_point": true},
     {"net": "VSYS_SWITCHED", "source": "SYSTEM_SWITCH", "sinks": ["RADIO_REG", "AUDIO_REG", "CODEC_REG", "HAPTIC_SWITCH"], "current_link": true, "test_point": true},
-    {"net": "V_RADIO", "source": "RADIO_REG", "sinks": ["FGM230", "RADIO_DEBUG", "LINK_ISOLATION"], "enable": "RADIO_EN", "power_good": "RADIO_PG", "current_link": true, "test_point": true},
+    {"net": "V_RADIO", "source": "RADIO_REG", "sinks": ["FGM230", "RADIO_DEBUG", "LINK_ISOLATION", "HAPTIC_SWITCH"], "enable": "RADIO_EN", "power_good": "RADIO_PG", "current_link": true, "test_point": true},
     {"net": "V_AUDIO", "source": "AUDIO_REG", "sinks": ["AUDIO_PROCESSOR", "AUDIO_DEBUG", "LINK_ISOLATION"], "enable": "AUDIO_EN", "power_good": "AUDIO_PG", "current_link": true, "test_point": true},
     {"net": "V_CODEC", "source": "CODEC_REG", "sinks": ["CODEC", "MIC_BIAS_SENSE", "OUTPUT_LIMIT_MUTE"], "enable": "CODEC_EN", "power_good": "CODEC_PG", "current_link": true, "test_point": true},
     {"net": "V_HAPTIC", "source": "HAPTIC_SWITCH", "sinks": ["CONTROLS_STATUS"], "enable": "HAPTIC_EN", "current_link": true, "test_point": true}

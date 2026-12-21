@@ -10,7 +10,7 @@
     },
     "schematic_connectivity": {
       "path": "hardware/prototype1-wearable/schematic-connectivity.json",
-      "sha256": "ba8ec37ceeb97de48acafe8dcefb2a26703e8a91a6880817a0b72911bc80bc3b"
+      "sha256": "32c86b7e86bdcf1fbf6937aa4e73bd03006012742940851ea9085b6fc353c234"
     }
   },
   "sheets": [
@@ -281,6 +281,10 @@
         {
           "name": "V_HAPTIC",
           "shape": "bidirectional"
+        },
+        {
+          "name": "V_RADIO",
+          "shape": "input"
         }
       ]
     },
@@ -375,7 +379,7 @@
       ]
     }
   ],
-  "open_boundary_count": 6,
+  "open_boundary_count": 3,
   "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
   "release_blockers": [
     "replace every explicit child-sheet open boundary with reviewed component-level circuitry",

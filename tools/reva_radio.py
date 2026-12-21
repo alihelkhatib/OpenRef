@@ -58,7 +58,7 @@ PORT = {
 
 
 def net_path(name):
-    if name in (G, V, RF, "RADIO_RESET_N") or name.endswith("_B"):
+    if name in (G, V, RF, "RADIO_RESET_N", "HAPTIC_EN") or name.endswith("_B"):
         return "/" + name
     return ("/08_rf_boundary/" if name == "RF_TEST" else "/03_radio_processor/") + name
 

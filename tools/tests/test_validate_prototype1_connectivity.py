@@ -51,9 +51,9 @@ def test_always_on_domain_cannot_be_downstream_of_system_switch() -> None:
 def test_pending_block_requires_named_design_input() -> None:
     graph, contract, allocation = inputs()
     graph = copy.deepcopy(graph)
-    del next(block for block in graph["blocks"] if block["id"] == "HAPTIC_SWITCH")["design_input_ids"]
+    del next(block for block in graph["blocks"] if block["id"] == "CONTROLS_STATUS")["design_input_ids"]
     errors = validate_connectivity(graph, contract, allocation)
-    assert any("HAPTIC_SWITCH lacks named design-input IDs" in error for error in errors)
+    assert any("CONTROLS_STATUS lacks named design-input IDs" in error for error in errors)
 
 
 def test_ship_switch_must_remain_ahead_of_active_efuse() -> None:

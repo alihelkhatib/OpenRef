@@ -110,6 +110,7 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
         shape = interfaces["03"].pop(signal)
         interfaces["03"][signal+"_B"] = shape
         interfaces["07"][signal+"_B"] = "output" if shape == "input" else "input"
+
     interfaces["03"]["RF_50OHM"] = "bidirectional"
     interfaces["08"]["RF_50OHM"] = "bidirectional"
     for sheet_id in ("01", "02", "03", "04", "05", "06", "07", "08"):
@@ -126,10 +127,10 @@ def build_interfaces(contract: dict, connectivity: dict) -> dict[str, list[dict[
 
 if __package__:
     from .reva_link import PARTS as LINK
-    from .reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio, reva_mcu
+    from .reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio, reva_mcu, reva_haptic
 else:
     from reva_link import PARTS as LINK
-    from reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio, reva_mcu
+    from reva_power import PARTS, CAPTURED, CONTROLS, SHARED, SUPERVISOR, reva_radio, reva_mcu, reva_haptic
 
 
 def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[str, str]]) -> str:
@@ -145,7 +146,7 @@ def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[s
         if sheet_id == "05":
             schematic(lines, path)
         else:
-            schematic(lines, path, {"01": PARTS, "02": SUPERVISOR | reva_radio.RESET, "06": CONTROLS, "07": LINK,
+            schematic(lines, path, {"01": PARTS, "02": SUPERVISOR | reva_radio.RESET, "06": CONTROLS | reva_haptic.PARTS, "07": LINK,
                                     "04": reva_mcu.PARTS, "03": reva_radio.PARTS, "08": reva_radio.PORT}[sheet_id])
     for index, pin in enumerate(pins):
         y = 25.4 + index * 5.08

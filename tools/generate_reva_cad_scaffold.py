@@ -171,6 +171,8 @@ def generate() -> None:
     import reva_codec
     from reva_headset import net_path as audio_net_path
     reva_codec.place(board, add_footprint, pcbnew, audio_net_path)
+    import reva_haptic
+    reva_haptic.place(board, add_footprint, pcbnew)
     text(board, "NOT ROUTED - NOT FOR FABRICATION", 39, 85, size=.85)
     text(board, "TOP / HEADSET", 40, 21.5, pcbnew.Dwgs_User, 0.8)
     text(board, "BOTTOM / ANTENNA", 38, 104.5, pcbnew.Dwgs_User, 0.8)
@@ -178,7 +180,7 @@ def generate() -> None:
     from generate_reva_schematic_scaffold import stable_uuid, PARTS, SUPERVISOR, CONTROLS, LINK
     from reva_headset import PARTS as headset, uid
     for sheet, group in (("01", PARTS), ("02", SUPERVISOR | reva_radio.RESET), ("05", headset | reva_codec.PARTS),
-                         ("06", CONTROLS), ("07", LINK), ("03", reva_radio.PARTS),
+                         ("06", CONTROLS | reva_haptic.PARTS), ("07", LINK), ("03", reva_radio.PARTS),
                          ("08", reva_radio.PORT), ("04", reva_mcu.PARTS)):
         for ref, (_, library_id, signals, *_) in group.items():
             fp = board.FindFootprintByReference(ref)
