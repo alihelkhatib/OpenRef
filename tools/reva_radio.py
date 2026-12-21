@@ -44,6 +44,11 @@ def module_pin(n):
 
 PARTS = {"U2": ("FGM230SB27HGN3", "OpenRef-FGM230SB:FGM230SB27HGN3",
                 tuple(module_pin(n) for n in range(1,49)), 35, 94, 0), **PARTS}
+RESET = {
+    "U205": ("TPS3840DL30DBVR", "Package_TO_SOT_SMD:SOT-23-5",
+             ("RADIO_RESET_N",V,G,None,None), 41.4, 99, 0),
+    "C205": ("100n","Capacitor_SMD:C_0402_1005Metric",(V,G),43,96.4,0),
+}
 PORT = {
     "R801": ("0R_RF", R, (RF, "RF_TEST"), 30, 95.5, 180),
     "J801": ("CONDUCTED", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
@@ -52,7 +57,7 @@ PORT = {
 
 
 def net_path(name):
-    if name in (G, V, RF) or name.endswith("_B"):
+    if name in (G, V, RF, "RADIO_RESET_N") or name.endswith("_B"):
         return "/" + name
     return ("/08_rf_boundary/" if name == "RF_TEST" else "/03_radio_processor/") + name
 
@@ -60,7 +65,7 @@ def net_path(name):
 def place(board, add, pcb):
     from reva_escape import Escape
     groups = {}
-    for ref, (value, lib, names, x, y, rot) in (PARTS | PORT).items():
+    for ref, (value, lib, names, x, y, rot) in (PARTS | RESET | PORT).items():
         fp = board.FindFootprintByReference(ref) if ref == "U2" else add(
             board, ref, value, *lib.split(":"), x, y, rotation=rot)
         fp.Reference().SetVisible(False)
@@ -88,12 +93,13 @@ def place(board, add, pcb):
         (354,936,363,936),(354,944,363,944),
         (265,940,265,930),(265,970,265,980),
         (414,918,424,918),(414,938,424,938),(438,940,438,950),
-        (294,934,286,934),(297,981,288,981)]:
+        (294,934,286,934),(297,981,288,981),
+        (435,964,435,956),(403,1000,403,1009)]:
         route.draw("/GND", [(x,y,0),(tx,ty,0),(tx,ty,1)], .2)
     launch = {"AUD_COPI_B": (365,870,2), "AUD_SCLK_B": (304,890,2)}
     for name, goal in launch.items():
         route.draw(net_path(name), [groups[name][0], (*goal[:2],0), goal], .16)
-    for name in dict.fromkeys(["CLK_SOURCE", "COPI_SOURCE", "AUD_REQ_N_B", "AUD_CSN_B", *groups]):
+    for name in dict.fromkeys(["CLK_SOURCE", "COPI_SOURCE", "RADIO_SCHEDULE_MARKER", "AUD_REQ_N_B", "AUD_CSN_B", *groups]):
         if name not in (G, RF, "RF_TEST") and name in groups:
             route.connect(net_path(name), groups[name].copy(), .25 if name == V else .16)
     route.connect("/V_RADIO", [(395,918,0),(543,825,1)], .25)

@@ -44,6 +44,8 @@ CAPTURED["04"] = AUDIO_BUS | {G, "V_AUDIO"}
 CAPTURED["07"].update(AUDIO_BUS)
 RADIO_BUS = {n+"_B" for n in reva_radio.B}
 SHARED.update(RADIO_BUS | {reva_radio.RF})
+SHARED.add("RADIO_RESET_N")
+CAPTURED["02"].add("RADIO_RESET_N")
 CAPTURED["03"] = RADIO_BUS | {G, "V_RADIO", "RADIO_RESET_N", "HAPTIC_EN", reva_radio.RF}
 CAPTURED["07"].update(RADIO_BUS)
 CAPTURED["08"] = {G, reva_radio.RF}

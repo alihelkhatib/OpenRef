@@ -127,7 +127,7 @@ class Escape:
     def search(self,name,start,goal,mask,local=False):
         gx,gy,gz = goal
         if mask[gz,gx,gy] or mask[start[2],start[0],start[1]]:
-            raise ValueError(f"blocked endpoint {name} goal={mask[gz,gx,gy]}")
+            raise ValueError(f"blocked endpoint {name} {start} to {goal} goal={mask[gz,gx,gy]}")
         queue = [(0,0,start)]
         prev, cost = {}, {start:0}
         starts = {start}

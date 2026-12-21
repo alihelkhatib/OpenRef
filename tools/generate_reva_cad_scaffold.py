@@ -157,7 +157,7 @@ def generate() -> None:
 
     from generate_reva_schematic_scaffold import stable_uuid, PARTS, SUPERVISOR, CONTROLS, LINK
     from reva_headset import PARTS as headset, uid
-    for sheet, group in (("01", PARTS), ("02", SUPERVISOR), ("05", headset | reva_codec.PARTS),
+    for sheet, group in (("01", PARTS), ("02", SUPERVISOR | reva_radio.RESET), ("05", headset | reva_codec.PARTS),
                          ("06", CONTROLS), ("07", LINK), ("03", reva_radio.PARTS),
                          ("08", reva_radio.PORT), ("04", reva_mcu.PARTS)):
         for ref, (_, library_id, signals, *_) in group.items():

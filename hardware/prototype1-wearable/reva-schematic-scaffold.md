@@ -104,8 +104,12 @@ passive blocks, so compare direction and safe state independently.
 | TP307–310 | PTI frame, PTI data, V_RADIO, ground |
 | TP311–313 | Haptic enable, TX start, schedule marker |
 
-R308 holds RESETn low. Verify the external reset driver and remove the hold
-link before debug. Never drive RESETn high from the fixture. Sheet 08
+R308 holds RESETn low for assembly. U205 monitors V_RADIO and drives
+RESETn low on undervoltage. Its open-drain output releases to the module's
+internal pull-up. With RF inhibited, remove R308 and scope TP301 and
+TP309 through startup, a supply dip and shutdown. Never drive RESETn high
+from the fixture. [TPS3840 datasheet](https://www.ti.com/lit/ds/symlink/tps3840.pdf)
+Sheet 08
 provides a conducted connector only. Maintain RF inhibit for digital testing.
 
 Sheet 04 routes U1 power, debug and the isolated A side of the link.
@@ -127,7 +131,7 @@ powered-off isolation, rail feedback and automatic mute control are still
 open. Use a dummy earpiece load and verify mute and gain before headset
 testing. [TAC5111 datasheet](https://www.ti.com/lit/ds/symlink/tac5111.pdf)
 
-KiCad ERC reports seven `label_dangling` errors. Those errors are the executable
+KiCad ERC reports six `label_dangling` errors. Those errors are the executable
 work list, not waivers and not a passing ERC result. Any other ERC class is an
 unexpected regression.
 

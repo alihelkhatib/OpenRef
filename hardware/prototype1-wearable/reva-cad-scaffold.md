@@ -72,7 +72,7 @@ extends under U2 and the conducted port to Y=101.5 mm between X=24 and
 uses NumPy in KiCad Python. Check the bus lengths, layer changes and
 return continuity before setting SPI speed. Check the placement of vias
 under U2 with the assembly house. Keep R308 fitted to hold reset until
-the reset network and fixture are reviewed.
+the fixture is reviewed. U205 and C205 sit near U2 and monitor V_RADIO.
 
 J801 is the only RF destination. R801 disconnects the conducted port.
 The provisional 0.20 mm feed has no established impedance. Recalculate

@@ -13,7 +13,7 @@ AUDIO = AUDIO | reva_codec.PARTS
 
 def check(path):
     expected = {}
-    radio = reva_radio.PARTS | reva_radio.PORT
+    radio = reva_radio.PARTS | reva_radio.PORT | reva_radio.RESET
     for ref, part in (PARTS | SUPERVISOR | CONTROLS | AUDIO | reva_link.PARTS | radio | reva_mcu.PARTS).items():
         for pin, name in enumerate(part[2], 1):
             if name:

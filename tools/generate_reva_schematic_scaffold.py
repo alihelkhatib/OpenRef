@@ -145,7 +145,7 @@ def render_child(sheet: dict, root_uuid: str, sheet_uuid: str, pins: list[dict[s
         if sheet_id == "05":
             schematic(lines, path)
         else:
-            schematic(lines, path, {"01": PARTS, "02": SUPERVISOR, "06": CONTROLS, "07": LINK,
+            schematic(lines, path, {"01": PARTS, "02": SUPERVISOR | reva_radio.RESET, "06": CONTROLS, "07": LINK,
                                     "04": reva_mcu.PARTS, "03": reva_radio.PARTS, "08": reva_radio.PORT}[sheet_id])
     for index, pin in enumerate(pins):
         y = 25.4 + index * 5.08

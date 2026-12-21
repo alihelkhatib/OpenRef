@@ -6,7 +6,7 @@
   "source_contracts": {
     "electrical_interface_contract": {
       "path": "hardware/prototype1-wearable/electrical-interface-contract.json",
-      "sha256": "241682dfafeb25f916fb77b342e0b5d278e830920f712aa1c3e92525bf0f91b2"
+      "sha256": "1885617bc62696e60cb22ef18a8099a8a9289d772cb6f89be78929efc86d0fe3"
     },
     "schematic_connectivity": {
       "path": "hardware/prototype1-wearable/schematic-connectivity.json",
@@ -375,7 +375,7 @@
       ]
     }
   ],
-  "open_boundary_count": 7,
+  "open_boundary_count": 6,
   "erc_policy": "Each child hierarchical label remains explicitly open until its owning circuit is captured; any other ERC class is unexpected.",
   "release_blockers": [
     "replace every explicit child-sheet open boundary with reviewed component-level circuitry",

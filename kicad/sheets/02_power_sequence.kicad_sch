@@ -6418,12 +6418,16 @@
 		(uuid "005b612d-2f04-5e37-8cc2-f0787c99dc76")
 	)
 	(no_connect
-		(at 35.56 45.72)
-		(uuid "3c193ffa-2a60-5f70-a3ba-0a326436dac0")
+		(at 281.94 373.38)
+		(uuid "0ec845e7-160c-5de5-a12e-03393c5b9368")
 	)
 	(no_connect
 		(at 281.94 322.58)
 		(uuid "46e642ed-5f0b-54d0-8893-d2039ffce80d")
+	)
+	(no_connect
+		(at 281.94 375.92)
+		(uuid "512d90fe-7200-5e49-b816-2d821281be74")
 	)
 	(no_connect
 		(at 347.98 162.56)
@@ -6921,6 +6925,16 @@
 		)
 		(uuid "37fe77b3-e83c-56fc-9ae5-434f42a33a48")
 	)
+	(label "RADIO_RESET_N"
+		(at 35.56 45.72 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "3c193ffa-2a60-5f70-a3ba-0a326436dac0")
+	)
 	(label "AUDIO_FB"
 		(at 347.98 195.58 180)
 		(effects
@@ -6950,6 +6964,16 @@
 			(justify right bottom)
 		)
 		(uuid "4157e35a-9db5-57a8-93ab-3ebd3e5d0c98")
+	)
+	(label "V_RADIO"
+		(at 347.98 365.76 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "41ba38a7-bc37-5328-9dcb-380401b2827f")
 	)
 	(label "GND"
 		(at 480.06 281.94 180)
@@ -7120,6 +7144,16 @@
 			(justify right bottom)
 		)
 		(uuid "59b729a6-c3cd-517d-9342-cdfa522233a1")
+	)
+	(label "RADIO_RESET_N"
+		(at 281.94 365.76 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "5a1c35b6-96a7-5c5d-b3ae-fa98f4bcbdc5")
 	)
 	(label "AUDIO_EN"
 		(at 149.86 236.22 180)
@@ -7552,6 +7586,16 @@
 		(uuid "a6bc927e-6c52-5b9c-b685-73c85fe1ccc5")
 	)
 	(label "GND"
+		(at 281.94 370.84 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "a87bf74f-f9d5-5088-a1fe-58c9d6162f2f")
+	)
+	(label "GND"
 		(at 414.02 109.22 180)
 		(effects
 			(font
@@ -7841,6 +7885,16 @@
 		)
 		(uuid "d8e3533c-a838-580b-9e8c-4b9f822ac841")
 	)
+	(label "V_RADIO"
+		(at 281.94 368.3 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "ddaddf0e-8394-5bb3-a32d-d433979c8463")
+	)
 	(label "V_ALWAYS_ON"
 		(at 347.98 289.56 180)
 		(effects
@@ -8040,6 +8094,16 @@
 			(justify right bottom)
 		)
 		(uuid "fa6fecee-ccb9-58e1-8cd8-3c171f78eb80")
+	)
+	(label "GND"
+		(at 347.98 368.3 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "fc69baf5-b032-53e8-a2f0-7d19dcd34a64")
 	)
 	(label "RADIO_LX1"
 		(at 281.94 106.68 180)
@@ -11578,6 +11642,92 @@
 		)
 	)
 	(symbol
+		(lib_id "OpenRef:Port5")
+		(at 287.02 365.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cfa70a35-eae1-5fcf-a42e-dd0890d81ea9")
+		(property "Reference" "U205"
+			(at 287.02 363.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "TPS3840DL30DBVR"
+			(at 297.18 365.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 287.02 365.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 287.02 365.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 287.02 365.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "11f7da88-065a-5825-80ca-8b11b4434199")
+		)
+		(pin "2"
+			(uuid "d80871e2-246a-59b0-8b04-728298cd8424")
+		)
+		(pin "3"
+			(uuid "a2025268-27b7-50ac-a362-a3e1f5534b1e")
+		)
+		(pin "4"
+			(uuid "f797e0bc-af0b-5129-86bf-50ee721d6124")
+		)
+		(pin "5"
+			(uuid "31cb8e5a-984d-5332-8cc3-06aeeb8ee19b")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
+					(reference "U205")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "OpenRef:Port1")
 		(at 88.9 106.68 0)
 		(unit 1)
@@ -12298,6 +12448,83 @@
 			(project "kicad"
 				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
 					(reference "R283")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenRef:Port2")
+		(at 353.06 365.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fe97413e-6587-59b4-acdf-943c247e8703")
+		(property "Reference" "C205"
+			(at 353.06 363.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 363.22 365.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 353.06 365.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 353.06 365.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 353.06 365.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9d961eaf-29fd-59c2-8769-1c6b2a5d7897")
+		)
+		(pin "2"
+			(uuid "da6fff6a-9aeb-5f6a-bfff-8d41b6a765b8")
+		)
+		(instances
+			(project "kicad"
+				(path "/033cd83d-6ee3-5306-aa30-cecb72b91fbf/73129262-725f-55ce-b122-dedef9b4021e"
+					(reference "C205")
 					(unit 1)
 				)
 			)

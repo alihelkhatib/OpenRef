@@ -13,10 +13,6 @@
 	)
 	(lib_symbols)
 	(no_connect
-		(at 109.22 137.16)
-		(uuid "13f7ec87-a15c-59f2-9ed2-f5b8397ce0cf")
-	)
-	(no_connect
 		(at 229.87 127)
 		(uuid "180c4b48-12dc-5fe1-ad2f-d9673f607777")
 	)
@@ -65,10 +61,6 @@
 		(uuid "dec73802-a709-5ea7-9255-bf37b2dd6018")
 	)
 	(no_connect
-		(at 20.32 220.98)
-		(uuid "ed2460a3-3651-53e5-b270-8cad2c00fe14")
-	)
-	(no_connect
 		(at 109.22 43.18)
 		(uuid "f1907fd4-6991-5b1e-822a-50a7379843ab")
 	)
@@ -95,6 +87,16 @@
 			(justify left bottom)
 		)
 		(uuid "0b75cf78-3590-5132-b59b-e9ed46b0bf32")
+	)
+	(label "RADIO_RESET_N"
+		(at 109.22 137.16 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "13f7ec87-a15c-59f2-9ed2-f5b8397ce0cf")
 	)
 	(label "AUD_CIPO_B"
 		(at 229.87 205.74 0)
@@ -625,6 +627,16 @@
 			(justify left bottom)
 		)
 		(uuid "eaf9b982-590d-5b50-8937-27d03a18a842")
+	)
+	(label "RADIO_RESET_N"
+		(at 20.32 220.98 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed2460a3-3651-53e5-b270-8cad2c00fe14")
 	)
 	(label "RADIO_RESET_REQ_N_A"
 		(at 109.22 309.88 0)
