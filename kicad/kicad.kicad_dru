@@ -1,0 +1,9 @@
+(version 1)
+
+(rule "50 ohm conducted feed width"
+  (condition "A.Type == 'Track' && (A.NetName == '/RF_50OHM' || A.NetName == '/08_rf_boundary/RF_TEST')")
+  (constraint track_width (min 0.16mm) (opt 0.16mm) (max 0.16mm)))
+
+(rule "50 ohm feed stays on front copper"
+  (condition "(A.NetName == '/RF_50OHM' || A.NetName == '/08_rf_boundary/RF_TEST') && (A.Type == 'Via' || (A.Type == 'Track' && !A.existsOnLayer('F.Cu')))")
+  (constraint disallow via track))

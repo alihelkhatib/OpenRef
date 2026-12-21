@@ -36,6 +36,22 @@
 		(45 "User.4" user)
 	)
 	(setup
+		(stackup
+			(layer "F.SilkS" (type "Top Silk Screen"))
+			(layer "F.Paste" (type "Top Solder Paste"))
+			(layer "F.Mask" (type "Top Solder Mask") (thickness 0.03048) (epsilon_r 3.8))
+			(layer "F.Cu" (type "copper") (thickness 0.035))
+			(layer "dielectric 1" (type "prepreg") (thickness 0.0994) (material "3313") (epsilon_r 4.1))
+			(layer "In1.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 2" (type "core") (thickness 1.265) (material "FR4") (epsilon_r 4.6))
+			(layer "In2.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 3" (type "prepreg") (thickness 0.0994) (material "3313") (epsilon_r 4.1))
+			(layer "B.Cu" (type "copper") (thickness 0.035))
+			(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.03048) (epsilon_r 3.8))
+			(layer "B.Paste" (type "Bottom Solder Paste"))
+			(layer "B.SilkS" (type "Bottom Silk Screen"))
+			(dielectric_constraints yes)
+		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
@@ -54594,7 +54610,7 @@
 	(segment
 		(start 32.1 95.5)
 		(end 30.5 95.5)
-		(width 0.2)
+		(width 0.16)
 		(layer "F.Cu")
 		(net "/RF_50OHM")
 		(uuid "c43382c8-0124-4e5e-bf87-9c53bbd8616f")
@@ -55290,7 +55306,7 @@
 	(segment
 		(start 29.5 95.5)
 		(end 28 95.5)
-		(width 0.2)
+		(width 0.16)
 		(layer "F.Cu")
 		(net "/08_rf_boundary/RF_TEST")
 		(uuid "9030cac9-15da-4cc0-ac66-4d01513c57db")

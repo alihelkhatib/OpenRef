@@ -8,6 +8,12 @@
     "height": 86,
     "provisional": true
   },
+  "bench_stackup": {
+    "id": "JLC04161H-3313",
+    "reference": "https://jlcpcb.com/impedance",
+    "nominal_thickness_mm": 1.6,
+    "rf_reference_layer": "In1.Cu"
+  },
   "source_contracts": [
     "OR-HW-005",
     "OR-HW-006",
@@ -31,7 +37,7 @@
   "release_blockers": [
     "complete reviewed eight-sheet schematic and import its connectivity",
     "vendor-reference passives, magnetics, clocks, and decoupling",
-    "verified TPS63070 RNM package land pattern (not substituted in this scaffold)",
+    "TPS63070 RNM package assembly and stencil review",
     "approved battery interconnect and measured pack envelope",
     "approved headset connector PCB/panel interface and strain relief",
     "selected antenna, match, exact keepout, and body-worn placement evidence",

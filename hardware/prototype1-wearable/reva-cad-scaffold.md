@@ -74,11 +74,22 @@ return continuity before setting SPI speed. Check the placement of vias
 under U2 with the assembly house. Keep R308 fitted to hold reset until
 the fixture is reviewed. U205 and C205 sit near U2 and monitor V_RADIO.
 
-J801 is the only RF destination. R801 disconnects the conducted port.
-The provisional 0.20 mm feed has no established impedance. Recalculate
-it for the selected stackup and inspect launch, loss and return path
-before any RF testing. No antenna path, matching values or radiated
-operation are approved. The eventual antenna needs an exclusive selector.
+J801 is the conducted RF destination. R801 disconnects the port. Both
+segments are straight 0.16 mm F.Cu microstrip over the In1.Cu ground plane.
+The KiCad rules enforce width, layer and absence of signal vias.
+
+The bench board uses JLC04161H-3313 at nominal 1.6 mm, with 35 µm outer
+copper, 15.2 µm inner copper, 99.4 µm 3313 prepreg above and below the
+core, and a 1.265 mm core. Preserve that build in the fabrication request.
+[Published JLCPCB stackup](https://jlcpcb.com/impedance)
+
+A 2D electrostatic cross-section model gives 49.5–50.0 Ω at 0.16 mm on
+1.75 and 2.50 µm grids. It uses prepreg Dk 4.1, mask Dk 3.8 and a
+17.8 µm difference between top and base trace width. The calculation
+covers the uniform line. Verify the fabricated width with the board
+house and measure the assembled U.FL and resistor launch. Keep the
+eventual antenna matching network on an exclusive selection path.
+[JLCPCB calculation parameters](https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator)
 U7 and U9 have ground stitching outside the exposed pads. Review the stack,
 return continuity and signal integrity before any high-speed test. U6 selects
 grounded mute or the U3 DAC output through the series resistors.

@@ -4,6 +4,7 @@ from pathlib import Path
 
 G, V = "GND", "V_RADIO"
 RF = "RF_50OHM"
+RF_WIDTH_MM = .16
 B = ("AUD_SCLK", "AUD_COPI", "AUD_CSN", "AUD_RESET_N", "AUD_CIPO", "AUD_REQ_N", "RADIO_RESET_REQ_N")
 file = Path(__file__).resolve().parents[1] / "hardware/prototype1-wearable/cad/fgm230sb-symbol-pins.csv"
 with file.open(encoding="utf-8-sig") as stream:
@@ -86,7 +87,7 @@ def place(board, add, pcb):
 
     route = Escape(board, pcb)
     for name in (RF, "RF_TEST"):
-        route.draw(net_path(name), groups[name], .2)
+        route.draw(net_path(name), groups[name], RF_WIDTH_MM)
     for x,y,tx,ty in [
         (321,950,312,950),(321,960,312,960),(325,969,325,977),
         (379,935,371,935),(346,936,337,936),(346,944,337,944),

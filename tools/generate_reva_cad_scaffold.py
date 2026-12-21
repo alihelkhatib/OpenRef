@@ -22,6 +22,26 @@ MANIFEST = ROOT / "hardware" / "prototype1-wearable" / "reva-cad-scaffold.json"
 KICAD = Path(pcbnew.__file__).resolve().parents[3]
 FOOTPRINTS = KICAD / "share" / "kicad" / "footprints"
 CUSTOM = ROOT / "hardware" / "prototype1-wearable" / "cad" / "OpenRef-FGM230SB.pretty"
+STACKUP_ID = "JLC04161H-3313"
+# Published 1.6 mm bench construction. KiCad's Python binding does not
+# expose the individual items of the board stackup descriptor.
+STACKUP = '''		(stackup
+			(layer "F.SilkS" (type "Top Silk Screen"))
+			(layer "F.Paste" (type "Top Solder Paste"))
+			(layer "F.Mask" (type "Top Solder Mask") (thickness 0.03048) (epsilon_r 3.8))
+			(layer "F.Cu" (type "copper") (thickness 0.035))
+			(layer "dielectric 1" (type "prepreg") (thickness 0.0994) (material "3313") (epsilon_r 4.1))
+			(layer "In1.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 2" (type "core") (thickness 1.265) (material "FR4") (epsilon_r 4.6))
+			(layer "In2.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 3" (type "prepreg") (thickness 0.0994) (material "3313") (epsilon_r 4.1))
+			(layer "B.Cu" (type "copper") (thickness 0.035))
+			(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.03048) (epsilon_r 3.8))
+			(layer "B.Paste" (type "Bottom Solder Paste"))
+			(layer "B.SilkS" (type "Bottom Silk Screen"))
+			(dielectric_constraints yes)
+		)
+'''
 
 
 def mm(x: float, y: float) -> pcbnew.VECTOR2I:
@@ -186,6 +206,10 @@ def generate() -> None:
     board.Add(plane)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(str(OUT), board)
+    board_text = OUT.read_text(encoding="utf-8")
+    if board_text.count("\t(setup\n") != 1 or "(stackup" in board_text:
+        raise RuntimeError("unexpected KiCad setup while setting bench stackup")
+    OUT.write_text(board_text.replace("\t(setup\n", "\t(setup\n" + STACKUP, 1), encoding="utf-8")
 
     manifest = {
         "document_id": "OR-HW-021",
@@ -193,12 +217,14 @@ def generate() -> None:
         "status": "placement_scaffold_not_fabrication_release",
         "generated_output": "kicad/kicad.kicad_pcb",
         "board_outline_mm": {"width": 52, "height": 86, "provisional": True},
+        "bench_stackup": {"id": STACKUP_ID, "reference": "https://jlcpcb.com/impedance",
+                          "nominal_thickness_mm": 1.6, "rf_reference_layer": "In1.Cu"},
         "source_contracts": ["OR-HW-005", "OR-HW-006", "OR-HW-009", "OR-HW-014", "OR-HW-015", "OR-HW-016"],
         "placed_evaluation_parts": [part[1] for part in parts],
         "release_blockers": [
             "complete reviewed eight-sheet schematic and import its connectivity",
             "vendor-reference passives, magnetics, clocks, and decoupling",
-            "verified TPS63070 RNM package land pattern (not substituted in this scaffold)",
+            "TPS63070 RNM package assembly and stencil review",
             "approved battery interconnect and measured pack envelope",
             "approved headset connector PCB/panel interface and strain relief",
             "selected antenna, match, exact keepout, and body-worn placement evidence",
