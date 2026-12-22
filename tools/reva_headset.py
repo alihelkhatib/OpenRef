@@ -1,6 +1,11 @@
 """Sheet 05 fixture and harness. Coordinates in mm."""
 from uuid import uuid5, NAMESPACE_URL
 
+if __package__:
+    from .reva_bench_population import HOLD_OUT
+else:
+    from reva_bench_population import HOLD_OUT
+
 PORT = ("MIC_P", "MIC_RETURN", "EAR_P", "EAR_N")
 PAD = "TestPoint:TestPoint_Pad_D1.0mm"
 RES = "Resistor_SMD:R_0402_1005Metric"
@@ -24,7 +29,7 @@ G = "GND"
 VC = "V_CODEC"
 M = "CODEC_MUTE_N"
 PARTS.update({
-    "D501": ("TPD4E02B04DQAR", "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
+    "D501": ("TPD4E02B04DQAR", "OpenRef:TI_DQA0010A_USON-10",
              ("MIC_P", "MIC_RETURN", G, "EAR_P", "EAR_N", "EAR_N", "EAR_P", G, "MIC_RETURN", "MIC_P"),
              53, 26.5, 90),
     "U6": ("TS5A22364DGSR", "Package_SO:MSOP-10_3x3mm_P0.5mm",
@@ -96,7 +101,7 @@ def schematic(lines, path, parts=PARTS):
             y += 12.7 + (i//3-4)*12.7
         bom = "no" if ref.startswith("TP") or ref == "J101" else "yes"
         lines.append(f'''(symbol (lib_id "OpenRef:Port{len(nets)}") (at {x} {y} 0)
-          (unit 1) (in_bom {bom}) (on_board yes) (uuid {uid(ref)})
+          (unit 1) (in_bom {bom}) (on_board yes) (dnp {"yes" if ref in HOLD_OUT else "no"}) (uuid {uid(ref)})
           (property "Reference" "{ref}" (at {x} {y-2.54} 0) {font})
           (property "Value" "{value}" (at {x+10.16} {y} 0) {font})
           (property "Footprint" "{footprint}" (at {x} {y} 0) (effects (font (size 1 1)) hide))''')

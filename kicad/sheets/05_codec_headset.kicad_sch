@@ -12265,7 +12265,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SON:USON-10_2.5x1.0mm_P0.5mm"
+		(property "Footprint" "OpenRef:TI_DQA0010A_USON-10"
 			(at 127 157.48 0)
 			(hide yes)
 			(show_name no)

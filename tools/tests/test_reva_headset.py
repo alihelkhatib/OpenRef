@@ -12,6 +12,8 @@ def test_fixture_pad_assignments():
         if ref in PARTS:
             for pad in fp.split('\n\t\t(pad "')[1:]:
                 number = pad.split('"')[0]
+                if not number:  # Separate stencil aperture.
+                    continue
                 actual[ref, number] = re.search(r'\(net "([^"]+)"', pad)[1]
     assert actual == {(ref, str(i)): net_path(net) for ref, part in PARTS.items()
                       for i, net in enumerate(part[2], 1)}

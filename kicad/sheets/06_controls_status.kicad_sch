@@ -7477,7 +7477,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6241a841-c245-544a-97d4-77206c34ece7")
 		(property "Reference" "R603"
 			(at 254 154.94 0)

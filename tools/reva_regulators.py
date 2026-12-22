@@ -13,7 +13,7 @@ for u, x, domain in CELLS:
     PARTS.update({
         f"U{u}": ("TPS63900DSKR "+domain, "OpenRef:TI_DSK0010A_WSON-10",
                   (en, G, cfg, G, domain+"_CFG3", raw, ly, G, lx, VIN, G), x, Y, 0),
-        f"L{n}": ("2u2", "Inductor_SMD:L_1210_3225Metric", (lx, ly), x+4.6, Y, -90),
+        f"L{n}": ("2u2", "OpenRef:Bourns_SRN3015TA", (lx, ly), x+4.6, Y, -90),
         f"C{n}": ("10u", c, (VIN, G), x+1, Y-3, 180),
         f"C{n+1}": ("22u", c, (raw, G), x+1, Y+3, 180),
         f"R{n}": ("36k5 1%", r, (cfg, G), x-3.8, Y, 180),
@@ -32,7 +32,7 @@ small = "Capacitor_SMD:C_0603_1608Metric"
 PARTS.update({
     "U8": ("TPS63070RNMR", "OpenRef:TI_RNM0015A",
            (G, PG, VA, G, FB, None, RAW, RAW, LY, G, LX, VIN, VIN, EN, G), 59, 80, 0),
-    "L280": ("1u5", "Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm", (LX, LY), 63, 80, -90),
+    "L280": ("1u5", "OpenRef:Coilcraft_XFL4020", (LX, LY), 63, 80, -90),
     "C280": ("100n", "Capacitor_SMD:C_0402_1005Metric", (VA, G), 56, 80.35, 180),
     "C281": ("10u", small, (VIN, G), 59, 77.2, 180),
     "C282": ("10u", c, (VIN, G), 62.5, 76.2, 0),

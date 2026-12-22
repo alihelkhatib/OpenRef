@@ -16,7 +16,7 @@ def test_fabrication_status_cannot_be_promoted_silently(tmp_path: Path):
 
     errors = validate(manifest, BOARD)
 
-    assert any("blocked from fabrication" in error for error in errors)
+    assert any("retain its order approval status" in error for error in errors)
 
 
 def test_coupon_assumption_cannot_become_measured_evidence(tmp_path: Path):

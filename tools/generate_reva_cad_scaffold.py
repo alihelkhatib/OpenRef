@@ -1,8 +1,4 @@
-"""Generate the Prototype 1 Rev-A mechanical/placement CAD scaffold.
-
-This intentionally creates an unrouted placement study.  It is not a
-fabrication release: unresolved components and vendor reference circuits must
-be captured in the schematic before connectivity can be imported and routed.
+"""Generate the Prototype 1 Rev-A bench PCB.
 
 Run with KiCad's bundled Python:
     <kicad-install>/bin/python.exe tools/generate_reva_cad_scaffold.py
@@ -14,6 +10,7 @@ import json
 from pathlib import Path
 
 import pcbnew
+from reva_bench_population import HOLD_OUT
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -177,7 +174,7 @@ def generate() -> None:
     reva_codec.place_control(board, add_footprint, pcbnew, audio_net_path)
     reva_regulators.place_enables(board, add_footprint, pcbnew, net_path)
     reva_codec.place_safety(board, add_footprint, pcbnew)
-    text(board, "NOT ROUTED - NOT FOR FABRICATION", 39, 85, size=.85)
+    text(board, "OPENREF REV A BENCH 01", 39, 85, size=.85)
     text(board, "TOP / HEADSET", 40, 21.5, pcbnew.Dwgs_User, 0.8)
     text(board, "BOTTOM / ANTENNA", 38, 104.5, pcbnew.Dwgs_User, 0.8)
 
@@ -188,6 +185,8 @@ def generate() -> None:
                          ("08", reva_radio.PORT), ("04", reva_mcu.PARTS)):
         for ref, (_, library_id, signals, *_) in group.items():
             fp = board.FindFootprintByReference(ref)
+            if ref in HOLD_OUT:
+                fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_DNP)
             fp.SetFPID(pcbnew.LIB_ID(*library_id.split(":")))
             path = pcbnew.KIID_PATH()
             for key in (stable_uuid("file/root"), stable_uuid(f"root/sheet/{sheet}"), uid(ref)):
@@ -211,6 +210,7 @@ def generate() -> None:
         outline.Append(mm(x,y))
     board.Add(plane)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    board.GetDesignSettings().SetAuxOrigin(mm(20,106))
     pcbnew.SaveBoard(str(OUT), board)
     board_text = OUT.read_text(encoding="utf-8")
     if board_text.count("\t(setup\n") != 1 or "(stackup" in board_text:
@@ -220,7 +220,7 @@ def generate() -> None:
     manifest = {
         "document_id": "OR-HW-021",
         "revision": 1,
-        "status": "placement_scaffold_not_fabrication_release",
+        "status": "bench_quote_candidate_pending_order_approval",
         "generated_output": "kicad/kicad.kicad_pcb",
         "board_outline_mm": {"width": 52, "height": 86, "provisional": True},
         "bench_stackup": {"id": STACKUP_ID, "reference": "https://jlcpcb.com/impedance",

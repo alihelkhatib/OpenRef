@@ -6925,7 +6925,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "305a95a1-60c0-503b-b7f2-242accacb95b")
 		(property "Reference" "R801"
 			(at 101.6 88.9 0)

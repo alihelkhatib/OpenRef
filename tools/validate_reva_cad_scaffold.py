@@ -30,8 +30,8 @@ def validate(manifest_path: Path = MANIFEST, board_path: Path = BOARD) -> list[s
 
     if data.get("document_id") != "OR-HW-021" or data.get("revision", 0) < 1:
         errors.append("manifest must identify OR-HW-021 revision 1 or newer")
-    if data.get("status") != "placement_scaffold_not_fabrication_release":
-        errors.append("scaffold must remain explicitly blocked from fabrication")
+    if data.get("status") != "bench_quote_candidate_pending_order_approval":
+        errors.append("bench quote candidate must retain its order approval status")
     if data.get("board_outline_mm") != {"width": 52, "height": 86, "provisional": True}:
         errors.append("provisional 52 x 86 mm board outline declaration is missing")
 
@@ -55,8 +55,8 @@ def validate(manifest_path: Path = MANIFEST, board_path: Path = BOARD) -> list[s
     coupon = data.get("coupon_assumption", {})
     if coupon.get("evidence_class") != "program_assumption_not_measured_repository_evidence":
         errors.append("coupon disposition must not be represented as measured evidence")
-    if "NOT ROUTED - NOT FOR FABRICATION" not in board:
-        errors.append("board is missing the visible fabrication prohibition")
+    if "OPENREF REV A BENCH 01" not in board:
+        errors.append("board is missing the bench revision marking")
     if board.count('(layer "Edge.Cuts")') < 4:
         errors.append("board outline is incomplete")
     if len(board) < 50_000:

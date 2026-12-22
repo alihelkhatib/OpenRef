@@ -9128,7 +9128,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "094ddf3f-9e56-535b-b70f-efa40a79db0e")
 		(property "Reference" "R274"
 			(at 88.9 406.4 0)
@@ -9599,7 +9599,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "1c3f5fb8-16ce-5389-a86c-7b36930bc326")
 		(property "Reference" "R292"
 			(at 485.14 60.96 0)
@@ -10286,7 +10286,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "2ee055b9-70c3-5a20-8924-c33f52ad096e")
 		(property "Reference" "R272"
 			(at 220.98 147.32 0)
@@ -11028,7 +11028,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_1210_3225Metric"
+		(property "Footprint" "OpenRef:Bourns_SRN3015TA"
 			(at 154.94 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -11542,7 +11542,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "7d7ea3a4-77f3-5791-8b3e-9fd8d1800aed")
 		(property "Reference" "R284"
 			(at 154.94 406.4 0)
@@ -12195,7 +12195,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm"
+		(property "Footprint" "OpenRef:Coilcraft_XFL4020"
 			(at 88.9 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -12601,7 +12601,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_1210_3225Metric"
+		(property "Footprint" "OpenRef:Bourns_SRN3015TA"
 			(at 353.06 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -14363,7 +14363,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "fe14708d-c199-54c4-ac68-c03145eae57e")
 		(property "Reference" "R283"
 			(at 220.98 233.68 0)

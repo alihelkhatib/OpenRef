@@ -190,15 +190,7 @@ def place_power(board, add, pcb, link=False, audio=False):
     if audio:
         parts = reva_headset.PARTS
     for ref, (value, footprint, nets, x, y, angle) in parts.items():
-        if ref == "U103":
-            from generate_ship_path_coupon import make_rpw
-            fp = make_rpw(board)
-            fp.SetReference(ref)
-            fp.SetValue(value)
-            fp.SetPosition(pcb.VECTOR2I_MM(x, y))
-            board.Add(fp)
-        else:
-            fp = add(board, ref, value, *footprint.split(":"), x, y, rotation=angle)
+        fp = add(board, ref, value, *footprint.split(":"), x, y, rotation=angle)
         fp.Reference().SetVisible(False)
         for i, name in enumerate(nets, 1):
             pad = fp.FindPadByNumber(str(i))
