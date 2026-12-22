@@ -2,7 +2,7 @@
 
 **Document ID:** OR-HW-021  
 **Revision:** 1  
-**Status:** Placement study; not a fabrication release  
+**Status:** Bench 01 quote candidate. Order approval and supplier CAM review pending.  
 **Date:** 2026-12-19
 
 ## Purpose
@@ -44,7 +44,8 @@ and TP114 (V_ALWAYS_ON). Verify link current ratings and inrush before use.
 U9 and U7 occupy the strip below U1 at Y=79.5 mm. Their input comes from
 VSYS_SWITCHED. Output links feed U6 and the translator B supplies. Review
 switch loops, ground returns, long codec feed impedance and RF coupling
-before release. The 1210 inductor and 0805 capacitor patterns are provisional.
+before wearable release. Bench 01 uses the Bourns SRN3015TA land pattern
+at L270/L290 and 0805 regulator bulk capacitors.
 The local DSK0010A pattern follows [TI drawing 4218903/C](https://www.ti.com/lit/ds/symlink/tps63900.pdf)
 with 0.60 × 0.25 mm perimeter pads, 2.30 mm row spacing and two 1.13 × 0.89 mm
 paste openings over the exposed pad. Optional vias are omitted for this study.
@@ -54,13 +55,14 @@ mask expansion and thermal performance before fabrication.
 U8 occupies (59, 80) mm. The custom RNM0015A pattern uses paired copper
 lands for VIN and VOUT and separate mask and paste openings on pads 7–13.
 Inspect the plotted layers against TI drawing 4222000/B and confirm
-registration with the assembler. L280 is a dimensional proxy. Confirm
+registration with the assembler. L280 uses the Coilcraft XFL4020 land
+pattern, with a marking at pad 1 for the short-winding end. Confirm
 inductor saturation, switching loop area, feedback noise, loaded droop and
 heat next to the battery. In2.Cu carries the switched feed and audio output.
 SW2 moved from (67, 74) to (67, 70.5) mm. Use the new centre for the
 recessed power plunger study. SW1 stays at (67, 46) mm.
 
-Sheet 07 includes local translator breakout routing. The U1 envelope moved
+Sheet 07 includes local translator breakout routing. The U1 footprint moved
 0.75 mm left for fixture access. U1 has rear-side bypass capacitors
 and fixture pads, plus an In2.Cu V_AUDIO plane. Confirm rear component
 height and probe access with the battery removed. U3 has local supply bypass,
@@ -104,7 +106,8 @@ its cable using the final enclosure mockup.
 U7 and U9 have ground stitching outside the exposed pads. Review the stack,
 return continuity and signal integrity before any high-speed test. U6 selects
 grounded mute or the U3 DAC output through the series resistors.
-Generating Gerbers from it is prohibited.
+The [Bench 01 package](reva-bench-01-order.md) contains Gerbers, assembly
+outputs and quote settings for a supervised bench build.
 
 Regenerate it with KiCad 10's bundled Python (replace the example install
 path for the local machine):
@@ -154,9 +157,10 @@ mechanism or a revised switch. U6 moved clear of its courtyard.
 They require physical pack and body-worn evidence before the board edge or
 antenna implementation freezes.
 
-## Fabrication Release Gate
+## Wearable Release Gate
 
-Before this PCB can become an orderable Rev-A board:
+Before this design can progress from the Bench 01 first article to a
+wearable build:
 
 1. capture and review all eight OR-HW-005 schematic sheets, including the
    vendor reference passives, clocks, magnetics, decoupling, safe-state pulls,
@@ -170,5 +174,5 @@ Before this PCB can become an orderable Rev-A board:
 6. release revisioned BOM, centroid, drawings, Gerbers, drills, source archive,
    and checksums only after those reviews.
 
-The immediate continuation is schematic capture sheet-by-sheet, starting with
-the now-authorized pack-entry/ship path and then power sequencing.
+Use the order package for the electrically limited first article and the
+validation plan to record actual behavior.

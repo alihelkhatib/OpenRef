@@ -28,6 +28,14 @@
 Use the bench supply in place of the removable pack. Keep the headset
 disconnected and RF inhibited. Record the board commit, assembly population,
 fixture IDs and scope files with each result.
+Match the packing slip and PCB marking to the
+[Bench 01 quote package](reva-bench-01-order.md) and record the vendor lot.
+At incoming inspection, verify R308, the seven omitted links, U1/U2/U3
+orientation, D501 and D601, and visible reflow joints. Review the
+inspection images for hidden pads. With power removed, check J101 wiring,
+the rail-to-ground resistances, and separation across the omitted links
+before applying the current-limited supply. Start with J101 pin 1 positive
+and pin 2 return. Leave pin 3 unconnected for a bench supply.
 
 | Order | Exercise | Probe and expected response |
 |---|---|---|

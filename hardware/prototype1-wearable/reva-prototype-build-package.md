@@ -26,6 +26,10 @@ maximum-capability engineering fixture limits.
 
 ## Minimum Per-Unit Functional BOM
 
+Use the [Bench 01 order package](reva-bench-01-order.md) for the exact
+quote BOM, assembly population, and placement data. The functional list
+below includes later wearable items outside the bench order.
+
 This is the minimum functional procurement set for the first populated Rev-A
 unit. Regulator magnetics, decoupling, bias/filter networks, crystals, RF
 matching, programming pads, and ordinary passives are populated from the
@@ -73,7 +77,7 @@ passive and two packs/connectors/headsets so rework or a destructive fault test
 does not stop the first bring-up. That procurement margin is not an added
 per-unit design requirement.
 
-## Exact Inputs Still Needed Before Fabrication Freeze
+## Inputs Needed Before Wearable Fabrication Freeze
 
 1. Two physical `PCLP923541PCMNTC` packs from the intended supplier lot, the
    lot drawing/datasheet, measured maximum L/W/T including leads and protection

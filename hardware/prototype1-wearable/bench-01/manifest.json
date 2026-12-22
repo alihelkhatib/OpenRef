@@ -1,0 +1,50 @@
+{
+  "revision": "openref-rev-a-bench-01",
+  "purpose": "bench quote and CAM review",
+  "order_status": "pending user authorization and fabricator review",
+  "kicad": "10.0.5",
+  "source_lf_sha256": {
+    "kicad/kicad.kicad_pcb": "69a840cf4e583f0b9ad234c044c0e7ece52260ab5923f6a679c43ce75fbeb894",
+    "kicad/kicad.kicad_sch": "98930936b54404e8a06b250b1b77d9b2fa29a1f8b468cefbc98ed51398daea8e",
+    "kicad/kicad.kicad_pro": "fd588ff1f02c2ad0206568d2f29a63612612a4341d3358ac2412410fb26b2dfc",
+    "kicad/kicad.kicad_dru": "223724639c814d1aa4895527162d6585d6f088a4876d958b63bd3aadf012d24f",
+    "kicad/sheets/01_pack_entry.kicad_sch": "ca7af1bd027d08e1ba639614edd05d577066c03d894d2fc7d25ff6cc4345429e",
+    "kicad/sheets/02_power_sequence.kicad_sch": "c0a69c5d400a020ac28e40e9940880c99a989dcadfb9abb61c62663a61a6d7e3",
+    "kicad/sheets/03_radio_processor.kicad_sch": "d075f1fd68ffb2656fb3ad1e6d4547da41a451794fc6dd79155953a5d106f575",
+    "kicad/sheets/04_audio_processor.kicad_sch": "66c3ad1fac3d38ff780227cdfbdd7d2949703b73a486146930dfe3f99c19587a",
+    "kicad/sheets/05_codec_headset.kicad_sch": "5927e1b32357056e88649728e9caf9b46203338b881ba62fcad6f64faae11eeb",
+    "kicad/sheets/06_controls_status.kicad_sch": "f53838d556e28bf8d300d9e8b84441487cc38311d08752cd3944d7650abb553f",
+    "kicad/sheets/07_processor_link_test.kicad_sch": "91990a54dcc395f321e26a831d294d4bc9853cc1a092f1e5706fa02981ec7fa2",
+    "kicad/sheets/08_rf_boundary.kicad_sch": "01b755097dbed117129c65991eaf65e7d32b9cd682d28bc2e4b4b1ff956965a9"
+  },
+  "stackup": "JLC04161H-3313",
+  "nominal_thickness_mm": 1.6,
+  "outline_mm": [
+    52,
+    86
+  ],
+  "origin": "lower-left, top view; X right and Y up; bottom X not mirrored",
+  "erc_drc_unrouted_parity": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "population": {
+    "smt_top": 122,
+    "smt_bottom": 50,
+    "dnp": [
+      "R272",
+      "R274",
+      "R283",
+      "R284",
+      "R292",
+      "R603",
+      "R801"
+    ],
+    "manual": [
+      "J101",
+      "J501"
+    ]
+  }
+}

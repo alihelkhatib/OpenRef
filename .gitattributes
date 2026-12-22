@@ -1,3 +1,5 @@
 # Keep generated text reproducible across Windows and Unix checkouts.
 * text=auto
 *.csv text eol=lf
+# Keep the exact vendor upload bytes covered by SHA256SUMS.
+hardware/prototype1-wearable/bench-01/** -text
